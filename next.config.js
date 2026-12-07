@@ -47,6 +47,9 @@ module.exports = withBundleAnalyzer({
   pageExtensions: ['js', 'jsx', 'md', 'mdx'],
 
   images: {
+    // Stable article artwork: version the source filename when replacing an image.
+    minimumCacheTTL: 2678400, // 31 days
+    formats: ['image/webp'],
     // Modern configuration - replaces deprecated "domains"
     remotePatterns: [
       {
