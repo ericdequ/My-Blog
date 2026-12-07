@@ -1,3 +1,4 @@
+import { CARD_SIZES } from '@/lib/image-policy'
 import Image from './Image'
 import Link from './Link'
 
@@ -47,7 +48,7 @@ const Card = ({ title, description, imgSrc, href, gitUrl, repoUrl, sourceUrl, ma
             alt={title}
             src={imgSrc}
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes={CARD_SIZES}
             className="object-cover object-center"
           />
         </div>

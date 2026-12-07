@@ -4,7 +4,7 @@ date: '2025-06-08'
 tags: ['Greek Philosophy', 'String Theory', 'Consciousness', 'Quantum Vibrations', 'Higher Dimensions']
 draft: false
 summary: 'How The Burning Bush And a Bunch Of Stoned Philosofors painted our reality'
-images: ['https://www.rics-notebook.com/Atum.png']
+images: ['https://www.rics-notebook.com/Atum-from-png.webp']
 ---
 
 **The Stoned Boy**

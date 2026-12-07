@@ -1,4 +1,5 @@
-﻿import { motion } from 'framer-motion'
+import { HERO_SIZES } from '@/lib/image-policy'
+import { motion } from 'framer-motion'
 import Link from '@/components/Link'
 import PageTitle from '@/components/PageTitle'
 import SectionContainer from '@/components/SectionContainer'
@@ -43,7 +44,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
                   src={images[0]}
                   alt={title}
                   fill
-                  sizes="100vw"
+                  sizes={HERO_SIZES}
                   className="object-cover opacity-45 dark:opacity-35"
                   priority
                 />

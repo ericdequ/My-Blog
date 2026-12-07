@@ -832,6 +832,11 @@ pre::-webkit-scrollbar-thumb:hover {
   }
 
   .prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
     border-radius: 0.5rem;
     border: 1px solid var(--theme-border);
     box-shadow: 0 18px 55px color-mix(in srgb, var(--theme-primary) 10%, transparent);

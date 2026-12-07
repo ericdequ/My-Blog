@@ -6,10 +6,10 @@ tags:
 draft: false
 summary: 'Explore how a Universal Beach Scanner could combine multi-frequency metal detection, radar sensing, and machine learning to identify rings, rare metals, and even non-metallic beach finds like shark teeth—plus a practical build roadmap, cost models, and engineering trade-offs.'
 
-images: ['https://www.rics-notebook.com/articleimage/Animals/UniversalBeachScanner.png']
+images: ['https://www.rics-notebook.com/articleimage/Animals/UniversalBeachScanner.webp']
 ---
 
-![Universal Beach Scanner](https://www.rics-notebook.com/articleimage/Animals/UniversalBeachScanner.png)
+![Universal Beach Scanner](https://www.rics-notebook.com/articleimage/Animals/UniversalBeachScanner.webp)
 
 Imagine a detector that does more than beep when it sees conductive metal. Imagine a beach tool that can scan for rings, coins, chains, and rare metallic targets while also highlighting non-metallic anomalies near the surface—objects like shark teeth that ordinary hobby detectors simply cannot see. That is the core promise of the **Universal Beach Scanner (UBS)**: a sensor-fusion platform that blends electromagnetic induction, radar, and machine learning into a single beach-ready product.
 

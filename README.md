@@ -17,3 +17,7 @@ To run this blog locally on your machine, follow these steps:
 2. Install dependencies: `npm install`
 3. Start the development server: `npm start`
 4. Open your browser and navigate to `http://localhost:3000`
+
+## Image costs and presentation
+
+See [image policy and January 7, 2027 review](docs/image-cost-review.md) for the WebP migration, caching rules, and conditional switch to native images.

@@ -4,7 +4,7 @@ date: '2025-05-02'
 tags: ['AI', 'music production', 'remix', 'voice interface', 'generative audio', 'DJ tools']  
 draft: false  
 summary: "Discover an AI that lets you speak your remix ideas—combine sections, tweak beats, and audition multiple versions with simple voice or text commands, while preserving your creative touch."  
-images: ['https://www.rics-notebook.com/articleimage/AI/QuickMixAi.png']  
+images: ['https://www.rics-notebook.com/articleimage/AI/QuickMixAi-from-png.webp']
 ---
 Imagine A world where an Artist can use technology to get their Art to sound just right, 
 
