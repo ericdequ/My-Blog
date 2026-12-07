@@ -45,8 +45,16 @@ module.exports = withBundleAnalyzer({
   // Bound concurrent MDX compilation memory on CI and Vercel.
   experimental: { cpus: 2, staticGenerationMaxConcurrency: 1 },
   pageExtensions: ['js', 'jsx', 'md', 'mdx'],
+  // MDX reads image dimensions only while generating static pages.
+  // Serve public artwork as static assets instead of copying it into each function.
+  outputFileTracingExcludes: {
+    '/**': ['./public/**/*.{png,jpg,jpeg,gif,webp,avif,bmp,tif,tiff,ico}'],
+  },
 
   images: {
+    // Stable article artwork: version the source filename when replacing an image.
+    minimumCacheTTL: 2678400, // 31 days
+    formats: ['image/webp'],
     // Modern configuration - replaces deprecated "domains"
     remotePatterns: [
       {

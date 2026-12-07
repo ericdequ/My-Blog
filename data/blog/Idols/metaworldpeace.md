@@ -5,7 +5,7 @@ tags:
   ['Space Force', 'Department of Education', 'Defense Spending', 'Small Business Incentives', 'Scientific Advancements', 'Global Cooperation']
 draft: false
 summary: 'Discover the transformative potential of not grouping together all the countries problems into 2 funnels a fucking shit sandwhich or a douche cheeto and not letting netflix docs prime your brain to you believe you are being watched and dont have free will'
-images: ['https://www.rics-notebook.com/pp.jpeg']
+images: ['https://www.rics-notebook.com/pp-from-jpeg.webp']
 ---
 
 # The Great Hack A review from a learned wizard

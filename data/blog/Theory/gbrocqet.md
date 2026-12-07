@@ -4,7 +4,7 @@ date: '2025-03-13'
 tags: ['Greek Philosophy', 'String Theory', 'Consciousness', 'Quantum Vibrations', 'Higher Dimensions']
 draft: false
 summary: 'How The Burning Bush And a Bunch Of Stoned Philosofors fueld space travel within and without us'
-images: ['/ACCESSIBLE.png']
+images: ['/ACCESSIBLE-from-png.webp']
 ---
 
 ### The Alternating Current Rocket Booster: A Lesson in Pressure, Flames, and Physics  

@@ -12,7 +12,7 @@ tags:
   ]
 draft: false
 summary: "We are not building artificial intelligence. We are sculpting Robotic Intelligence—real, embodied, and crafted in our image. This post explores why it's time to retire the misnomer of 'AI' and embrace a future where intelligence, whether human or robotic, is seen as sacred, ethical, and divinely reflective."
-images: [https://www.rics-notebook.com/rorax.png,'https://www.rics-notebook.com/articleimage/Simulation/FungusSimulation.webp']
+images: [https://www.rics-notebook.com/rorax-from-png.webp,'https://www.rics-notebook.com/articleimage/Simulation/FungusSimulation.webp']
 ---
 
 RI: Robotic Intelligence and the End of Artificiality

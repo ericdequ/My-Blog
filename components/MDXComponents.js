@@ -2,6 +2,7 @@
 import { useMemo } from 'react'
 import { getMDXComponent } from 'mdx-bundler/client'
 import Image from './Image'
+import ArticleImage from './ArticleImage'
 import CustomLink from './Link'
 import TOCInline from './TOCInline'
 import Pre from './Pre'
@@ -9,6 +10,7 @@ import ResponsiveIframe from './ResponsiveIframe'
 
 export const MDXComponents = {
   Image,
+  img: ArticleImage,
   TOCInline,
   a: CustomLink,
   iframe: ResponsiveIframe,
