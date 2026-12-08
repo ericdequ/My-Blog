@@ -20,8 +20,8 @@ def interval (t x : Int) : Int := x * x - t * t
 /-- Event (t, x) for t, x in −9..9, encoded from Fin 19. -/
 def coord (i : Fin 19) : Int := ((i : Nat) : Int) - 9
 
-/-- 16 × interval, before and after the boost (4t′ = 5t − 3x, 4x′ = 5x − 3t). -/
 set_option maxRecDepth 100000 in
+/-- 16 × interval, before and after the boost (4t′ = 5t − 3x, 4x′ = 5x − 3t). -/
 theorem interval_invariant :
     ∀ t : Fin 19, ∀ x : Fin 19,
       interval (5 * coord t - 3 * coord x) (5 * coord x - 3 * coord t) =
