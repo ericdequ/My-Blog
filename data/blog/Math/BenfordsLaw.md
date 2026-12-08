@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/Math/BenfordsLaw.webp']
 
 ## Benford's Law: Unraveling the Secrets of Digits in the Digital Age 🔍🌐
 
+<LeanProof id="benford" />
+
+
 In the vast realm of mathematics, there exists a surprising and counterintuitive principle known as Benford's Law. This statistical phenomenon has far-reaching applications, from exposing financial fraud to ensuring the integrity of AI-generated content. But what if we could harness the power of Benford's Law and digitums to gain new insights into not just the digital world, but also the natural world around us? 🌍💡
 
 ### Understanding Benford's Law 📊
@@ -21,7 +24,13 @@ $$
 P(d) = \log_{10}(1 + \frac{1}{d})
 $$
 
-where $d$ is the leading digit (1, 2, ..., 9). This means that the number 1 appears as the first digit about 30.1% of the time, while the number 9 appears only 4.6% of the time.
+where $d$ is the leading digit (1, 2, ..., 9). This means that the number 1 appears as the first digit about 30.1% of the time, while the number 9 appears only 4.6% of the time. The nine probabilities add up to exactly 1, because the sum telescopes:
+
+$$
+\sum_{d=1}^{9} \log_{10}\frac{d+1}{d} = \log_{10}\left(\frac{2}{1}\cdot\frac{3}{2}\cdots\frac{10}{9}\right) = \log_{10} 10 = 1
+$$
+
+The law appears whenever data spread evenly over several orders of magnitude on a *logarithmic* scale. Powers of two are a classic example: of $2^1$ through $2^{100}$, exactly 30 start with a 1.
 
 Here's a table showing the expected frequencies of each leading digit according to Benford's Law:
 
@@ -45,7 +54,7 @@ To illustrate this concept, let's consider a real-world example:
 
 Benford's Law has proven to be a valuable tool in various domains, including:
 
-- **Fraud Detection**: Auditors use Benford's Law to identify potential fraud or manipulation in financial data. Deviations from the expected distribution can indicate tampering.
+- **Fraud Detection**: Auditors use Benford's Law to identify potential fraud or manipulation in financial data. Deviations from the expected distribution can indicate tampering, typically measured with a chi-square test $\chi^2 = \sum_d (O_d - E_d)^2/E_d$ or the mean absolute deviation. A deviation is a reason to look closer, not proof of fraud. Data with built-in limits, such as prices capped at \$100, assigned ID numbers or human heights, are not expected to follow the law at all.
 
 - **Ensuring Data Integrity**: In the era of big data and AI, Benford's Law helps verify the authenticity of large datasets.
 

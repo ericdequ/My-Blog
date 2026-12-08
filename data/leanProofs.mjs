@@ -1001,6 +1001,309 @@ const leanProofs = {
       },
     ],
   },
+  rsa: {
+    file: 'RSA.lean',
+    title: 'RSA, worked and checked',
+    scope:
+      'These proofs check exact arithmetic on toy keys. Real RSA keys use primes of 1024 bits or more, and padding schemes not modelled here.',
+    claims: [
+      {
+        theorem: 'keys',
+        claim: 'With p = 61 and q = 53, the keys e = 17 and d = 2753 satisfy e·d ≡ 1 mod φ(n).',
+      },
+      {
+        theorem: 'encrypt_65',
+        claim: 'Encrypting 65 gives 2790…',
+      },
+      {
+        theorem: 'decrypt_2790',
+        claim: '…and decrypting 2790 gives 65 back.',
+      },
+      {
+        theorem: 'roundtrip_all',
+        claim:
+          'For a toy key with n = 55, decryption recovers every one of the 55 possible messages.',
+      },
+    ],
+  },
+  'quadratic-sieve': {
+    file: 'QuadraticSieve.lean',
+    title: 'The quadratic sieve on 1649',
+    scope:
+      'These proofs check every arithmetic step of the worked example. They do not analyse the algorithm’s running time.',
+    claims: [
+      {
+        theorem: 'smooth_values',
+        claim: '41² − 1649 = 32 = 2⁵ and 43² − 1649 = 200 = 2³·5² are smooth over small primes.',
+      },
+      {
+        theorem: 'product_is_square',
+        claim: 'Their product 6400 = 80² is a perfect square.',
+      },
+      {
+        theorem: 'congruence_of_squares',
+        claim: 'So (41·43)² ≡ 80² (mod 1649), with 41·43 ≡ 114.',
+      },
+      {
+        theorem: 'factor_found',
+        claim: 'gcd(114 − 80, 1649) = 17, revealing 1649 = 17 × 97.',
+      },
+    ],
+  },
+  benford: {
+    file: 'BenfordsLaw.lean',
+    title: "Benford's law, checked",
+    scope: 'These proofs check exact integer arithmetic; they do not test any particular dataset.',
+    claims: [
+      {
+        theorem: 'probabilities_sum_to_one',
+        claim: 'The nine Benford probabilities add up to exactly 1 (the product telescopes to 10).',
+      },
+      {
+        theorem: 'leading_one_30_1_percent',
+        claim: 'The leading digit 1 has probability log₁₀ 2, between 30.1% and 30.2%.',
+      },
+      {
+        theorem: 'leading_nine_4_6_percent',
+        claim: 'The leading digit 9 has probability log₁₀(10/9), between 4.5% and 4.6%.',
+      },
+      {
+        theorem: 'powers_of_two',
+        claim: 'Of 2¹ through 2¹⁰⁰, exactly 30 start with a 1, close to the predicted 30.1.',
+      },
+    ],
+  },
+  'unit-circle': {
+    file: 'UnitCircle.lean',
+    title: 'Unit circle facts, checked',
+    scope:
+      'These proofs check exact arithmetic with bounds on π; they do not formalize trigonometric functions.',
+    claims: [
+      {
+        theorem: 'key_points_on_circle',
+        claim: 'The 30°, 45° and 60° points all satisfy x² + y² = 1.',
+      },
+      {
+        theorem: 'tree_height',
+        claim: 'The tree in the example is between 11.54 and 11.55 m tall.',
+      },
+      {
+        theorem: 'pendulum_period',
+        claim: 'A 1 m pendulum has a period of about 2.0 s (T² ≈ 4.02 s²).',
+      },
+    ],
+  },
+  portfolio: {
+    file: 'Portfolio.lean',
+    title: 'The two-asset portfolio, solved exactly',
+    scope:
+      'These proofs check the post’s two-asset example exactly on a fine grid of weights. They do not model markets or any quantum algorithm.',
+    claims: [
+      {
+        theorem: 'min_variance',
+        claim: 'No mix of the two assets has variance below 1/30 (risk ≈ 18.3%).',
+      },
+      {
+        theorem: 'attained_at_two_thirds',
+        claim: 'The minimum is reached with 2/3 in asset A and 1/3 in asset B.',
+      },
+      {
+        theorem: 'risk_limit_infeasible',
+        claim:
+          'So a 10% risk limit is impossible for these assets: an optimizer must report it infeasible.',
+      },
+      {
+        theorem: 'return_at_min_variance',
+        claim: 'The minimum-risk portfolio returns 17/3% ≈ 5.67%.',
+      },
+    ],
+  },
+  'logistics-optimization': {
+    file: 'LogisticsOptimization.lean',
+    title: 'The size of routing problems',
+    scope:
+      'These proofs check exact counts of tours and qubits; they make no claim about algorithm performance.',
+    claims: [
+      {
+        theorem: 'ten_cities',
+        claim: 'A round trip through 10 cities has 181,440 possible tours.',
+      },
+      {
+        theorem: 'twenty_cities',
+        claim: 'Through 20 cities it has about 6.1 × 10¹⁶.',
+      },
+      {
+        theorem: 'one_more_city',
+        claim:
+          'Each added city multiplies the count again: 11 cities have 10× as many tours as 10.',
+      },
+      {
+        theorem: 'qubits',
+        claim: 'The standard QAOA encoding needs n² qubits: 100 for 10 cities, 400 for 20.',
+      },
+    ],
+  },
+  'airline-routing': {
+    file: 'AirlineRouting.lean',
+    title: 'Why winds matter for routing',
+    scope: 'These proofs check exact arithmetic on a sample flight.',
+    claims: [
+      {
+        theorem: 'tailwind',
+        claim: 'A 5000 km leg at 900 km/h takes 5 h with a 100 km/h tailwind…',
+      },
+      {
+        theorem: 'headwind',
+        claim: '…and 6.25 h with a 100 km/h headwind.',
+      },
+      {
+        theorem: 'headwind_costs_25_percent',
+        claim: 'That is 25% more time, and roughly 25% more fuel.',
+      },
+    ],
+  },
+  'quantum-logistics': {
+    file: 'QuantumLogistics.lean',
+    title: 'Delivery routing by the numbers',
+    scope: 'These proofs check exact arithmetic; the UPS figures are as reported by UPS.',
+    claims: [
+      {
+        theorem: 'one_twenty_stops',
+        claim: 'A route with 120 stops has 120! possible orders, a number with exactly 199 digits.',
+      },
+      {
+        theorem: 'orion_consistent',
+        claim:
+          'UPS’s reported savings (100M miles, 10M gallons) imply about 10 miles per gallon, consistent with delivery trucks.',
+      },
+    ],
+  },
+  'q-navigation': {
+    file: 'QNavigation.lean',
+    title: 'Quantum navigation numbers',
+    scope:
+      'These proofs check exact arithmetic on rounded constants for typical sensor parameters.',
+    claims: [
+      {
+        theorem: 'gravity_phase',
+        claim:
+          'A rubidium atom interferometer with T = 0.1 s sees about 1.58 million radians of phase from Earth’s gravity.',
+      },
+      {
+        theorem: 'classical_drift',
+        claim: 'A 10 μg accelerometer bias drifts about 635 m in an hour…',
+      },
+      {
+        theorem: 'quantum_drift_cm',
+        claim: '…while a 1000× more stable quantum sensor drifts about 63 cm.',
+      },
+      {
+        theorem: 'light_per_ns',
+        claim:
+          'Light travels about 30 cm per nanosecond, so each nanosecond of clock error is ~30 cm of range.',
+      },
+    ],
+  },
+  qpr: {
+    file: 'QPR.lean',
+    title: 'Packing bounds and QUBO size',
+    scope:
+      'These proofs check exact arithmetic and a simple volume bound. They do not evaluate solver performance.',
+    claims: [
+      {
+        theorem: 'volume_lower_bound',
+        claim:
+          'If items’ total volume exceeds k bins’ capacity, they can’t fit in k bins: a bound every packing answer must respect.',
+      },
+      {
+        theorem: 'two_trucks_needed',
+        claim: '50 boxes of 0.9 m³ need at least two 33 m³ trucks.',
+      },
+      {
+        theorem: 'qubo_variables',
+        claim: 'Routing 50 stops in the standard QUBO encoding takes 2,500 binary variables.',
+      },
+    ],
+  },
+  'whale-codas': {
+    file: 'WhaleCodas.lean',
+    title: 'Counting sperm whale codas',
+    scope:
+      'These proofs check arithmetic on the counts published by Sharma et al. (2024). They do not test what the codas mean.',
+    claims: [
+      {
+        theorem: 'rhythm_times_tempo',
+        claim: '18 rhythm types × 5 tempo types give 90 rhythm–tempo combinations.',
+      },
+      {
+        theorem: 'versus_previous',
+        claim:
+          'The 143 frequently used combinations are between 6 and 7 times the 21 types previously described for the clan.',
+      },
+    ],
+  },
+  'iot-relationship': {
+    file: 'IoTRelationship.lean',
+    title: 'Counting device relationships',
+    scope: 'These proofs check exact counts for the example sizes in the post.',
+    claims: [
+      {
+        theorem: 'thousand_devices',
+        claim: '1,000 devices have 499,500 possible pairwise relationships.',
+      },
+      {
+        theorem: 'sparse_graph',
+        claim:
+          'With 10 real links each, they have only 5,000 edges, about 1% of the possible pairs.',
+      },
+      {
+        theorem: 'three_hops',
+        claim: 'Three hops at 10 links per device can reach up to 1,000 devices.',
+      },
+    ],
+  },
+  painters: {
+    file: 'Painters.lean',
+    title: 'Spacetime interval and Hubble time',
+    scope:
+      'These proofs check exact arithmetic for a concrete boost and rounded cosmological constants.',
+    claims: [
+      {
+        theorem: 'interval_invariant',
+        claim:
+          'A Lorentz boost at 3/5 the speed of light leaves the spacetime interval unchanged (checked on a grid of events).',
+      },
+      {
+        theorem: 'hubble_time',
+        claim:
+          'With H₀ = 70 km/s/Mpc, the Hubble time 1/H₀ is between 13.9 and 14.0 billion years.',
+      },
+    ],
+  },
+  tvinci: {
+    file: 'Tvinci.lean',
+    title: 'Royalty arithmetic for the marketplace',
+    scope:
+      'These proofs check exact cent arithmetic for royalties and fee splits. They do not model pricing, demand or law.',
+    claims: [
+      {
+        theorem: 'multiplexer_example',
+        claim: 'A 3¢ part used 100 times earns its inventor exactly $3.00.',
+      },
+      {
+        theorem: 'machine_example',
+        claim: 'A machine’s royalties are the sum over its parts: 100 × 3¢ + 4 × 25¢ = 400¢.',
+      },
+      {
+        theorem: 'split_conserves',
+        claim: 'Splitting any payment between platform and creators never creates or loses a cent.',
+      },
+      {
+        theorem: 'dashboard_rates',
+        claim: 'The dashboard examples work out to about 0.17¢ per use and $6.55 per MWh.',
+      },
+    ],
+  },
 }
 
 export default leanProofs

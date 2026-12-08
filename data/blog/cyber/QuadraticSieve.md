@@ -20,6 +20,9 @@ images: ['https://www.rics-notebook.com/articleimage/QuadraticSieve.webp']
 
 # The Quadratic Sieve: Cracking Number Puzzles with Math Magic 🧙‍♂️🔢
 
+<LeanProof id="quadratic-sieve" />
+
+
 ## 🔍 Introduction: The Number-Splitting Spell
 
 Think of the Quadratic Sieve as a magical spell for splitting big numbers. It's like trying to crack open a giant number-egg to find its prime number yolk!
@@ -39,7 +42,11 @@ Imagine you're on a treasure hunt, but instead of gold, you're looking for "smoo
 
 Picture a wizard's spell that turns regular numbers into special "squared" numbers:
 
-Q(x) = (x + floor(√N))² - N
+$$
+Q(x) = \big(x + \lceil \sqrt{N}\,\rceil\big)^2 - N
+$$
+
+Every value satisfies $Q(x) \equiv (x + \lceil\sqrt N\rceil)^2 \pmod N$. If we can multiply several of them together to make a perfect square $y^2$, then we have $X^2 \equiv y^2 \pmod N$, and $\gcd(X - y, N)$ usually reveals a factor.
 
 **Think of it as:** "The Square Dance Transformation"
 - You're making numbers do a square dance around the big number you're trying to crack!
@@ -80,11 +87,17 @@ Remember the steps with the acronym "SILC":
 
 ## 📈 Example: A Mini Magic Show
 
-Factoring 1649:
-1. **Set the Stage**: Choose small prime "wands" (2, 3, 5, 7, 11)
-2. **Smooth Number Hunt**: Find numbers that break easily with these primes
-3. **Matrix Magic**: Build a number pattern matrix
-4. **The Reveal**: Mix and match to find the secret factors
+Factoring $N = 1649$ (where $\sqrt{1649} \approx 40.6$):
+
+1. **Set the Stage**: Choose small prime "wands": 2, 3, 5, 7.
+2. **Smooth Number Hunt**: Try $x = 41, 42, 43, \dots$ and factor $x^2 - 1649$:
+   - $41^2 - 1649 = 32 = 2^5$ ✅ smooth
+   - $42^2 - 1649 = 115 = 5 \times 23$ ❌ (23 is too big)
+   - $43^2 - 1649 = 200 = 2^3 \times 5^2$ ✅ smooth
+3. **Matrix Magic**: Write each smooth value's prime exponents mod 2: $32 \to (1,0,0,0)$ and $200 \to (1,0,0,0)$ over $(2,3,5,7)$. They add to zero, so $32 \times 200 = 6400 = 80^2$ is a perfect square.
+4. **The Reveal**: $(41 \times 43)^2 \equiv 80^2 \pmod{1649}$ and $41 \times 43 = 1763 \equiv 114$. Then $\gcd(114 - 80, 1649) = \gcd(34, 1649) = 17$, and indeed $1649 = 17 \times 97$. 🎉
+
+Every step is machine-checked in the Lean card at the top of this post. For large numbers the sieve runs in time about $e^{\sqrt{\ln N \ln\ln N}}$, much faster than trial division but still too slow to break 2048-bit RSA.
 
 **Visualize it as:** A mini-magic show where you turn 1649 into its prime factor rabbits!
 

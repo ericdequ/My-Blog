@@ -22,7 +22,10 @@ images: ['https://www.rics-notebook.com/articleimage/Logistics/AirLine.webp']
 
 ## ✈️ Quantum Computing: A Game-Changer for Airline Routing
 
-In the aviation industry, fuel costs are the biggest expense for airlines, accounting for a significant portion of their operating budget. Optimizing flight routes is crucial for reducing fuel consumption, cutting costs, and minimizing the environmental impact of air travel. This is where quantum computing comes in, offering a revolutionary approach to solving complex routing problems.
+<LeanProof id="airline-routing" />
+
+
+In the aviation industry, fuel is one of the largest expenses for airlines, typically somewhere around a quarter to a third of operating costs depending on oil prices. Optimizing flight routes is crucial for reducing fuel consumption, cutting costs, and minimizing the environmental impact of air travel. This is where quantum computing comes in, offering a revolutionary approach to solving complex routing problems.
 
 ## 🌍 The Complexity of Airline Routing
 
@@ -34,13 +37,15 @@ Airline routing is a multifaceted optimization problem that involves considering
 - Runway availability
 - Passenger demand
 
-Traditional computational methods often struggle to find the most optimal routes, given the vast number of possible combinations and the dynamic nature of these variables. However, quantum algorithms have the potential to tackle this complexity head-on.
+Wind alone shows why routing matters. Flight time is distance divided by ground speed, $t = d/(v_{\text{air}} + v_{\text{wind}})$. A 5,000 km leg at 900 km/h takes 5 hours with a 100 km/h tailwind but 6.25 hours with the same headwind: 25% more time and roughly 25% more fuel.
+
+Finding the best wind-aware path for a single flight is a shortest-path problem that classical computers already solve well (Dijkstra's algorithm runs in polynomial time). The truly hard part is the combinatorial layer on top: assigning aircraft, crews and gates across thousands of daily flights, where the number of combinations explodes. That is where quantum optimization methods are being explored.
 
 ## 🎛️ Quantum Algorithms: Solving the Unsolvable
 
-Quantum computers leverage the principles of quantum mechanics to perform certain computations exponentially faster than classical computers. This quantum advantage is particularly evident in optimization problems, making quantum algorithms a perfect fit for airline routing.
+Quantum computers leverage the principles of quantum mechanics to perform certain computations exponentially faster than classical computers. For scheduling and routing, though, no exponential speedup is known, and the realistic hope is better heuristics or modest (up to quadratic) speedups.
 
-One prominent example is the Quantum Approximate Optimization Algorithm (QAOA), a hybrid quantum-classical algorithm that can find near-optimal solutions to combinatorial optimization problems. By encoding the routing problem into a cost function and applying a series of quantum gates, QAOA can explore a vast number of possible routes simultaneously, quickly converging on the most optimal solution.
+One prominent example is the Quantum Approximate Optimization Algorithm (QAOA), a hybrid quantum-classical algorithm that can find near-optimal solutions to combinatorial optimization problems. QAOA encodes the routing problem into a cost function and uses interference to make good solutions more likely to be measured. It doesn't read out all routes at once: each run returns one sample, and its quality has to be compared against the best classical solvers.
 
 ## 💰 Billions in Cost Savings
 

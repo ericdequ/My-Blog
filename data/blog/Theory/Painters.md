@@ -21,6 +21,9 @@ images: ['https://www.rics-notebook.com/articleimage/Theory/Painters.webp']
 
 ## 🌌 Introduction: A Cosmic Odyssey
 
+<LeanProof id="painters" />
+
+
 Welcome, intrepid explorers of the cosmic realm! Prepare to have your perception of reality and time fundamentally altered as we embark on a captivating journey through the observer effect and the expansion of space. In this article, we will explore the profound idea that our perception of reality and the passage of time are intimately connected to our motion through the cosmos. We will delve into the notion that we are the painters of reality, actively creating our experiences as we navigate the vast expanse of space, while the memory of our collective journey is woven into the tapestry of universal consciousness through the enigmatic threads of quantum entanglement. So, buckle up and get ready for a thought-provoking expedition through the very fabric of existence!
 
 ## 🔍 The Observer Effect: A Quantum Revelation
@@ -39,7 +42,7 @@ The observer effect has profound implications for our understanding of reality a
 
 As we navigate through the fabric of space, our perception and interactions with the world around us may be likened to the strokes of a painter's brush on the cosmic canvas. Each glance, each measurement, each conscious act of observation contributes to the creation and manifestation of the reality we experience.
 
-This notion of reality as a co-creation between the observer and the observed finds resonance in various spiritual and philosophical traditions, which have long emphasized the power of consciousness in shaping the world we inhabit. The observer effect provides a scientific basis for this ancient wisdom, hinting at the fundamental interconnectedness between mind and matter.
+This notion of reality as a co-creation between the observer and the observed finds resonance in various spiritual and philosophical traditions, which have long emphasized the power of consciousness in shaping the world we inhabit. Some see the observer effect as echoing this ancient wisdom. In physics, though, the "observer" can be any detector or stray photon that records information, so the connection to mind is a philosophical interpretation rather than an experimental result.
 
 ## 🌠 The Expansion of Space: A Cosmic Dance
 
@@ -47,13 +50,15 @@ This notion of reality as a co-creation between the observer and the observed fi
 
 As we contemplate the nature of time and our perception of it, we cannot ignore the majestic cosmic dance unfolding around us: the expansion of space itself. The universe, born in the fiery crucible of the Big Bang, has been expanding ever since, carrying galaxies and stars along in its grand waltz.
 
-This perpetual motion of space may hold the key to unlocking the enigma of time perception. As we are carried along by the expansion of the universe, our experience of time becomes intricately linked to our motion through space. The faster we move through the cosmic expanse, the slower time seems to pass, a phenomenon known as time dilation in Einstein's special relativity.
+This perpetual motion of space may hold the key to unlocking the enigma of time perception. As we are carried along by the expansion of the universe, our experience of time becomes intricately linked to our motion through space. In special relativity, the faster a clock moves relative to an observer, the slower it ticks, a phenomenon known as time dilation. Cosmic expansion works differently: galaxies are not racing *through* space but are carried apart *with* it, and clocks at rest relative to the expanding universe all share the same "cosmic time."
 
 The spacetime interval (ds) between two events, given by the equation:
 
-ds² = -c²dt² + dx² + dy² + dz²
+$$
+ds^2 = -c^2\,dt^2 + dx^2 + dy^2 + dz^2
+$$
 
-where c is the speed of light, dt is the time difference, and dx, dy, and dz are the spatial differences, encapsulates this intimate connection between space and time.
+where $c$ is the speed of light, $dt$ is the time difference, and $dx$, $dy$, and $dz$ are the spatial differences, encapsulates this intimate connection between space and time. Its key property is that every inertial observer computes the same $ds^2$, even though they disagree about $dt$ and $dx$ separately.
 
 ### 🎨 The Painter's Journey: Traversing the Cosmic Canvas
 
@@ -73,7 +78,7 @@ Entanglement suggests that the universe is fundamentally interconnected, with ea
 
 ### 🧩 The Collective Consciousness: A Tapestry of Shared Experiences
 
-The idea of a collective consciousness, a universal mind that encompasses the experiences and memories of all entities, has long been a staple of spiritual and philosophical thought. The concept of quantum entanglement provides a scientific basis for this notion, hinting at the possibility that our individual experiences and memories are not isolated but are instead woven into a vast tapestry of shared consciousness.
+The idea of a collective consciousness, a universal mind that encompasses the experiences and memories of all entities, has long been a staple of spiritual and philosophical thought. Some draw a poetic parallel with quantum entanglement, imagining our individual experiences woven into a vast tapestry of shared consciousness. As physics, entanglement is fragile, is quickly destroyed by interaction with the environment, and cannot carry messages, so this is an evocative metaphor rather than a scientific basis.
 
 As we navigate the cosmic expanse, our experiences and observations may be encoded into the entangled fabric of reality, contributing to the collective memory of the universe. This shared consciousness may serve as a repository for the history of our cosmic journey, preserving the brushstrokes of reality painted by countless observers throughout space and time.
 
@@ -111,21 +116,27 @@ For those keen to delve deeper into the mathematical foundations of the concepts
 
 The spacetime interval (ds) between two events, as described in special relativity, is given by:
 
-ds² = -c²dt² + dx² + dy² + dz²
+$$
+ds^2 = -c^2\,dt^2 + dx^2 + dy^2 + dz^2
+$$
 
 where c is the speed of light, dt is the time difference, and dx, dy, and dz are the spatial differences between the events.
 
 The expansion of the universe is governed by the Friedmann equations, derived from Einstein's field equations of general relativity. The first Friedmann equation relates the expansion rate of the universe (ȧ) to its energy content:
 
-(ȧ/a)² = (8πG/3)ρ - (k/a²) + (Λ/3)
+$$
+\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3}
+$$
 
-where a is the scale factor of the universe, G is Newton's gravitational constant, ρ is the energy density of the universe, k is the curvature parameter, and Λ is the cosmological constant.
+where $a$ is the scale factor of the universe, $G$ is Newton's gravitational constant, $\rho$ is the mass density (energy density divided by $c^2$), $k$ is the curvature parameter, and $\Lambda$ is the cosmological constant. Today's expansion rate is the Hubble constant $H_0 = \dot a/a \approx 70$ km/s/Mpc, and its inverse, the Hubble time $1/H_0 \approx 14$ billion years, is close to the measured age of the universe, 13.8 billion years.
 
 The mathematical description of quantum entanglement involves the concept of quantum states and the tensor product of Hilbert spaces. For a bipartite quantum system consisting of subsystems A and B, the entangled state |ψ⟩ can be expressed as:
 
-|ψ⟩ = Σᵢ cᵢ |ψᵢ⟩ₐ ⊗ |ψᵢ⟩ᵦ
+$$
+|\psi\rangle = \sum_i c_i\, |\psi_i\rangle_A \otimes |\psi_i\rangle_B, \qquad \sum_i |c_i|^2 = 1
+$$
 
-where cᵢ are complex coefficients, |ψᵢ⟩ₐ and |ψᵢ⟩ᵦ are the individual quantum states of subsystems A and B, respectively, and ⊗ denotes the tensor product.
+where $c_i$ are complex coefficients, $|\psi_i\rangle_A$ and $|\psi_i\rangle_B$ are orthonormal states of subsystems A and B, and $\otimes$ denotes the tensor product. The state is entangled exactly when more than one $c_i$ is nonzero (the Schmidt decomposition).
 
 These equations provide a glimpse into the mathematical framework that underlies our understanding of space, time, and the enigmatic phenomena of quantum mechanics.
 

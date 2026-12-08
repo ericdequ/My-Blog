@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/Math/UnitCircle.webp']
 
 # 🔍 Introduction: Exploring the World of Sine and Cosine 🔍
 
+<LeanProof id="unit-circle" />
+
+
 Trigonometry is a fascinating branch of mathematics that deals with the relationships between the sides and angles of triangles. At the heart of trigonometry lie the sine and cosine functions, which are essential tools for modeling periodic phenomena and solving a wide range of problems in science, engineering, and everyday life.
 
 In this blog post, we will dive deep into the meaning of sine and cosine waves, explore the significance of the unit circle, and discover how these concepts can help us map problems in a new and illuminating way.
@@ -25,7 +28,9 @@ The sine function, denoted as sin(θ), represents the vertical component or heig
 
 Mathematically, the sine of an angle θ is defined as:
 
-sin(θ) = opposite / hypotenuse
+$$
+\sin\theta = \frac{\text{opposite}}{\text{hypotenuse}}
+$$
 
 where "opposite" is the length of the side opposite to the angle θ in a right triangle, and "hypotenuse" is the length of the longest side of the triangle.
 
@@ -35,7 +40,9 @@ The cosine function, denoted as cos(θ), represents the horizontal component or 
 
 Mathematically, the cosine of an angle θ is defined as:
 
-cos(θ) = adjacent / hypotenuse
+$$
+\cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}}
+$$
 
 where "adjacent" is the length of the side adjacent to the angle θ in a right triangle, and "hypotenuse" is the length of the longest side of the triangle.
 
@@ -60,7 +67,13 @@ There are several key angles in the unit circle that serve as reference points f
 - 3π/2 radians (270°): (0, -1)
 - 2π radians (360°): (1, 0)
 
-By memorizing these key angles and their corresponding coordinates, we can quickly determine the sine and cosine values for any angle in the unit circle.
+Every point on the unit circle satisfies $x^2 + y^2 = 1$, which is the Pythagorean identity
+
+$$
+\sin^2\theta + \cos^2\theta = 1
+$$
+
+You can check the list: $(\sqrt3/2)^2 + (1/2)^2 = 3/4 + 1/4 = 1$ and $(\sqrt2/2)^2 + (\sqrt2/2)^2 = 2/4 + 2/4 = 1$. By memorizing these key angles and their corresponding coordinates, and using symmetry in the other three quadrants, we can quickly determine the sine and cosine values for many angles on the unit circle.
 
 # 🗺️ Mapping Problems with Sine and Cosine 🗺️
 
@@ -72,9 +85,11 @@ One of the most important applications of sine and cosine is in modeling periodi
 
 For example, consider a simple pendulum swinging back and forth. The angle θ between the pendulum and the vertical axis can be modeled using a cosine function:
 
-θ(t) = θ₀ cos(ωt + φ)
+$$
+\theta(t) = \theta_0 \cos(\omega t + \varphi), \qquad \omega = \sqrt{g/L}
+$$
 
-where θ₀ is the initial angle, ω is the angular frequency, t is time, and φ is the phase shift.
+where $\theta_0$ is the amplitude (the largest swing), $\omega$ is the angular frequency, $t$ is time, $\varphi$ is the phase shift, $g$ is gravitational acceleration and $L$ the pendulum's length. This holds for small swings (below about 15°). The period is $T = 2\pi\sqrt{L/g}$, so a 1 m pendulum ticks about every 2.0 seconds.
 
 ## 🌉 Solving Triangles and Trigonometric Equations 🌉
 
@@ -82,13 +97,17 @@ Sine and cosine functions are also essential tools for solving triangles and tri
 
 For instance, suppose we want to find the height of a tree that casts a 20-meter shadow when the angle of elevation from the tip of the shadow to the top of the tree is 30°. We can solve this problem using the tangent function, which is defined as:
 
-tan(θ) = opposite / adjacent
+$$
+\tan\theta = \frac{\text{opposite}}{\text{adjacent}}
+$$
 
 In this case, the opposite side is the height of the tree (h), and the adjacent side is the length of the shadow (20 m). Plugging in the values, we get:
 
-tan(30°) = h / 20
+$$
+\tan 30^\circ = \frac{h}{20}
+$$
 
-Solving for h, we find that the height of the tree is approximately 11.55 meters.
+Since $\tan 30^\circ = 1/\sqrt3$, we get $h = 20/\sqrt3 \approx 11.55$ meters (11.547 m).
 
 # 🎉 Conclusion: Embracing the Power of Sine and Cosine 🎉
 

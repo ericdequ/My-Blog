@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/IOT/Relationship.webp']
 
 # What is a relationship-based IoT model? 🤔
 
+<LeanProof id="iot-relationship" />
+
+
 A relationship-based IoT model is a type of IoT model that uses relationships
 between devices to create a more comprehensive view of the world. In a
 relationship-based IoT model, devices are not only able to communicate with each
@@ -63,8 +66,20 @@ the most common methods include:
   because they can provide the best of both worlds: the efficiency of a graph
   database and the flexibility of a NoSQL database. 🌐
 
+# The Math of Relationships 📐
+
+Relationships grow much faster than devices. With $n$ devices there are
+
+$$
+\binom{n}{2} = \frac{n(n-1)}{2}
+$$
+
+possible pairwise relationships: 499,500 for just 1,000 devices. Storing every possible pair (an $n \times n$ matrix) wastes space, because real devices link to only a few others. A graph that stores only actual links grows with the number of edges $E$: 1,000 devices with 10 links each is 5,000 edges, about 1% of all possible pairs. Finding everything connected to a device takes time proportional to $n + E$ with breadth-first search. Reach also explodes with hops: with 10 links per device, three hops can touch up to $10^3 = 1000$ devices, which is why graph queries usually cap how deep they look. These counts are checked in the Lean card at the top of this post.
+
 # Conclusion 🎉
 
 Relationship-based IoT models are a powerful tool that can be used to improve
 the accuracy, efficiency, and security of IoT applications. If you are looking
-for a way to improve your IoT applications,
+for a way to improve your IoT applications, start by mapping how your devices
+actually relate to each other. That graph is often where the most useful
+insight lives. 🌐
