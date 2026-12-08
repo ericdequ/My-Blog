@@ -20,13 +20,16 @@ images: ['https://www.rics-notebook.com/articleimage/Logistics/QuantumLogistics.
 
 ## 🌐 Quantum Computing: A Game-Changer for Logistics
 
+<LeanProof id="quantum-logistics" />
+
+
 In the fast-paced world of logistics, efficiency is paramount. Enter quantum computing, a revolutionary technology poised to transform the industry, enabling unparalleled optimization, cost savings, and energy conservation.
 
 ## 🚚 Optimizing Supply Chain Management
 
 Quantum computers excel at solving complex optimization problems, making them ideal for streamlining logistics processes. By leveraging quantum algorithms, companies can:
 
-1. **Optimize Routes**: Quantum computers can analyze vast amounts of data to determine the most efficient routes for deliveries, reducing fuel consumption and minimizing delivery times.
+1. **Optimize Routes**: A driver with 120 stops can visit them in $120!$ different orders, a number with 199 digits. No computer, classical or quantum, checks them all. Good routing relies on clever heuristics, which quantum algorithms aim to improve. The baseline is already strong: UPS reports that its classical ORION routing system saves about 100 million miles and 10 million gallons of fuel a year.
 2. **Enhance Inventory Management**: By processing complex datasets, quantum computers can help predict demand, optimize stock levels, and minimize inventory costs.
 3. **Streamline Warehouse Operations**: Quantum algorithms can optimize warehouse layouts, picking routes, and resource allocation, boosting efficiency and reducing labor costs.
 

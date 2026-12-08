@@ -17,6 +17,9 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/PhaseEstimation.web
 
 ## 🌌 Introduction to Phase Estimation
 
+<LeanProof id="phase-estimation" />
+
+
 The phase estimation algorithm is a crucial tool in the quantum computing toolkit, enabling various applications such as Shor's factorization algorithm and quantum simulations. It allows us to estimate the phase θ of an eigenvalue of a unitary operator U with an eigenvector |ψ⟩. This capability is foundational for many quantum algorithms that leverage the unique properties of quantum mechanics.
 
 ## 🔍 How Phase Estimation Works
@@ -25,7 +28,7 @@ The phase estimation algorithm is a crucial tool in the quantum computing toolki
 
 The phase estimation algorithm starts with two registers:
 1. **First Register:** Contains n qubits initialized in the ground state |0⟩.
-2. **Second Register:** Represents the state |ψ⟩, which is an eigenvector of the unitary operator U with an unknown eigenvalue e^(2πiθ).
+2. **Second Register:** Represents the state |ψ⟩, which is an eigenvector of the unitary operator U with an unknown eigenvalue $e^{2\pi i\theta}$, $0 \le \theta < 1$.
 
 The number of qubits n determines the accuracy of the phase estimation, with larger n providing higher precision.
 
@@ -33,25 +36,31 @@ The number of qubits n determines the accuracy of the phase estimation, with lar
 
 The protocol begins by creating a superposition state in the first register:
 
-1/√(2^n) ∑(k=0 to 2^n-1) |k⟩
+$$
+\frac{1}{\sqrt{2^n}} \sum_{k=0}^{2^n-1} |k\rangle
+$$
 
-Next, controlled-U operations are applied on the state |ψ⟩, where the integer k in U^k depends on the individual controlling qubit in the first register.
+Next, controlled-$U$ operations are applied to $|\psi\rangle$: qubit $j$ of the first register controls $U^{2^j}$. Since $U^{2^j}|\psi\rangle = e^{2\pi i\, 2^j\theta}|\psi\rangle$, the phase is "kicked back" onto the control qubit, and together the controls apply $U^k$ for the integer $k$ they encode.
 
 ### Inverse Quantum Fourier Transform
 
 The first register, prior to the inverse quantum Fourier transform, can be expressed as:
 
-1/√(2^n) ∑(k=0 to 2^n-1) e^(2πiθk) |k⟩
+$$
+\frac{1}{\sqrt{2^n}} \sum_{k=0}^{2^n-1} e^{2\pi i \theta k} |k\rangle
+$$
 
 Applying the inverse quantum Fourier transform yields:
 
-1/(2^n) ∑(m=0 to 2^n-1) ∑(k=0 to 2^n-1) e^(2πi((kθ - m)/2^n)) |m⟩
+$$
+\frac{1}{2^n} \sum_{m=0}^{2^n-1} \left[\sum_{k=0}^{2^n-1} e^{2\pi i k(\theta - m/2^n)}\right] |m\rangle
+$$
 
-The sum in the square brackets simplifies to a geometric series, enabling the estimation of the phase θ.
+The sum in the square brackets is a geometric series. If $\theta = m_0/2^n$ exactly, it equals $2^n$ for $m = m_0$ and $0$ for every other $m$, so measuring the register returns $m_0$ and hence $\theta$ with certainty.
 
 ### Measurement and Precision
 
-The precision of the phase estimation is determined by the number of qubits n. The phase θ can be expressed with n bits, providing an approximation with a precision of 2^(-n).
+The precision of the phase estimation is determined by the number of qubits $n$. When $\theta$ is not an exact $n$-bit fraction, the measurement returns the closest $n$-bit estimate with probability at least $4/\pi^2 \approx 0.405$, giving precision $2^{-n}$. To get $t$ correct bits with probability at least $1-\varepsilon$, use $n = t + \lceil \log_2(2 + \tfrac{1}{2\varepsilon}) \rceil$ qubits (Nielsen & Chuang). The key steps are machine-checked in the card at the top of this post.
 
 ## 🌟 Applications of Phase Estimation
 
@@ -65,7 +74,7 @@ Phase estimation also plays a significant role in quantum simulations. For insta
 
 ### Variational Quantum Eigensolver (VQE)
 
-Another application is the Variational Quantum Eigensolver (VQE), which combines quantum and classical computing to find the eigenvalues of Hamiltonians, particularly useful in quantum chemistry and condensed matter physics.
+VQE is best understood as an *alternative* to phase estimation rather than an application of it. Phase estimation needs deep, coherent circuits but returns an eigenvalue to $n$ bits in one run. VQE uses shallow circuits that today's noisy hardware can run, at the cost of many repetitions and a classical optimizer, and only gives an upper bound on the ground-state energy.
 
 ## 🌐 Challenges and Future Directions
 

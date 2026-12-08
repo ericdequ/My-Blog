@@ -19,6 +19,9 @@ images: ['https://www.quantumcybersolutions.com/OPD/integrated-quantum-navigatio
 
 ## 🌌 The Need for Precise Navigation in Orbital Package Delivery
 
+<LeanProof id="q-navigation" />
+
+
 In the complex and dynamic environment of orbital package delivery, precise navigation and control are essential. Vehicles must be able to accurately determine their position, velocity, and orientation, and make precise adjustments to their trajectory to ensure safe and efficient delivery.
 
 However, traditional navigation systems based on classical sensors and electronics have limitations in terms of sensitivity, stability, and accuracy. This is where quantum sensing and navigation technologies come into play, offering unprecedented levels of precision and enabling new capabilities in space logistics.
@@ -29,15 +32,21 @@ At the heart of quantum navigation are quantum accelerometers and gyroscopes bas
 
 ### Atom Interferometry
 
-In an atom interferometer, a beam of atoms is split into two paths using a laser pulse. The atoms in each path are then subjected to different accelerations or rotations, causing a phase shift between the two paths. When the paths are recombined, the resulting interference pattern reveals the magnitude of the acceleration or rotation with incredible precision.
+In an atom interferometer, a beam of atoms is split into two paths using a laser pulse. The atoms in each path are then subjected to different accelerations or rotations, causing a phase shift between the two paths. When the paths are recombined, the resulting interference pattern reveals the magnitude of the acceleration or rotation with incredible precision. For an accelerometer, the phase is
+
+$$
+\Delta\phi = k_{\text{eff}}\, a\, T^2
+$$
+
+where $k_{\text{eff}} \approx 4\pi/\lambda$ is set by the lasers ($\approx 1.6 \times 10^7$ rad/m for rubidium at 780 nm) and $T$ is the time between pulses. With $T = 0.1$ s, Earth's gravity produces about $1.6 \times 10^6$ radians of phase, so resolving one milliradian means sensing about $6 \times 10^{-9}$ m/s².
 
 Quantum accelerometers and gyroscopes based on atom interferometry offer several key advantages over classical devices:
 
 - Sensitivity: Atom interferometers can detect accelerations and rotations orders of magnitude smaller than those measurable by classical sensors. This enables the detection of minute changes in velocity and orientation, critical for precise navigation and control.
 
-- Stability: Unlike classical sensors, which can drift over time due to factors such as temperature fluctuations and material degradation, atom interferometers are inherently stable. The atoms themselves serve as the measurement reference, providing a stable and reproducible standard.
+- Stability: Classical sensors drift over time due to factors such as temperature fluctuations and material degradation. Atom interferometers use identical atoms as their reference, so they drift far less. This matters because position error from an uncorrected bias $b$ grows as $\tfrac{1}{2} b t^2$: a 10 μg bias gives about 636 m of error after one hour, while a sensor 1000 times more stable gives about 64 cm.
 
-- Accuracy: By leveraging the fundamental properties of atoms, atom interferometers can provide absolute measurements of acceleration and rotation, eliminating the need for calibration and ensuring long-term accuracy.
+- Accuracy: By leveraging the fundamental properties of atoms, atom interferometers provide absolute measurements of acceleration and rotation that need far less calibration, though they still require careful control of laser alignment, magnetic fields and vibration.
 
 In the context of orbital package delivery, quantum accelerometers and gyroscopes can be used to:
 
@@ -65,7 +74,7 @@ By mapping the gravitational field along the delivery route, quantum gravimeters
 
 Precise timing is essential for navigation and coordination in orbital package delivery. Vehicles need to synchronize their operations with ground stations and other assets, and maintain accurate positioning relative to their target.
 
-Quantum clocks, such as those based on trapped ions or optical lattices, offer an unprecedented level of timing precision, far surpassing that of classical atomic clocks. These clocks leverage the stable and well-defined energy transitions in atoms or ions to provide an ultra-precise frequency reference.
+Optical clocks, based on trapped ions or atoms held in optical lattices, offer an unprecedented level of timing precision, far surpassing the microwave caesium clocks used in GPS today. (All atomic clocks are quantum devices; the optical ones simply tick about 100,000 times faster.) Timing translates directly into distance: light travels about 30 cm per nanosecond, so a 1 ns clock error means about 30 cm of range error. These clocks leverage the stable and well-defined energy transitions in atoms or ions to provide an ultra-precise frequency reference.
 
 In the context of orbital package delivery, quantum clocks can be used to:
 

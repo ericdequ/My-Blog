@@ -11,13 +11,18 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/QG.webp']
 
 # 🌌 Quantum Gravity: Bridging the Microscopic and Cosmic Realms 🌌
 
+<LeanProof id="quantum-gravity" />
+
+
 Quantum gravity stands at the forefront of theoretical physics, representing the holy grail of a unified theory that could describe all fundamental forces of nature. This field aims to reconcile Einstein's general relativity with quantum mechanics, potentially revealing the quantum nature of spacetime itself.
 
 # 🧲 The Challenge: Incompatible Frameworks 🧲
 
 The core challenge in quantum gravity arises from the apparent incompatibility between general relativity and quantum mechanics. General relativity describes gravity as the curvature of spacetime:
 
-G_μν = (8πG/c^4)T_μν
+$$
+G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}
+$$
 
 Where:
 - G_μν is the Einstein tensor
@@ -27,7 +32,9 @@ Where:
 
 Quantum mechanics, on the other hand, describes the behavior of matter and energy at the smallest scales using the Schrödinger equation:
 
-iℏ ∂/∂t |ψ⟩ = H |ψ⟩
+$$
+i\hbar \frac{\partial}{\partial t}|\psi\rangle = \hat{H}|\psi\rangle
+$$
 
 Where:
 - ℏ is the reduced Planck constant
@@ -40,35 +47,45 @@ Several approaches have been proposed to reconcile these frameworks:
 
 ## 1. String Theory
 
-String theory posits that all particles are actually tiny vibrating strings. The graviton, the hypothetical particle that mediates gravity, emerges as a particular vibrational mode of these strings. The energy of a string is given by:
+String theory posits that all particles are actually tiny vibrating strings. The graviton, the hypothetical particle that mediates gravity, emerges as a particular vibrational mode of these strings. The masses of string states are fixed by how excited the string is:
 
-E = (n - a) / α'
+$$
+\alpha' M^2 = N - a \quad \text{(open strings)}, \qquad \alpha' M^2 = 4(N - a) \quad \text{(closed strings)}
+$$
 
 Where:
-- n is the excitation number
-- a is a constant that depends on the string theory variant
-- α' is the Regge slope parameter
+- $N$ is the excitation level
+- $a$ is a constant ($a = 1$ for the bosonic string; in superstring theory the lightest states are massless)
+- $\alpha'$ is the Regge slope parameter, related to the string length by $\ell_s = \sqrt{\alpha'}$
+
+It is the mass squared, not the energy, that is linear in $N$. For closed bosonic strings, level $N = 1$ is massless, and that is where the graviton appears.
 
 ## 2. Loop Quantum Gravity
 
 Loop quantum gravity attempts to quantize spacetime itself, suggesting that space is composed of discrete "loops" at the Planck scale. The area operator in this theory has a discrete spectrum:
 
-A = 8πγl_p^2 Σ_i √(j_i(j_i + 1))
+$$
+A = 8\pi\gamma\,\ell_p^2 \sum_i \sqrt{j_i(j_i + 1)}
+$$
 
 Where:
 - γ is the Immirzi parameter
 - l_p is the Planck length
-- j_i are half-integer spin numbers
+- $j_i = \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots$ are the spins on the links crossing the surface
+
+Because $j(j+1)$ grows with $j$, the smallest nonzero area comes from a single $j = \tfrac{1}{2}$ link: space has a minimum quantum of area, the "area gap."
 
 ## 3. Causal Dynamical Triangulations
 
 This approach models spacetime as a collection of simplices (higher-dimensional triangles). The path integral for quantum gravity in this framework is:
 
-Z = Σ_T e^(iS_EH[T])
+$$
+Z = \sum_T \frac{1}{C_T}\, e^{iS_{EH}[T]/\hbar}
+$$
 
 Where:
 - T represents a triangulation
-- S_EH is the Einstein-Hilbert action
+- $S_{EH}$ is the Einstein–Hilbert action evaluated on that triangulation, and $C_T$ its symmetry factor (in practice the sum is computed after a Wick rotation to imaginary time)
 
 # 🌠 Key Concepts in Quantum Gravity 🌠
 
@@ -78,13 +95,17 @@ Several important concepts emerge in the study of quantum gravity:
 
 The Planck scale represents the regime where quantum gravitational effects become significant. The Planck length is given by:
 
-l_p = √(ℏG/c^3) ≈ 1.6 × 10^-35 m
+$$
+\ell_p = \sqrt{\frac{\hbar G}{c^3}} \approx 1.616 \times 10^{-35}\ \text{m}
+$$
 
 ## 2. Holographic Principle
 
 The holographic principle suggests that the information content of a volume of space can be described by a theory on its boundary. This is expressed in the holographic entropy bound:
 
-S ≤ A / (4l_p^2)
+$$
+S \le \frac{k_B A}{4\ell_p^2}
+$$
 
 Where:
 - S is the entropy
@@ -94,7 +115,9 @@ Where:
 
 Many approaches to quantum gravity suggest that spacetime itself may be an emergent phenomenon from more fundamental quantum entities. This idea is encapsulated in the AdS/CFT correspondence, where:
 
-Z_CFT = Z_gravity
+$$
+Z_{\text{CFT}} = Z_{\text{gravity}}
+$$
 
 Here, the partition function of a conformal field theory (CFT) is equated with the partition function of a gravitational theory in anti-de Sitter (AdS) space.
 

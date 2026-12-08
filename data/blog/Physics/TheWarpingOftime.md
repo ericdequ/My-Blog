@@ -19,61 +19,34 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/TheWarpingOftime.we
 
 ## ⏰ The Elasticity of Time: A Relativistic Perspective
 
+<LeanProof id="time-warping" />
+
+
 Time, once thought to be an immutable constant, has been revealed to be a malleable entity that can stretch and contract depending on the observer's frame of reference. This mind-bending concept, known as time dilation, is a cornerstone of Einstein's special theory of relativity. Let's explore how time bends as objects approach the speed of light.
 
 ### 🚀 Time Dilation: Slowing Down at High Velocities
 
 According to special relativity, as an object's velocity approaches the speed of light, time begins to slow down for that object relative to a stationary observer. This phenomenon is described by the time dilation formula:
 
-$
-
-$\Delta t' = \frac{\Delta t}{\sqrt{1 - \frac{v^2}{c^2}}}$
-
-$
+$$
+\Delta t = \frac{\Delta \tau}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma\, \Delta \tau
+$$
 
 Where:
 
-- 
+- $\Delta \tau$ is the *proper time*: the interval recorded by a clock moving with the object
+- $\Delta t$ is the interval measured by the stationary observer for the same events
+- $v$ is the velocity of the moving object
+- $c$ is the speed of light (approximately 299,792,458 meters per second)
 
-$\Delta t'$
-
- is the time interval experienced by the moving object
-- 
-
-$\Delta t$
-
- is the time interval experienced by the stationary observer
-- 
-
-$v$
-
- is the velocity of the moving object
-- 
-
-$c$
-
- is the speed of light (approximately 299,792,458 meters per second)
-
-As the velocity (
-
-$v$
-
-) approaches the speed of light (
-
-$c$
-
-), the denominator of the fraction approaches zero, causing the time interval experienced by the moving object (
-
-$\Delta t'$
-
-) to increase dramatically. In other words, time slows down significantly for objects traveling at relativistic speeds.
+As the velocity ($v$) approaches the speed of light ($c$), the denominator approaches zero, so $\gamma$ grows without bound. A given stretch of the moving object's own time $\Delta\tau$ then corresponds to a much longer interval $\Delta t$ for the stationary observer. In other words, the moving clock runs slow. At $v = 0.6c$, $\gamma = 1.25$: while 10 years pass on Earth, only 8 pass on the ship.
 
 ### 🌍 Everyday Examples of Time Dilation
 
 While the effects of time dilation are most noticeable at velocities close to the speed of light, they can also be observed in everyday situations:
 
-1. **GPS Satellites**: GPS satellites orbit the Earth at high speeds, experiencing time dilation relative to clocks on the ground. To maintain accurate timekeeping, GPS systems must account for this relativistic effect.
-2. **Particle Accelerators**: In particle accelerators, such as the Large Hadron Collider (LHC), subatomic particles are accelerated to near-light speeds. At these velocities, the particles experience time dilation, allowing scientists to study their behavior and interactions.
+1. **GPS Satellites**: GPS satellites orbit the Earth at about 3.9 km/s, so special relativity slows their clocks by about 7.2 μs per day. General relativity matters even more: the weaker gravity at their altitude speeds them up by about 45.9 μs per day. GPS corrects for the net +38.7 μs per day.
+2. **Particle Accelerators**: In particle accelerators, such as the Large Hadron Collider (LHC), subatomic particles are accelerated to near-light speeds; LHC protons reach $\gamma \approx 7000$. Unstable particles live correspondingly longer in the lab frame. Muons, with a 2.2 μs lifetime at rest, survive the trip down from the upper atmosphere only because of time dilation.
 
 ## 🌡️ Temperature: The Dance of Molecules
 
@@ -83,34 +56,16 @@ Temperature, a concept familiar to us all, is fundamentally linked to the motion
 
 The kinetic energy of a molecule is directly proportional to its temperature. The average kinetic energy of molecules in a substance is given by:
 
-$
-
-$\frac{1}{2}mv^2 = \frac{3}{2}k_BT$
-
-$
+$$
+\frac{1}{2}m\langle v^2 \rangle = \frac{3}{2}k_BT \quad\Longrightarrow\quad v_{\text{rms}} = \sqrt{\frac{3k_BT}{m}}
+$$
 
 Where:
 
-- 
-
-$m$
-
- is the mass of the molecule
-- 
-
-$v$
-
- is the average velocity of the molecules
-- 
-
-$k_B$
-
- is the Boltzmann constant (approximately 1.380649 × 10^-23 J/K)
-- 
-
-$T$
-
- is the absolute temperature in Kelvin
+- $m$ is the mass of the molecule
+- $\langle v^2 \rangle$ is the mean of the squared speed, and $v_{\text{rms}}$ its square root (the root-mean-square speed, slightly larger than the average speed)
+- $k_B$ is the Boltzmann constant (approximately 1.380649 × 10^-23 J/K)
+- $T$ is the absolute temperature in Kelvin
 
 As the temperature increases, the average velocity of the molecules also increases. This means that at higher temperatures, molecules are moving faster and colliding more frequently.
 
@@ -118,7 +73,7 @@ As the temperature increases, the average velocity of the molecules also increas
 
 The increased molecular speed at higher temperatures can affect the perception of time for individual particles. As particles move faster, they experience time dilation relative to slower-moving particles. This effect is described by the relativistic time dilation formula mentioned earlier.
 
-However, it's important to note that the time dilation experienced by individual particles due to temperature is extremely small and typically negligible in everyday situations. The velocities of molecules, even at high temperatures, are still far below the speed of light, where relativistic effects become significant.
+However, it's important to note that the time dilation experienced by individual particles due to temperature is extremely small. A water molecule at 300 K has $v_{\text{rms}} \approx 645$ m/s, about $2 \times 10^{-6}$ of light speed, so its clock runs slow by roughly $\langle v^2\rangle / 2c^2 \approx 2 \times 10^{-12}$. Precision atomic clocks do correct for this effect, but in everyday life it is negligible.
 
 ## 🌌 Implications and Future Explorations
 

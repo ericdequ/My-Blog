@@ -11,31 +11,36 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/ACQCompute.webp']
 
 # The Quantum Revolution: Harnessing Nature's Alternating Currents for Sustainable Computing
 
+<LeanProof id="ai-energy" />
+
+
 ## Introduction
 
 Just as Nikola Tesla famously stated that "nature is not DC, it alternates," we are now on the cusp of a technological revolution that recognizes the inherently quantum mechanical nature of the world. Classical computers, like DC currents, have been the backbone of our digital infrastructure for decades. However, the immense energy consumption of AI models and data centers is becoming increasingly unsustainable. It's time to look towards quantum computing, the AC current of the computing world, to pave the way for a more energy-efficient and environmentally friendly future.
 
 ## The Energy Crisis in AI and Data Centers
 
-The rapid growth of AI and the increasing demand for data storage and processing have led to a staggering energy consumption in the tech industry. In 2023, OpenAI reported spending $700,000 per day on energy and compute resources. The table below illustrates the projected electricity consumption for different AI usage scenarios:
+The rapid growth of AI and the increasing demand for data storage and processing have led to a staggering energy consumption in the tech industry. In 2023, analysts at SemiAnalysis estimated that running ChatGPT cost OpenAI around \$700,000 per day in compute (an outside estimate, not a figure OpenAI reported). The table below illustrates projected electricity consumption for different AI usage scenarios (590 million visits, 1–10 queries per visit). Total electricity is simply queries × electricity per query: The table below illustrates the projected electricity consumption for different AI usage scenarios:
 
 | Scenario description                   | Queries per visit | Total queries | Electricity per query | Total electricity consumption, kWh |
 | -------------------------------------- | ----------------- | ------------- | --------------------- | ---------------------------------- |
-| Queries = low / efficiency = low       | 1                 | 590,000,000   | 0.0039                | 2,336,400                          |
-| Queries = medium / efficiency = low    | 5                 | 2,950,000,000 | 0.0039                | 11,682,000                         |
-| Queries = high / efficiency = low      | 10                | 5,900,000,000 | 0.0039                | 23,364,000                         |
-| Queries = low / efficiency = medium    | 1                 | 590,000,000   | 0.0029                | 1,752,300                          |
-| Queries = medium / efficiency = medium | 5                 | 2,950,000,000 | 0.0029                | 8,761,500                          |
-| Queries = high / efficiency = medium   | 10                | 5,900,000,000 | 0.0029                | 17,523,000                         |
-| Queries = low / efficiency = high      | 1                 | 590,000,000   | 0.0019                | 1,168,200                          |
-| Queries = medium / efficiency = high   | 5                 | 2,950,000,000 | 0.0019                | 5,841,000                          |
-| Queries = high / efficiency = high     | 10                | 5,900,000,000 | 0.0019                | 11,682,000                         |
+| Queries = low / efficiency = low       | 1                 | 590,000,000   | 0.00396               | 2,336,400                          |
+| Queries = medium / efficiency = low    | 5                 | 2,950,000,000 | 0.00396               | 11,682,000                         |
+| Queries = high / efficiency = low      | 10                | 5,900,000,000 | 0.00396               | 23,364,000                         |
+| Queries = low / efficiency = medium    | 1                 | 590,000,000   | 0.00297               | 1,752,300                          |
+| Queries = medium / efficiency = medium | 5                 | 2,950,000,000 | 0.00297               | 8,761,500                          |
+| Queries = high / efficiency = medium   | 10                | 5,900,000,000 | 0.00297               | 17,523,000                         |
+| Queries = low / efficiency = high      | 1                 | 590,000,000   | 0.00198               | 1,168,200                          |
+| Queries = medium / efficiency = high   | 5                 | 2,950,000,000 | 0.00198               | 5,841,000                          |
+| Queries = high / efficiency = high     | 10                | 5,900,000,000 | 0.00198               | 11,682,000                         |
+
+Electricity per query is in kWh: 0.00396 kWh is 3.96 Wh, roughly ten times a typical web search. (Earlier versions of this table showed 0.0039, 0.0029 and 0.0019, which do not multiply out to the totals; the corrected figures do, and every row is machine-checked in the card above.)
 
 This immense energy consumption not only contributes to the climate crisis but also puts a significant financial strain on companies.
 
 ## The Quantum Solution
 
-Quantum computers, by harnessing the principles of quantum mechanics, offer a path to drastically reduce the energy consumption of computing systems. Just as AC currents are more efficient for transmitting electricity over long distances, quantum computers can perform certain computations exponentially faster than classical computers, leading to significant energy savings.
+Quantum computers, by harnessing the principles of quantum mechanics, may reduce the energy cost of *specific* computations. For problems with a proven large speedup, such as simulating molecules or factoring, a quantum computer could finish with vastly fewer operations, and so use less energy, even though today's machines need dilution refrigerators drawing around 10–25 kW. For most everyday workloads, including running today's AI models, no quantum speedup is known, so the energy gains are targeted, not across the board. (The AC analogy has limits too: AC won for power grids because transformers make voltage easy to change, while high-voltage DC is actually more efficient over the very longest distances.)
 
 ### Quantum Hardware Accelerators
 

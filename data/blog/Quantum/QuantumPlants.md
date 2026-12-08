@@ -22,6 +22,9 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/QuantumPlants.webp'
 
 ## 🌿🔬 Quantum Sensors: Unlocking the Mysteries of Plant Communication and Quantum Processes
 
+<LeanProof id="quantum-plants" />
+
+
 As our understanding of quantum mechanics deepens, the potential applications of quantum technologies in various fields are expanding rapidly. One such promising area is the use of quantum sensors to explore the quantum properties of plants. By leveraging the precision and sensitivity of these advanced tools, researchers aim to unlock insights into how plants communicate and perform quantum processes at room temperature. Let's delve into this fascinating frontier of science and explore the transformative potential of quantum sensors in plant biology.
 
 ### 🔭 What Are Quantum Sensors?
@@ -30,7 +33,7 @@ Quantum sensors are devices that utilize quantum phenomena, such as superpositio
 
 Key types of quantum sensors include:
 
-1. **Quantum Magnetometers**: These sensors measure magnetic fields with extreme precision, often using nitrogen-vacancy (NV) centers in diamonds.
+1. **Quantum Magnetometers**: These sensors measure magnetic fields with extreme precision, often using nitrogen-vacancy (NV) centers in diamonds. An NV electron spin's two resonance lines split by $\Delta f = 2\gamma B$ with $\gamma \approx 28$ GHz/T, so even a 1 μT field shifts them by 56 kHz. Averaging over $N$ independent spins improves precision by $\sqrt{N}$, and entangled spins can in principle approach $N$.
 2. **Quantum Gravimeters**: Used to measure gravitational forces with high accuracy, leveraging atomic interferometry.
 3. **Quantum Photonic Sensors**: These devices utilize the quantum properties of light to detect changes in the environment at a photonic level.
 
@@ -38,8 +41,8 @@ Key types of quantum sensors include:
 
 Plants exhibit a range of fascinating quantum phenomena that have intrigued scientists for decades. Notable examples include:
 
-1. **Photosynthesis**: Quantum coherence has been observed in the energy transfer processes within photosynthetic complexes. This coherence allows for highly efficient energy transfer, even at room temperature.
-2. **Magnetoreception**: Some plants and microorganisms exhibit magnetoreception, the ability to sense magnetic fields, which may involve quantum processes at the molecular level.
+1. **Photosynthesis**: Long-lived oscillations seen in photosynthetic complexes (first reported in 2007) were taken as signs of quantum coherence in energy transfer. Later work showed many of them are mostly vibrational, and whether electronic coherence actually boosts efficiency is still debated. What is certain is that the initial light absorption and charge separation are quantum processes with near-unit quantum efficiency. A red photon at 680 nm, the wavelength used by photosystem II, carries $E = hc/\lambda \approx 1239.84/680 \approx 1.82$ eV.
+2. **Magnetoreception**: Migratory birds sense Earth's magnetic field (about 50 μT), probably through the "radical pair" mechanism in cryptochrome proteins, a genuinely quantum spin effect. Plants contain cryptochromes too, and some studies report weak magnetic effects on plant growth, but whether plants use them to sense fields is far from settled.
 3. **Chemical Signaling**: Plants communicate through a complex network of chemical signals, and quantum sensors could reveal the quantum mechanical underpinnings of these interactions.
 
 ### 🔬 Quantum Sensors in Plant Research: Unveiling the Hidden World

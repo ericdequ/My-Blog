@@ -11,9 +11,12 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/WirelessEnergy.webp
 
 # The Magic of Wireless Power Transmission: Unleashing Tesla's Vision
 
+<LeanProof id="wireless-resonance" />
+
+
 ## Introduction
 
-Imagine a world where wires are a thing of the past, where your devices charge themselves seamlessly, and where lighting shows and performance arts take on a magical quality. This is the promise of wireless power transmission, a technology that has captured the imagination of scientists and engineers for over a century. In this post, well explore the principles behind wireless power transmission, its potential applications, and how you can build your own Tesla coil-based devices to experience the magic firsthand.
+Imagine a world where wires are a thing of the past, where your devices charge themselves seamlessly, and where lighting shows and performance arts take on a magical quality. This is the promise of wireless power transmission, a technology that has captured the imagination of scientists and engineers for over a century. In this post, we'll explore the principles behind wireless power transmission, its potential applications, and how you can build your own Tesla coil-based devices to experience the magic firsthand.
 
 ## The Science of Wireless Power Transmission
 
@@ -21,89 +24,36 @@ At the heart of wireless power transmission lies the concept of resonant inducti
 
 ### Resonant Inductive Coupling
 
-The efficiency of resonant inductive coupling depends on several factors, including the distance between the coils, their size, and the frequency of the alternating current. The optimal frequency for power transmission, 
+The efficiency of resonant inductive coupling depends on several factors, including the distance between the coils, their size, and the frequency of the alternating current. The optimal frequency for power transmission, $f_0$, is given by:
 
-$f_0$
+$$
+f_0 = \frac{1}{2\pi\sqrt{LC}}
+$$
 
-, is given by:
+Where $L$ is the inductance of the coils (in henries) and $C$ is the capacitance (in farads). For example, $L = 10\ \mu$H and $C = 100$ nF give $f_0 \approx 159$ kHz, inside the 87–205 kHz band used by Qi phone chargers.
 
-$f_0 = \frac{1}{2\pi\sqrt{LC}}$
+For two coaxial coils a distance $R$ apart (large compared with their radii), the mutual inductance and the power delivered to a matched load $R_L$ are
 
-Where 
-
-$L$
-
- is the inductance of the coils (in henries) and 
-
-$C$
-
- is the capacitance (in farads).
-
-The power transferred, 
-
-$P$
-
-, can be calculated using the following equation:
-
-$P = \frac{\mu_0 \pi N_1 N_2 r_1^2 r_2^2 I_1^2 \omega^2}{2R} \cdot e^{-\frac{2R}{\delta}}$
+$$
+M \approx \frac{\mu_0 \pi N_1 N_2 r_1^2 r_2^2}{2R^3}, \qquad P = \frac{(\omega M I_1)^2}{4R_L} \propto \frac{1}{R^6}
+$$
 
 Where:
 
-- 
+- $\mu_0$ is the permeability of free space ($4\pi \times 10^{-7} H/m$)
+- $N_1$ and $N_2$ are the number of turns in the transmitter and receiver coils
+- $r_1$ and $r_2$ are the radii of the coils (m)
+- $I_1$ is the current in the transmitter coil (A)
+- $\omega$ is the angular frequency (rad/s)
+- $R$ is the distance between the coils (m), and $R_L$ the load resistance (Ω)
 
-$\mu_0$
+Resonance is what makes this practical. With coupling coefficient $k = M/\sqrt{L_1 L_2}$ and coil quality factors $Q_1, Q_2$, the best possible link efficiency is
 
- is the permeability of free space (
+$$
+\eta_{\max} = \frac{k^2 Q_1 Q_2}{\left(1 + \sqrt{1 + k^2 Q_1 Q_2}\right)^2}
+$$
 
-$4\pi \times 10^{-7} H/m$
-
-)
-- 
-
-$N_1$
-
- and 
-
-$N_2$
-
- are the number of turns in the transmitter and receiver coils
-- 
-
-$r_1$
-
- and 
-
-$r_2$
-
- are the radii of the coils (m)
-- 
-
-$I_1$
-
- is the current in the transmitter coil (A)
-- 
-
-$\omega$
-
- is the angular frequency (rad/s)
-- 
-
-$R$
-
- is the distance between the coils (m)
-- 
-
-$\delta$
-
- is the skin depth (m), given by:
-
-$\delta = \sqrt{\frac{2}{\mu_0 \sigma \omega}}$
-
-Where 
-
-$\sigma$
-
- is the conductivity of the medium (S/m).
+Even a weak coupling of $k = 0.1$ reaches about 82% with $Q_1 = Q_2 = 100$, because high-$Q$ coils trade lost coupling for stored energy. But $k$ itself falls as $1/R^3$, so efficiency still collapses beyond a few coil diameters. Near conductive materials, fields also decay within a skin depth $\delta = \sqrt{2/(\mu_0 \sigma \omega)}$, where $\sigma$ is the conductivity (S/m). These numbers are checked in the Lean card at the top of this post.
 
 ## Applications of Wireless Power Transmission
 
@@ -127,11 +77,7 @@ To experience the magic of wireless power transmission firsthand, you can build 
 
 1. **Gather the necessary components:** You'll need a high-voltage transformer, a capacitor, a spark gap, a primary coil, a secondary coil, and a power supply.
 
-2. **Calculate the optimal frequency:** Use the equation for 
-
-$f_0$
-
- to determine the ideal resonant frequency for your coils, based on their inductance and capacitance.
+2. **Calculate the optimal frequency:** Use the equation for $f_0$ to determine the ideal resonant frequency for your coils, based on their inductance and capacitance.
 
 3. **Wind the coils:** Carefully wind the primary and secondary coils, ensuring that they have the correct number of turns and spacing.
 
@@ -141,7 +87,7 @@ $f_0$
 
 6. **Experiment with wireless power transmission:** Place a receiver coil near your Tesla coil and observe the transfer of energy. Try powering small devices or creating your own lighting displays.
 
-Remember to always prioritize safety when working with high-voltage devices and to follow proper guidelines and regulations.
+Remember to always prioritize safety when working with high-voltage devices and to follow proper guidelines and regulations. The primary capacitor can hold a lethal charge even after the supply is switched off. Also keep in mind that a Tesla coil is a showpiece rather than an efficient power link: it radiates most of its energy as sparks, sound and RF, and practical wireless chargers use the tightly tuned, low-voltage coils described above.
 
 ## Conclusion
 

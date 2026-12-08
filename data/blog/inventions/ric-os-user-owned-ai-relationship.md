@@ -15,6 +15,8 @@ images: ['https://github.com/user-attachments/assets/3f689535-1597-48f1-a513-af9
 
 ![Ric OS cover image](https://github.com/user-attachments/assets/3f689535-1597-48f1-a513-af9f4be95ef7)
 
+<LeanProof id="ric-os" />
+
 # Ric OS
 
 ## The Private Operating Layer for a User-Owned Relationship With AI

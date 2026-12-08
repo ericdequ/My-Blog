@@ -21,9 +21,12 @@ images: ['https://www.rics-notebook.com/articleimage/portfoliooptimization.webp'
 
 ## 🌐 Introduction to Quantum Portfolio Optimization
 
+<LeanProof id="portfolio" />
+
+
 Portfolio optimization is a critical task in finance, involving the selection of assets to maximize returns while minimizing risk. As the number of assets and constraints increases, the optimization problem becomes increasingly complex, making it challenging for classical computers to solve efficiently. Quantum computing offers a potential solution, leveraging the principles of quantum mechanics to perform complex calculations and optimize portfolios more effectively.
 
-In this blog post, well dive deep into the technical details of quantum portfolio optimization, exploring the specific algorithms and quantum mechanics principles used. well also discuss how financial data is translated into quantum circuits and how quantum computing can revolutionize portfolio optimization in the finance industry.
+In this blog post, we'll dive deep into the technical details of quantum portfolio optimization, exploring the specific algorithms and quantum mechanics principles used. We'll also discuss how financial data is translated into quantum circuits and how quantum computing can revolutionize portfolio optimization in the finance industry.
 
 ## 🔢 Quantum Mechanics Principles in Portfolio Optimization
 
@@ -51,93 +54,72 @@ These algorithms leverage the power of quantum computing to solve portfolio opti
 
 To perform quantum portfolio optimization, financial data must be encoded into quantum circuits. This involves mapping the assets and their characteristics (e.g., expected returns, risks, correlations) onto qubits and quantum gates.
 
-One common approach is to use amplitude encoding, where the asset weights are encoded into the amplitudes of the quantum states. For example, a portfolio with two assets can be represented by a quantum state |ψ⟩ = α|00⟩ + β|01⟩ + γ|10⟩ + δ|11⟩, where the amplitudes α, β, γ, and δ correspond to the weights of the assets.
+One approach is amplitude encoding, where numbers are stored in the amplitudes of a quantum state. Two qubits hold four amplitudes, $|\psi\rangle = \alpha|00\rangle + \beta|01\rangle + \gamma|10\rangle + \delta|11\rangle$, which must satisfy $|\alpha|^2 + |\beta|^2 + |\gamma|^2 + |\delta|^2 = 1$, so they can encode the weights of up to *four* assets. For weights $w_i \ge 0$ summing to 1, use amplitudes $\sqrt{w_i}$, so that measurement probabilities equal the weights. In general, $n$ assets need only $\lceil \log_2 n \rceil$ qubits this way, but loading arbitrary data can itself be expensive.
 
-Another approach is to use angle encoding, where the asset weights are encoded into the rotation angles of the quantum gates. For example, a portfolio with two assets can be represented by a quantum circuit that applies a rotation gate R(θ₁) to the first qubit and a rotation gate R(θ₂) to the second qubit, where the angles θ₁ and θ₂ correspond to the weights of the assets.
+Another approach is angle encoding, where each value sets a rotation angle, for example $R_y(\theta_i)$ on qubit $i$, using one qubit per asset. A third, basis encoding, is the one QAOA uses: each qubit is a yes/no decision to hold an asset.
 
-The choice of encoding scheme depends on the specific problem and the quantum algorithm used. Amplitude encoding is often used with QAOA and VQE, while angle encoding is commonly used with QAE.
+The choice of encoding scheme depends on the specific problem and the quantum algorithm used. QAOA and annealing use basis encoding for asset selection, variational circuits often use angle encoding, and amplitude estimation (QAE) uses amplitude encoding of a return distribution to estimate risk measures with a quadratic speedup over classical Monte Carlo sampling.
 
-## 🚀 Quantum Circuit Example for Portfolio Optimization
+## 📐 The Math Being Optimized
 
-To illustrate how quantum portfolio optimization works in practice, let's consider a simple example using the QAOA algorithm and amplitude encoding.
+Classical portfolio theory (Markowitz, 1952) is the problem every quantum method has to solve. For weights $w$ (summing to 1), expected returns $\mu$ and covariance matrix $\Sigma$:
 
-Suppose we have a portfolio with two assets, A and B, and we want to find the optimal allocation that maximizes the expected return while keeping the risk below a certain threshold. We can encode this problem into a quantum circuit as follows:
+$$
+\text{return} = \mu^\top w, \qquad \text{risk}^2 = \sigma^2 = w^\top \Sigma w
+$$
 
-1. Initialize a quantum circuit with two qubits, representing the two assets.
-2. Apply a Hadamard gate to each qubit to create a superposition of all possible asset allocations.
-3. Apply a parameterized quantum circuit, consisting of a series of rotation gates and entanglement gates, to evolve the quantum state towards the optimal solution.
-4. Measure the qubits to obtain the optimal asset allocation.
+For two assets the minimum-risk weight in asset A has a closed form:
 
-The parameterized quantum circuit can be optimized using a classical optimizer, such as gradient descent, to find the optimal values of the parameters that maximize the expected return while satisfying the risk constraint.
+$$
+w_A^* = \frac{\sigma_B^2 - \sigma_{AB}}{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}}
+$$
 
-Here's an example of what the quantum circuit might look like using the Qiskit library in Python:
+Take $\mu = (5\%, 7\%)$, $\sigma_A^2 = 0.04$, $\sigma_B^2 = 0.06$ and $\sigma_{AB} = 0.02$. Then $w_A^* = 0.04/0.06 = 2/3$, the minimum variance is $1/30$, and the lowest achievable risk is $\sigma \approx 18.3\%$, with a return of about 5.67%. So a 10% risk limit for these two assets **cannot be met by any portfolio**, and a correct optimizer, quantum or classical, must report the problem as infeasible. (An earlier version of this post used that limit in its example.)
+
+Quantum algorithms like QAOA work on a discrete version: choose which assets to hold, $x_i \in \{0, 1\}$, by minimising a QUBO (quadratic unconstrained binary optimization) cost
+
+$$
+C(x) = q\, x^\top \Sigma x - \mu^\top x + \lambda \Big(\sum_i x_i - B\Big)^2
+$$
+
+where $q$ sets risk aversion, $B$ is the number of assets to hold, and $\lambda$ penalises breaking the budget. Each qubit is one asset's yes/no decision. QAOA prepares a state concentrated on low-cost selections, and the result can be checked against exhaustive search for small cases.
+
+## 🚀 Runnable Example
+
+This plain NumPy version computes the exact answers a quantum optimizer would be benchmarked against:
 
 ```python
-from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute, Aer
+import itertools
+import numpy as np
 
-# Define the problem parameters
-expected_returns = [0.05, 0.07]  # Expected returns of assets A and B
-covariance_matrix = [[0.04, 0.02], [0.02, 0.06]]  # Covariance matrix of asset returns
-risk_threshold = 0.1  # Maximum acceptable risk
+# Problem data from the example above
+mu = np.array([0.05, 0.07])                      # expected returns
+Sigma = np.array([[0.04, 0.02], [0.02, 0.06]])   # covariance matrix
 
-# Define the quantum circuit
-qr = QuantumRegister(2)
-cr = ClassicalRegister(2)
-qc = QuantumCircuit(qr, cr)
+# 1) Continuous Markowitz: minimum-variance weights, w ∝ Σ⁻¹·1
+ones = np.ones(len(mu))
+w = np.linalg.solve(Sigma, ones)
+w /= w.sum()
+print("min-variance weights:", w.round(4))               # [0.6667 0.3333]
+print("risk σ:", np.sqrt(w @ Sigma @ w).round(4))        # 0.1826 > 0.10 → the 10% limit is infeasible
+print("return:", (w @ mu).round(4))                       # 0.0567
 
-# Apply Hadamard gates to create superposition
-qc.h(qr)
+# 2) Discrete asset selection as a QUBO (what QAOA / annealers sample from):
+#    choose x ∈ {0,1}ⁿ to minimise  q·xᵀΣx − μᵀx + λ(Σx − B)²
+def qubo_cost(x, mu, Sigma, q=1.0, budget=1, lam=1.0):
+    x = np.asarray(x)
+    return q * x @ Sigma @ x - mu @ x + lam * (x.sum() - budget) ** 2
 
-# Apply parameterized quantum circuit
-params = [0.1, 0.2, 0.3, 0.4]  # Initial parameter values
-qc.rx(params[0], qr[0])
-qc.rx(params[1], qr[1])
-qc.cx(qr[0], qr[1])
-qc.rz(params[2], qr[0])
-qc.rz(params[3], qr[1])
+def solve_qubo_exhaustively(mu, Sigma, **kw):
+    """Exact answer by brute force over all 2ⁿ selections: fine for small n,
+    and the reference a quantum optimizer must match."""
+    best = min(itertools.product([0, 1], repeat=len(mu)), key=lambda x: qubo_cost(x, mu, Sigma, **kw))
+    return best, qubo_cost(best, mu, Sigma, **kw)
 
-# Measure the qubits
-qc.measure(qr, cr)
-
-# Optimize the parameters using a classical optimizer
-def objective_function(params):
-    # Execute the quantum circuit with the current parameters
-    backend = Aer.get_backend('qasm_simulator')
-    result = execute(qc, backend, shots=1024).result()
-    counts = result.get_counts(qc)
-
-    # Calculate the expected return and risk of the portfolio
-    expected_return = 0
-    for outcome, count in counts.items():
-        x = int(outcome, 2) / (2**2 - 1)
-        expected_return += x * (expected_returns[0] * x + expected_returns[1] * (1 - x)) * count / 1024
-
-    risk = np.sqrt(x**2 * covariance_matrix[0][0] + (1 - x)**2 * covariance_matrix[1][1] + 2 * x * (1 - x) * covariance_matrix[0][1])
-
-    # Penalize portfolios that exceed the risk threshold
-    if risk > risk_threshold:
-        expected_return -= 1000
-
-    return -expected_return  # Negative sign for minimization
-
-from scipy.optimize import minimize
-
-result = minimize(objective_function, params, method='COBYLA')
-optimal_params = result.x
-
-# Execute the quantum circuit with the optimal parameters to get the final portfolio allocation
-qc.assign_parameters(optimal_params)
-backend = Aer.get_backend('qasm_simulator')
-result = execute(qc, backend, shots=1024).result()
-counts = result.get_counts(qc)
-
-optimal_allocation = int(list(counts.keys())[0], 2) / (2**2 - 1)
-print(f"Optimal allocation: {optimal_allocation:.2f} in Asset A, {1 - optimal_allocation:.2f} in Asset B")
+print("best selection (budget = 1 asset):", solve_qubo_exhaustively(mu, Sigma, q=0.5))
 ```
 
-In this example, we define a quantum circuit with two qubits, representing a portfolio with two assets. We apply Hadamard gates to create a superposition of all possible asset allocations, and then apply a parameterized quantum circuit to evolve the quantum state towards the optimal solution. The parameters of the quantum circuit are optimized using a classical optimizer (in this case, the COBYLA algorithm from the SciPy library) to maximize the expected return while keeping the risk below a specified threshold.
-
-Finally, we execute the quantum circuit with the optimal parameters to obtain the final portfolio allocation.
+To run the same QUBO on quantum hardware or a simulator, pass $\Sigma$, $\mu$, $q$, $B$ and $\lambda$ to a QAOA implementation (for example via the `qiskit-optimization` package) and compare its answer with `solve_qubo_exhaustively`. The two-asset numbers in this section are machine-checked in the Lean card at the top of this post.
 
 ## 🎉 Conclusion
 

@@ -18,13 +18,16 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/Hybrid.webp']
 
 ## 🌌 Introduction to Hybrid Quantum-Classical Computing with Ternary Logic
 
+<LeanProof id="ternary-logic" />
+
+
 In the pursuit of pushing the boundaries of computational power, researchers are exploring the integration of quantum and classical computing paradigms. A promising approach is the use of ternary logic, where each computational unit can exist in three states: -1, 0, and 1. This post delves into the theory behind building a hybrid quantum-classical computer using this ternary system, aiming to significantly enhance the speed and efficiency of computations.
 
 ## 🔍 Ternary Logic: A Step Beyond Binary
 
 ### Understanding Ternary States
 
-Traditional binary computing relies on bits that represent either 0 or 1. In contrast, ternary logic introduces a third state, enabling each unit (termed as a 'trit') to represent -1, 0, or 1. This expansion allows for more information to be processed per computational cycle, potentially leading to increased computational density and speed.
+Traditional binary computing relies on bits that represent either 0 or 1. In contrast, ternary logic introduces a third state, enabling each unit (termed as a 'trit') to represent -1, 0, or 1. This expansion allows for more information per unit: a trit carries $\log_2 3 \approx 1.585$ bits, so five trits ($3^5 = 243$ values) hold as much as nearly eight bits ($2^8 = 256$). Using the digits $-1, 0, +1$ ("balanced ternary") also represents negative numbers without a separate sign bit: three trits cover every integer from $-13$ to $13$ exactly once, since $9a + 3b + c$ with $a, b, c \in \{-1, 0, 1\}$ takes 27 distinct values.
 
 ### Quantum and Classical Integration
 
@@ -36,9 +39,11 @@ Hybrid quantum-classical computing combines the strengths of classical processor
 
 The core component of this hybrid system is the Quantum Ternary Logic Unit (QTLU). These units operate on quantum states that are designed to represent -1, 0, and 1. The states can be mapped as follows:
 
-1. **Negative Voltage (-1)**: Corresponds to a specific quantum state, potentially a superposition or specific spin orientation.
-2. **Positive Voltage (1)**: Another distinct quantum state, opposite to the negative voltage state.
-3. **Off (0)**: Represents the absence of a state or a neutral position in the quantum system.
+1. **−1**: one basis state of a three-level quantum system (a *qutrit*), for example spin projection $m = -1$ of a spin-1 particle.
+2. **+1**: a second basis state, spin projection $m = +1$.
+3. **0**: the third basis state, $m = 0$. In a qutrit, "0" is a real state, not the absence of one.
+
+A general qutrit state is a superposition $\alpha|{-1}\rangle + \beta|0\rangle + \gamma|{+1}\rangle$ with $|\alpha|^2 + |\beta|^2 + |\gamma|^2 = 1$, and $n$ qutrits span a $3^n$-dimensional space instead of $2^n$.
 
 ### Classical Interface
 
@@ -54,7 +59,7 @@ To interface with classical computing components, digital-to-ternary converters 
 
 ### Increased Information Density
 
-Ternary systems can represent more information per unit compared to binary systems. This increased density can lead to higher data throughput and more efficient memory usage.
+Ternary systems can represent more information per unit compared to binary systems. By the classic *radix economy* measure (digits × states per digit), base 3 is the most economical whole-number base: counting past 729 takes 6 trits (6 × 3 = 18) versus 10 bits (10 × 2 = 20). The ideal base is actually $e \approx 2.718$, and 3 is the closest integer. In practice, binary still wins on hardware simplicity and noise margins.
 
 ### Enhanced Computational Speed
 

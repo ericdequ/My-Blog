@@ -12,15 +12,24 @@ images: ['https://techcrunch.com/wp-content/uploads/2024/05/GettyImages-11480931
 
 ![Sperm Whale](https://techcrunch.com/wp-content/uploads/2024/05/GettyImages-114809316.jpg?resize=1200,675)
 
+<LeanProof id="whale-codas" />
+
+
 In a groundbreaking study published under the title "Contextual and Combinatorial Structure in Sperm Whale Vocalizations," researchers at MIT CSAIL and Project CETI have made significant strides in deciphering the complex communication systems of sperm whales. By harnessing the power of machine learning, they have uncovered what appears to be a sperm whale "alphabet," shedding new light on the intricate world of cetacean communication.
 
 This remarkable discovery not only deepens our understanding of these magnificent creatures but also highlights the immense potential of technology in unraveling the mysteries of animal communication. As we continue to develop and refine these tools, we stand on the brink of a new era of scientific exploration, one that promises to reshape our relationship with the natural world.
 
 ## 🐋 Decoding the Language of Sperm Whales
 
-The study, led by CSAIL director Daniela Rus, focused on sperm whale codas—a series of clicks that serve various linguistic functions. By applying machine learning techniques to a dataset of 8,719 codas, the researchers discovered previously undescribed variations in coda structure, revealing a complex combinatorial coding system.
+The study, led by MIT PhD student Pratyusha Sharma with senior authors including CSAIL director Daniela Rus and Project CETI's Shane Gero, focused on sperm whale codas—a series of clicks that serve various communicative functions. By applying machine learning techniques to a dataset of 8,719 codas, the researchers discovered previously undescribed variations in coda structure, revealing a complex combinatorial coding system.
 
-This breakthrough challenges our previous understanding of sperm whale communication, which had identified around 150 distinct coda types. The new findings suggest that these codas are not arbitrary but rather form a sophisticated phonetic alphabet, allowing whales to combine individually meaningless elements into larger, meaningful units—a concept known as duality of patterning, which was previously thought to be unique to human language.
+This breakthrough challenges our previous understanding of sperm whale communication. Across all clans, researchers had catalogued around 150 coda types, and 21 had been described for the Caribbean clan studied here. The new analysis treats each coda as a combination of features:
+
+$$
+\text{coda} = (\text{rhythm},\ \text{tempo},\ \text{rubato},\ \text{ornamentation})
+$$
+
+There are 18 rhythm types and 5 tempo types, so $18 \times 5 = 90$ rhythm–tempo pairs before rubato (gradual stretching or shrinking across a sequence) and ornamentation (an extra click) are layered on. The authors found at least 143 combinations in frequent use, about 6.8 times the 21 types previously described for the clan, "nearly an order of magnitude more distinguishable codas." The findings suggest a combinatorial system, in which a few simple features combine to make many distinct signals, much as phonemes combine in human speech. Whether the codas carry *meaning* in the way words do is still an open question. The counts are checked in the Lean card at the top of this post.
 
 ## 🎵 The Music of Whale Communication
 

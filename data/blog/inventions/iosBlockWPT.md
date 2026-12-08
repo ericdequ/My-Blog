@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/inventions/iosBlockWPT.webp
 
 ## 🌟 Integrating Blockchain, IoT, and Wireless Power Transfer: A Comprehensive Tech Stack for the Future
 
+<LeanProof id="iot-power" />
+
+
 In the ever-evolving landscape of technology, integrating Blockchain (BC), Internet of Things (IoT), and Wireless Power Transfer (WPT) offers a promising future. This comprehensive tech stack addresses current technological limitations while unlocking new possibilities. Let’s dive into the synergies, challenges, and solutions of combining these cutting-edge technologies.
 
 ## 📚 Blockchain (BC) + Internet of Things (IoT)
@@ -75,7 +78,7 @@ In the ever-evolving landscape of technology, integrating Blockchain (BC), Inter
 
 #### Why It Makes Sense
 
-- **Data as Transaction Gas**: The data processed can act as the gas required for blockchain transactions.
+- **Paying for Computation**: On blockchains like Ethereum, "gas" measures computation and is paid in the network's currency, so data itself can't pay for gas. What IoT can do is cut costs by batching many sensor readings into one transaction, or by anchoring only a hash of the data on-chain.
 - **Secure Peer-to-Peer Networks**: Builds a secure data storage system for peer-to-peer networks.
 
 #### What Is Still Lacking
@@ -120,6 +123,16 @@ In the ever-evolving landscape of technology, integrating Blockchain (BC), Inter
 
 - **Long-Distance Efficiency**: Further innovation is needed to make wireless power transfer efficient over longer distances.
 - **Power Consumption**: Addressing the high power consumption of IoT devices remains a challenge.
+
+## 🔋 The Power Budget
+
+How much power can wireless transfer actually give an IoT device? For radio-frequency harvesting, the Friis equation gives the received power:
+
+$$
+P_r = P_t\, G_t\, G_r \left(\frac{\lambda}{4\pi d}\right)^2
+$$
+
+A 1 W transmitter at 915 MHz ($\lambda \approx 33$ cm) with simple antennas delivers about **6.8 μW at 10 m**, and a quarter of that at 20 m. That comfortably runs a sensor that sleeps most of the time and wakes to send a reading, since such sensors average microwatts. It is about 150,000 times too little for a device drawing 1 W, which is the scale of a full blockchain node. Proof-of-work mining is out of the question. The practical design is light clients on the devices, with heavier validation (ideally proof-of-stake, which cut Ethereum's energy use by over 99.9% in 2022) on mains-powered gateways. These figures are checked in the Lean card at the top of this post.
 
 ## 🏗️ Complete Tech Stack
 

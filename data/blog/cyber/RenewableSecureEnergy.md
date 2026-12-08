@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/RenewableSecureEnergy.webp'
 
 # 🔌 Rethinking the Power Grid: The Need for Change 🔌
 
+<LeanProof id="grid-resilience" />
+
+
 The US power grid is a marvel of modern engineering, a vast network of interconnected systems that delivers electricity to millions of homes and businesses across the country. However, the centralized nature of this infrastructure also makes it inherently vulnerable to a range of threats, from natural disasters to cyber attacks.
 
 In recent years, we have seen the devastating impact that these threats can have:
@@ -34,6 +37,11 @@ Localized renewable energy sources offer a range of benefits over traditional ce
 | 🌊 Micro-Hydro Systems | Minimal water usage, flexible generation       |
 
 But perhaps most importantly, localized renewable energy sources can help to **decentralize** the power grid, making it more resilient and less vulnerable to disruption. Instead of relying on a small number of large power plants, a decentralized grid would consist of a network of smaller, interconnected microgrids, each capable of operating independently in the event of a failure elsewhere in the system.
+
+The math behind both claims is simple:
+
+- **Losses.** Power lost in a line is $P_{\text{loss}} = I^2 R$, and the current needed is $I = P/V$. Sending 1 MW at 10 kV through 10 Ω loses 100 times more than sending it at 100 kV. Generating near the load avoids many of those losses; in the US, about 5% of electricity is lost in transmission and distribution.
+- **Redundancy.** If one central plant fails with probability $p$, everyone loses power with probability $p$. With $N$ microgrids that fail independently, all of them fail with probability $p^N$. For $p = 1\%$ and $N = 3$, that is one in a million. The catch is *independently*: one hurricane can hit all three, so microgrids should be spread out and draw on different sources (solar, wind, storage) to keep failures uncorrelated.
 
 This decentralized approach would not only make the grid more secure but also more flexible and adaptable. With a greater variety of energy sources and a more distributed network of generation and storage, the grid would be better equipped to handle fluctuations in demand and supply, as well as the increasing integration of electric vehicles and other new technologies.
 

@@ -12,6 +12,9 @@ images: ['https://www.rics-notebook.com/FLOWPhysics-from-jpg.webp']
 
 # 🧩 The Modular Machine Age: A Marketplace for Hardware Invention
 
+<LeanProof id="tvinci" />
+
+
 There’s a revolution coming—and it's made of **pipe joints, multiplexer chips, custom sprinkler heads, and AI-engineered chassis frames**.
 
 For too long, hardware innovation has been locked behind:
@@ -60,6 +63,22 @@ Get Paid EveryTime Invention used
 - Even if 100 other people contributed—**you all share based on usage %.**
 
 It’s **Lego meets Spotify meets SolidWorks**—with **royalties at the bolt level.**
+
+### 🧮 The Royalty Math
+
+Every machine's royalties are just a sum over its parts:
+
+$$
+R = \sum_i p_i \times n_i
+$$
+
+where $p_i$ is part $i$'s price per use and $n_i$ is how many the machine uses. A multiplexer priced at 3¢ used 100 times earns its inventor $3 \times 100 = 300$¢, or \$3.00. Add four valves at 25¢ and the machine owes 400¢ in total. All amounts are kept in whole cents, so when the platform takes its fee $f$ (in basis points) the split is
+
+$$
+\text{platform} = \left\lfloor \frac{R \cdot f}{10{,}000} \right\rfloor, \qquad \text{creators} = R - \text{platform}
+$$
+
+and no cent is ever created or lost to rounding. These calculations are checked in the Lean card at the top of this post.
 
 ---
 
@@ -133,9 +152,7 @@ Welcome to the **age of programmable hardware.**
 
 Let’s build the world—**one piece at a time.**
 
-Certainly. Here's a full markdown-formatted visionary blog post introducing your invention hardware platform—a hybrid of **open-source hardware**, **decentralized IP**, **quantum simulation**, **AI-driven design**, and **marketplace monetization**. Think of it as the **GitHub + App Store + Amazon + NikeID of atoms and engineering modules.**
 
-Absolutely. Here's the expanded section you requested, seamlessly integrated into the original blog post structure to reflect a deeper ecosystem of **local fabrication**, **collaborative creation**, and **decentralized business generation** on the hardware invention platform.
 
 ---
 

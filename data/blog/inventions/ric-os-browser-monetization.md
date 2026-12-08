@@ -16,6 +16,8 @@ images: ['https://github.com/user-attachments/assets/f91f15e6-9f1e-4c8f-93d4-6e8
 
 ![Ric OS and Ric Browser monetization cover image](https://github.com/user-attachments/assets/f91f15e6-9f1e-4c8f-93d4-6e8c0431af07)
 
+<LeanProof id="ric-monetization" />
+
 # Ric OS + Ric Browser Monetization
 
 ## Privacy Is Free. Disclosure Is Negotiated. Users Share in the Value.

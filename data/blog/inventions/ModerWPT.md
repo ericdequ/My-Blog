@@ -12,6 +12,9 @@ images: ['https://www.rics-notebook.com/articleimage/inventions/ModerWPT.webp']
 
 ## 🌟 Exploring Wireless Power Transmission: From Tesla's Vision to Modern Applications
 
+<LeanProof id="wpt-beaming" />
+
+
 Wireless Power Transmission (WPT) has captured the imagination of scientists and innovators for over a century. Originally envisioned by Nikola Tesla, WPT promises a future where energy can be transmitted without wires, leading to more sustainable and flexible power solutions. This blog post explores the invention, issues, capabilities, and key technologies of WPT, and how it integrates into the broader tech stack.
 
 ## ⚡ The Invention of Wireless Power Transmission
@@ -52,6 +55,25 @@ Despite the challenges, WPT offers several promising capabilities that could rev
 
 - **Charging on the Go**: Devices can be charged wirelessly, providing greater convenience and flexibility.
 - **Uninterrupted Power Supply**: Continuous power delivery without the need for plug-ins can enhance the usability of mobile and remote devices.
+
+## 📐 The Physics of Distance
+
+How far power can travel depends on which field carries it:
+
+- **Coupled coils (near field):** power falls as $1/R^6$, so it only works over centimetres to a few metres.
+- **Beams (far field):** a focused microwave or laser beam spreads out, so received power falls only as $1/D^2$ (Friis):
+
+$$
+P_r = P_t\, G_t\, G_r \left(\frac{\lambda}{4\pi D}\right)^2
+$$
+
+For a beam to deliver most of its power, the antennas must be large compared with the beam's natural spread. Goubau's parameter captures this:
+
+$$
+\tau = \frac{\sqrt{A_t A_r}}{\lambda D}, \qquad \eta \approx 1 - e^{-\tau^2}
+$$
+
+With $\tau = 2$, about 98% of the beam is captured. For space solar power from geostationary orbit ($D = 36{,}000$ km) at 5.8 GHz ($\lambda \approx 5.2$ cm), a 1 km transmitter needs a receiving antenna about 4.7 km across. That is feasible, but it shows why such systems are enormous. These figures are checked in the Lean card at the top of this post.
 
 ## 🔑 Key Technologies in Wireless Power Transmission
 
