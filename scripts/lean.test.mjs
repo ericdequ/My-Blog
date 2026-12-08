@@ -18,18 +18,26 @@ test('every listed theorem exists in its Lean file, with no sorry', () => {
   }
 })
 
-test('every proof post embeds its popout', () => {
-  const embeds = {
-    reversemicrowave: 'reverse-microwave',
-    RicBrowser: 'ric-browser',
-    'ric-net-localized-internet': 'ric-net',
-    'ric-os-browser-monetization': 'ric-monetization',
-    'ric-os-user-owned-ai-relationship': 'ric-os',
+test('every popout id is registered and every proof is embedded', () => {
+  const walk = (dir) =>
+    fs
+      .readdirSync(dir, { withFileTypes: true })
+      .flatMap((d) =>
+        d.isDirectory()
+          ? walk(`${dir}/${d.name}`)
+          : /\.mdx?$/.test(d.name)
+          ? [`${dir}/${d.name}`]
+          : []
+      )
+  const embedded = new Set()
+  for (const file of walk('data/blog')) {
+    for (const [, id] of fs.readFileSync(file, 'utf8').matchAll(/<LeanProof id="([^"]+)" \/>/g)) {
+      assert.ok(leanProofs[id], `${file} embeds unknown proof id "${id}"`)
+      embedded.add(id)
+    }
   }
-  for (const [slug, id] of Object.entries(embeds)) {
-    const post = fs.readFileSync(`data/blog/inventions/${slug}.md`, 'utf8')
-    assert.match(post, new RegExp(`<LeanProof id="${id}" />`), `${slug} must embed ${id}`)
-  }
+  for (const id of Object.keys(leanProofs))
+    assert.ok(embedded.has(id), `${id} is not embedded in any post`)
 })
 
 test('extraction keeps doc and line comments and stops at the blank line', () => {

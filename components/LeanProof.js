@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import siteMetadata from '@/data/siteMetadata'
-import leanProofs from '@/data/leanProofs.mjs'
 import { extractDeclaration, tokenizeLean } from '@/lib/lean.mjs'
 
-// One request per file per page load, started on intent (hover/focus) or open.
+// The claims registry is a separate chunk, so posts don't ship every proof's
+// metadata. It and the Lean source load once, on intent (hover/focus) or open.
+let registryRequest = null
+function loadEntry(id) {
+  registryRequest ??= import('@/data/leanProofs.mjs').then((m) => m.default)
+  registryRequest.catch(() => (registryRequest = null))
+  return registryRequest.then((registry) => {
+    const entry = registry[id]
+    if (!entry) throw new Error(`LeanProof: unknown id "${id}"`)
+    return entry
+  })
+}
+
 const sourceCache = new Map()
 function loadSource(file) {
   if (!sourceCache.has(file)) {
@@ -365,23 +376,42 @@ function ProofDialog({ id, entry, onClose, visible }) {
  * Usage in a post: <LeanProof id="ric-browser" />  (ids live in data/leanProofs.mjs)
  */
 export default function LeanProof({ id }) {
-  const entry = leanProofs[id]
   const anchor = `proofs-${id}`
   const triggerRef = useRef(null)
-  const [mounted, setMounted] = useState(false)
+  const [entry, setEntry] = useState(null)
+  const [pending, setPending] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [visible, setVisible] = useState(false)
 
+  const prefetch = useCallback(() => {
+    loadEntry(id)
+      .then((e) => loadSource(e.file))
+      .catch(() => {})
+  }, [id])
+
   const open = useCallback(() => {
-    setMounted(true)
-    requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)))
-  }, [])
+    setPending(true)
+    setFailed(false)
+    loadEntry(id).then(
+      (e) => {
+        setEntry(e)
+        setPending(false)
+        requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)))
+      },
+      (err) => {
+        console.error(err)
+        setPending(false)
+        setFailed(true)
+      }
+    )
+  }, [id])
 
   const close = useCallback(() => {
     setVisible(false)
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     setTimeout(
       () => {
-        setMounted(false)
+        setEntry(null)
         triggerRef.current?.focus({ preventScroll: true })
       },
       reduce ? 0 : 200
@@ -393,7 +423,6 @@ export default function LeanProof({ id }) {
 
   // Shareable deep link: /blog/...#proofs-<id> opens the popout.
   useEffect(() => {
-    if (!entry) return
     const check = () => {
       if (window.location.hash === `#${anchor}`) open()
     }
@@ -403,14 +432,7 @@ export default function LeanProof({ id }) {
       cancelAnimationFrame(frame)
       window.removeEventListener('hashchange', check)
     }
-  }, [anchor, entry, open])
-
-  if (!entry) {
-    if (process.env.NODE_ENV !== 'production') console.warn(`LeanProof: unknown id "${id}"`)
-    return null
-  }
-
-  const prefetch = () => loadSource(entry.file).catch(() => {})
+  }, [anchor, open])
 
   return (
     <>
@@ -430,9 +452,13 @@ export default function LeanProof({ id }) {
               Machine-checked in Lean 4
             </p>
             <p className="m-0 mt-0.5 text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
-              {entry.claims.length} claims from this post, formally proved
+              The math in this post, formally proved
             </p>
-            <p className="m-0 mt-0.5 text-sm text-gray-600 dark:text-gray-400">{entry.title}</p>
+            <p className="m-0 mt-0.5 text-sm text-gray-600 dark:text-gray-400">
+              {failed
+                ? 'Couldn’t load the proofs. Try again.'
+                : 'See each claim, its Lean proof, and what it covers.'}
+            </p>
           </div>
           <button
             ref={triggerRef}
@@ -441,14 +467,15 @@ export default function LeanProof({ id }) {
             onPointerEnter={prefetch}
             onFocus={prefetch}
             aria-haspopup="dialog"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 active:translate-y-0 motion-reduce:transform-none dark:bg-white dark:text-gray-900 dark:hover:bg-primary-200 dark:focus-visible:ring-offset-gray-900"
+            aria-busy={pending}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 active:translate-y-0 disabled:opacity-70 motion-reduce:transform-none dark:bg-white dark:text-gray-900 dark:hover:bg-primary-200 dark:focus-visible:ring-offset-gray-900"
           >
-            View proofs
+            {pending ? 'Loading…' : 'View proofs'}
             <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
-      {mounted &&
+      {entry &&
         createPortal(
           <ProofDialog id={id} entry={entry} onClose={close} visible={visible} />,
           document.body

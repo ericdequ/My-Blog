@@ -20,6 +20,9 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/QuantumTeleportatio
 
 # Quantum Teleportation and Entanglement: Bridging Space with Quantum Information
 
+<LeanProof id="teleportation" />
+
+
 ## 🌌 Introduction: Quantum Teleportation and Entanglement
 
 Quantum teleportation allows the transfer of quantum information between distant locations without physically moving the particle. It relies on quantum entanglement, a phenomenon Einstein called "spooky action at a distance."
@@ -34,7 +37,7 @@ Quantum teleportation transfers the quantum state from one location (Alice) to a
 
 ## 🧬 The Role of Entanglement
 
-Entanglement is the quantum connection between particles that allows instant influence regardless of distance.
+Entanglement is a quantum correlation between particles that persists regardless of distance. Measuring one particle tells you about the other, but it cannot be used to send a message: each side's results on their own look perfectly random.
 
 **Think of it as:** Quantum twins - whatever happens to one, the other instantly knows and reacts.
 
@@ -44,26 +47,10 @@ Bell states are specific entangled states of two qubits, crucial for teleportati
 
 **Memorize them as:** "The Quantum Quartet" - four special dance moves that qubits perform together:
 
-1. 
-
-$|\Phi^+\rangle$
-
-: The "Synchronized Spin"
-2. 
-
-$|\Phi^-\rangle$
-
-: The "Mirror Spin"
-3. 
-
-$|\Psi^+\rangle$
-
-: The "Flip Flop"
-4. 
-
-$|\Psi^-\rangle$
-
-: The "Opposite Flip Flop"
+1. $|\Phi^+\rangle = \tfrac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$: The "Synchronized Spin"
+2. $|\Phi^-\rangle = \tfrac{1}{\sqrt{2}}(|00\rangle - |11\rangle)$: The "Mirror Spin"
+3. $|\Psi^+\rangle = \tfrac{1}{\sqrt{2}}(|01\rangle + |10\rangle)$: The "Flip Flop"
+4. $|\Psi^-\rangle = \tfrac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$: The "Opposite Flip Flop"
 
 ## ✨ Quantum Teleportation Protocol: Step-by-Step
 
@@ -75,11 +62,31 @@ $|\Psi^-\rangle$
 - **R**elay result classically
 - **S**witch to correct state
 
+### 🧮 The Math in Four Lines
+
+Alice holds an unknown qubit $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ and one half of $|\Phi^+\rangle$; Bob holds the other half. Rewriting Alice's two qubits in the Bell basis gives the whole three-qubit state as
+
+$$
+|\psi\rangle|\Phi^+\rangle = \tfrac{1}{2}\Big(
+|\Phi^+\rangle\,|\psi\rangle
++ |\Phi^-\rangle\,Z|\psi\rangle
++ |\Psi^+\rangle\,X|\psi\rangle
++ |\Psi^-\rangle\,XZ|\psi\rangle
+\Big)
+$$
+
+Alice's Bell measurement picks one of the four terms with probability $\tfrac{1}{4}$ each and yields two bits $(m_1, m_2)$. Bob's qubit is then $X^{m_2} Z^{m_1}|\psi\rangle$ up to a sign, so he applies $X^{m_2}$ and then $Z^{m_1}$ to recover $|\psi\rangle$ exactly.
+
+Three consequences follow, all checked in the Lean card above:
+- Every outcome has a correction that restores $|\psi\rangle$.
+- The four outcomes need four different corrections, so Bob needs both classical bits, which travel no faster than light. Nothing is sent faster than light.
+- Without the bits, any fixed guess is right only $\tfrac{1}{4}$ of the time. Alice's original is destroyed by her measurement, consistent with the no-cloning theorem.
+
 **Analogy:** Think of it as a quantum relay race:
 1. Alice and Bob start with a pair of entangled quantum batons.
 2. Alice ties her mystery qubit to her baton.
 3. Alice measures both, collapsing them into a Bell state.
-4. Alice shouts the result to Bob.
+4. Alice sends the two-bit result to Bob over an ordinary channel (no faster than light).
 5. Bob applies the right twist to his baton, recreating Alice's original qubit.
 
 ## 🌐 Implications and Applications of Quantum Teleportation

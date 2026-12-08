@@ -18,6 +18,9 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/Repeaters.webp']
 
 ## 🌌 Introduction: The Challenge of Long-Distance Quantum Communication
 
+<LeanProof id="quantum-repeaters" />
+
+
 Long-distance quantum communication faces significant challenges due to photon loss in optical channels. While classical communication uses amplifiers to extend the range, the no-cloning theorem in quantum mechanics prohibits the amplification of unknown quantum states. This article explores the concept of quantum repeaters, a sophisticated solution to overcome these challenges, enabling the transmission of quantum information over vast distances.
 
 ## 🔍 Understanding Photon Loss in Optical Fibers
@@ -26,15 +29,21 @@ Optical fibers, typically made of silica (SiO₂), suffer from two primary loss 
 - **Rayleigh Scattering**: At short wavelengths, elastic scattering changes the propagation direction, causing photons to escape the fiber.
 - **Material Absorption**: At long wavelengths, the silica material itself absorbs photons.
 
-At approximately 1550 nm, the combined loss is minimized to about 0.2 dB/km, known as the attenuation coefficient. However, this value represents the lower bound, as real fibers have additional losses due to impurities and bending. The attenuation is proportional to the transmission distance, leading to significant signal loss over long distances.
+At approximately 1550 nm, the combined loss is minimized to about $\alpha = 0.2$ dB/km, known as the attenuation coefficient. The fraction of photons that survive a fiber of length $L$ is
+
+$$
+\eta = 10^{-\alpha L / 10}
+$$
+
+so every 50 km at 0.2 dB/km costs 10 dB, a factor of 10. However, this value represents the lower bound, as real fibers have additional losses due to impurities and bending. The attenuation is proportional to the transmission distance, leading to significant signal loss over long distances.
 
 ### 📊 Table: Signal Loss Over Distance
 
 | Distance (km) | Remaining Signal Power (%) |
 |---------------|-----------------------------|
-| 1             | 95                          |
+| 1             | 95.5                        |
 | 100           | 1                           |
-| 500           | \(10^{-10}\)               |
+| 500           | $10^{-8}$                   |
 
 Given these losses, transmitting quantum information over hundreds of kilometers becomes impractical without innovative solutions.
 
@@ -50,20 +59,20 @@ Quantum repeaters provide a solution to the limitations imposed by photon loss a
 2. **Bell State Measurement (BSM)**: A BSM on the collocated qubits at the center of these segments, combined with classical communication of the measurement results, results in entanglement between the outermost qubits.
 3. **Quantum Teleportation**: The initial entanglement is teleported along with the quantum state, effectively extending the range of the entanglement.
 
-This process can be repeated or nested to span greater distances, making it possible to transmit quantum information over long distances without significant loss.
+This process can be repeated or nested to span greater distances. Joining $n$ segments takes $n - 1$ Bell state measurements, and with $2^k$ segments the swaps can be nested into just $k$ rounds. The payoff: a 500 km link at 0.2 dB/km loses 100 dB ($\eta = 10^{-10}$) end to end, but split into ten 50 km segments each segment only loses 10 dB ($\eta = 10^{-1}$). Each segment can be retried until it succeeds and its entanglement stored in quantum memory, so the overall rate falls polynomially with distance instead of exponentially. Swapping, memory and purification still introduce errors, so this is the goal of repeaters, not yet routine practice.
 
 ### 🔄 Process Overview
 
-1. **Initial State**: Two entangled Bell states span segments \(L/2\).
+1. **Initial State**: Two entangled Bell states span segments of length $L/2$.
 2. **BSM at Center**: Measurement of collocated qubits in the center.
 3. **Classical Communication**: Transmission of measurement results to end stations.
-4. **Final State**: Entanglement between outermost qubits spanning distance \(L\).
+4. **Final State**: Entanglement between outermost qubits spanning distance $L$.
 
 ## 📡 Applications of Quantum Repeaters
 
 The final entangled state created by quantum repeaters can be used for various quantum communication protocols, such as:
 
-- **Quantum Teleportation**: Transmitting an unknown quantum state over the total distance \(L\).
+- **Quantum Teleportation**: Transmitting an unknown quantum state over the total distance $L$.
 - **Quantum Key Distribution (QKD)**: Securely sharing encryption keys over long distances.
 
 ### 🎛️ Advantages of Quantum Repeaters

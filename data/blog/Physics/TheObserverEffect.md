@@ -19,6 +19,9 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/TheObserverEffect.w
 
 ## 🧘‍♀️ Introduction: The Quantum Dance of Consciousness
 
+<LeanProof id="observer-effect" />
+
+
 In the grand ballroom of the universe, consciousness takes the lead, swaying to the quantum rhythms that underlie the fabric of reality. As we explore the intricate steps of this cosmic dance, we find ourselves captivated by the observer effect – a profound revelation from the heart of quantum mechanics that illuminates the true nature of our participation in the creation of reality.
 
 The great physicist Werner Heisenberg once said, "What we observe is not nature itself, but nature exposed to our method of questioning." This statement encapsulates the essence of the observer effect, a phenomenon that challenges our understanding of the world and our role in shaping it.
@@ -27,7 +30,17 @@ The great physicist Werner Heisenberg once said, "What we observe is not nature 
 
 At the core of the quantum realm lies a startling truth: the act of observation is not a passive reception of information but an active participation in the unfolding of reality. The observer effect, as demonstrated in the double slit experiment, reveals that the mere act of measuring a quantum system fundamentally alters its behavior.
 
-In the words of Niels Bohr, another quantum pioneer, "No phenomenon is a phenomenon until it is an observed phenomenon." This profound statement highlights the central role of consciousness in the quantum world. It suggests that reality, at its most fundamental level, is not a static, predetermined entity but rather a dynamic, malleable construct that is intimately connected to the act of observation.
+In the words of John Wheeler, paraphrasing his mentor Niels Bohr, "No elementary phenomenon is a phenomenon until it is a registered (observed) phenomenon." This profound statement highlights the central role of consciousness in the quantum world. It suggests that reality, at its most fundamental level, is not a static, predetermined entity but rather a dynamic, malleable construct that is intimately connected to the act of observation.
+
+## 🔬 What the Physics Says
+
+Before going further, it is worth separating the measured physics from the interpretation. In the lab, "observation" means any interaction that records information: a detector, a stray photon, a gas molecule. For a particle that takes path 1 with probability $p$ and path 2 with probability $1-p$, Englert's duality relation sets the trade-off between how visible the interference fringes can be, $V$, and how well the path can be known, $D$:
+
+$$
+V = 2\sqrt{p(1-p)}, \qquad D = |2p - 1|, \qquad V^2 + D^2 = 1
+$$
+
+Any which-path record, conscious or not, raises $D$ and must lower $V$. That is the observer effect as physics measures it, and it is machine-checked in the Lean card at the top of this post. Whether consciousness plays any deeper role is a question of interpretation; the sections below explore that philosophical view.
 
 ## 🧙‍♂️ The Magic of Human Consciousness
 

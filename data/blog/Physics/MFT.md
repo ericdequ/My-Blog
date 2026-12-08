@@ -10,7 +10,10 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/MFT.webp']
 
 # 🌿 Morphic Resonance: Nature's Hidden Memory? 🌿
 
-In the realm of scientific inquiry, few concepts are as intriguing and controversial as Morphic Resonance Theory. Proposed by biologist Rupert Sheldrake, this theory suggests that nature has a kind of memory, where patterns of behavior and form are influenced by previous similar patterns. In this blog post, well explore the fascinating implications of this theory and its potential connections to other areas of scientific research.
+<LeanProof id="morphic-resonance" />
+
+
+In the realm of scientific inquiry, few concepts are as intriguing and controversial as Morphic Resonance Theory. Proposed by biologist Rupert Sheldrake, this theory suggests that nature has a kind of memory, where patterns of behavior and form are influenced by previous similar patterns. In this blog post, we'll explore the fascinating implications of this theory and its potential connections to other areas of scientific research.
 
 # 🧠 The Fundamentals of Morphic Resonance 🧠
 
@@ -26,7 +29,7 @@ Morphic Resonance Theory posits that there exists a type of memory in nature tha
 
 One of the most intriguing aspects of Morphic Resonance Theory is its potential to explain certain phenomena observed in nature:
 
-1. **Crystallization**: When new chemical compounds are first synthesized, they often take a long time to crystallize. However, subsequent crystallizations of the same compound tend to occur more rapidly, even in different laboratories around the world.
+1. **Crystallization**: When new chemical compounds are first synthesized, they often take a long time to crystallize. However, subsequent crystallizations of the same compound tend to occur more rapidly, even in different laboratories around the world. (Chemists usually attribute this to microscopic seed crystals spreading between labs.)
 
 2. **Animal Behavior**: New behaviors learned by animals of a particular species seem to spread more quickly than can be explained by conventional means of communication.
 
@@ -38,14 +41,30 @@ These observations suggest that once a pattern or behavior is established, it be
 
 While Morphic Resonance Theory is largely conceptual, some attempts have been made to describe it mathematically. One approach is to model morphic fields as probability fields that influence the likelihood of certain outcomes. This could be represented as:
 
-P(E|M) = P(E) + ΔP(M)
+$$
+P(E \mid M) = P(E) + \Delta P(M)
+$$
 
 Where:
 - P(E|M) is the probability of event E given the influence of morphic field M
 - P(E) is the baseline probability of event E
 - ΔP(M) is the change in probability due to the morphic field
 
-This formulation suggests that morphic fields could subtly influence probabilities, making certain outcomes more likely without deterministically causing them.
+This formulation suggests that morphic fields could subtly influence probabilities, making certain outcomes more likely without deterministically causing them. For $P(E \mid M)$ to remain a probability, the shift is constrained:
+
+$$
+-P(E) \le \Delta P(M) \le 1 - P(E)
+$$
+
+## 🧪 How It Could Be Tested
+
+The formula only becomes science once $\Delta P$ is measured. In Bayesian terms, evidence moves belief by the likelihood ratio:
+
+$$
+\frac{P(M \mid \text{data})}{P(\neg M \mid \text{data})} = \frac{P(\text{data} \mid M)}{P(\text{data} \mid \neg M)} \times \frac{P(M)}{P(\neg M)}
+$$
+
+If the data are just as likely without morphic fields, the ratio is 1 and the hypothesis gains nothing. The crystallization and learning examples above all have ordinary explanations: seed crystals spread between labs on equipment and clothing, and techniques improve and are shared. A fair test must rule those out, for example with blinded, pre-registered experiments in isolated labs. So far, such tests have not produced accepted evidence, and mainstream science regards morphic resonance as unsupported. Both constraints above are checked in the Lean card at the top of this post.
 
 # 🌌 Morphic Resonance and Quantum Field Theory: Similarities and Differences 🌌
 

@@ -20,6 +20,9 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/DoubleSlit.webp']
 
 ## 🌌 Introduction: A Quantum Odyssey
 
+<LeanProof id="double-slit" />
+
+
 Welcome, intrepid explorers of the quantum realm! Prepare to have your perception of reality turned upside down as we delve into the enigmatic world of the double slit experiment. This deceptively simple experiment has been baffling scientists and philosophers alike for nearly a century, challenging our understanding of the fundamental nature of reality. So, buckle up and get ready for a mind-bending journey through the looking glass of quantum mechanics!
 
 ## 🎭 The Double Slit Experiment: A Quantum Theater
@@ -44,9 +47,17 @@ Similarly, in the double slit experiment, each particle exists in a superpositio
 
 The double slit experiment reveals a profound truth about the quantum world: the act of observation fundamentally alters the behavior of the observed system. This phenomenon is known as the observer effect, and it suggests that reality at the quantum scale is not an objective, independent entity but is intimately connected to the act of measurement.
 
+> **A note on the physics.** In quantum mechanics, an "observation" is any physical interaction that leaves a record of which path the particle took: a detector, a scattered photon, even air molecules. The fringes vanish because the path information exists somewhere, a process called decoherence, whether or not anyone ever looks at it. The ideas about consciousness below are philosophical interpretations, not results of the experiment.
+
 ### 📏 The Heisenberg Uncertainty Principle
 
-The observer effect is closely tied to another quantum quirk: the Heisenberg uncertainty principle. This principle states that the more precisely we measure one property of a particle (such as its position), the less precisely we can know another complementary property (such as its momentum). In other words, the act of measurement itself introduces an inherent uncertainty into the system.
+The observer effect is closely tied to another quantum quirk: the Heisenberg uncertainty principle. This principle states that the more precisely we measure one property of a particle (such as its position), the less precisely we can know another complementary property (such as its momentum). Quantitatively,
+
+$$
+\Delta x\,\Delta p \ge \frac{\hbar}{2}
+$$
+
+This limit is built into the wave nature of the particle itself, not just caused by clumsy measurement.
 
 ### 🎩 The Participatory Universe: Reality as a Co-Creation
 
@@ -96,21 +107,35 @@ The wave-like behavior of particles is described by the wave function, denoted a
 
 The time evolution of the wave function is governed by the Schrödinger equation, which can be written as:
 
-iℏ ∂Ψ(x, t) / ∂t = ĤΨ(x, t)
+$$
+i\hbar \frac{\partial \Psi(x,t)}{\partial t} = \hat{H}\Psi(x,t)
+$$
 
 where ℏ is the reduced Planck's constant, i is the imaginary unit, and Ĥ is the Hamiltonian operator, which represents the total energy of the system.
 
 When a particle encounters the double slit, the wave function splits into two parts, representing the two possible paths through the slits. The resulting wave function can be written as a superposition of the two paths:
 
-Ψ(x, t) = Ψ₁(x, t) + Ψ₂(x, t)
+$$
+\Psi(x,t) = \tfrac{1}{\sqrt{2}}\big(\Psi_1(x,t) + \Psi_2(x,t)\big)
+$$
 
 where Ψ₁(x, t) and Ψ₂(x, t) represent the wave functions for the particle passing through slit 1 and slit 2, respectively.
 
 The interference pattern observed on the screen is a result of the constructive and destructive interference between these two wave functions. The probability of finding the particle at a particular position on the screen is given by the square of the absolute value of the total wave function:
 
-P(x, t) = |Ψ(x, t)|²
+$$
+P(x) = |\Psi(x)|^2 = \tfrac{1}{2}\Big(|\Psi_1|^2 + |\Psi_2|^2 + 2\,\mathrm{Re}\big(\Psi_1^*\Psi_2\big)\Big)
+$$
 
-When an observer measures which slit the particle passed through, the wave function collapses into one of the two possible states, Ψ₁(x, t) or Ψ₂(x, t), and the interference pattern disappears.
+The last term is the interference. Bright fringes appear where the path difference is a whole number of wavelengths, $d\sin\theta = m\lambda$, so on a screen a distance $L$ away the fringes are spaced
+
+$$
+\Delta y = \frac{\lambda L}{d}
+$$
+
+where $d$ is the slit separation. For green light ($\lambda = 532$ nm), $d = 0.25$ mm and $L = 1$ m, that is about 2.1 mm.
+
+When anything records which slit the particle passed through, the two paths become distinguishable, the cross term averages to zero, and the screen shows just $\tfrac{1}{2}(|\Psi_1|^2 + |\Psi_2|^2)$: two overlapping bumps with no fringes. Interference only redistributes the light. Averaged over a bright and a dark fringe, the intensity is the same as without interference. The Lean card at the top of this post checks these facts.
 
 These equations provide a mathematical framework for understanding the double slit experiment and the wave-particle duality that lies at the heart of quantum mechanics. They represent the language of the quantum world, a language that continues to challenge and inspire us as we seek to unravel the mysteries of reality.
 

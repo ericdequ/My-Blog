@@ -171,6 +171,285 @@ const leanProofs = {
       },
     ],
   },
+  epr: {
+    file: 'EPR.lean',
+    title: 'EPR, Bell and the CHSH bound',
+    scope:
+      'These proofs check the Bell/CHSH counting argument. ER = EPR and the entropy–area relations are physics conjectures and formulas, not formalized here.',
+    claims: [
+      {
+        theorem: 'chsh_run_is_two',
+        claim:
+          'If measurement outcomes are fixed in advance, every CHSH run gives exactly +2 or −2.',
+      },
+      {
+        theorem: 'local_bound',
+        claim: 'So over any number of runs, local hidden variables keep |S| ≤ 2.',
+      },
+      {
+        theorem: 'quantum_beats_local',
+        claim:
+          'Quantum mechanics reaches S = 2√2, i.e. S² = 8 > 4, which no local model can match.',
+      },
+    ],
+  },
+  bbm92: {
+    file: 'BBM92.lean',
+    title: 'BBM92 sifting and eavesdropper detection',
+    scope:
+      'These proofs count equally likely cases for one protocol round. They do not model photon loss, detector noise, or the general attacks covered by full security proofs.',
+    claims: [
+      {
+        theorem: 'sifting_keeps_half',
+        claim:
+          'Alice and Bob pick matching bases in exactly 2 of 4 equally likely cases, so sifting keeps half the pairs.',
+      },
+      {
+        theorem: 'matching_bases_agree',
+        claim: 'With |Φ⁺⟩ and matching bases, Bob’s bit always equals Alice’s.',
+      },
+      {
+        theorem: 'intercept_resend_qber',
+        claim:
+          'An intercept-resend eavesdropper causes errors in exactly 1 of 4 equally likely cases: a 25% QBER.',
+      },
+      {
+        theorem: 'attack_detected',
+        claim: '25% is far above the ≈11% threshold, so the attack is detected.',
+      },
+    ],
+  },
+  ekert91: {
+    file: 'Ekert91.lean',
+    title: 'Ekert91 settings and the CHSH test',
+    scope:
+      'These proofs count setting combinations and check the local CHSH bound. They do not model optics, loss, or finite-sample statistics.',
+    claims: [
+      {
+        theorem: 'two_key_rounds',
+        claim:
+          'With Alice at 0°/22.5°/45° and Bob at 22.5°/45°/67.5°, exactly 2 of the 9 setting pairs match and make key.',
+      },
+      {
+        theorem: 'four_chsh_rounds',
+        claim: 'Exactly 4 setting pairs form the CHSH test.',
+      },
+      {
+        theorem: 'key_and_test_disjoint',
+        claim: 'No key round is reused in the Bell test.',
+      },
+      {
+        theorem: 'local_runs_bounded',
+        claim:
+          'If outcomes are fixed in advance (as by an intercepting Eve), every CHSH run stays within ±2.',
+      },
+      {
+        theorem: 'entangled_violates',
+        claim: 'The entangled state gives S = 2√2, so S² = 8 exceeds the local maximum of 4.',
+      },
+    ],
+  },
+  teleportation: {
+    file: 'Teleportation.lean',
+    title: 'Quantum teleportation corrections',
+    scope:
+      'These proofs track Pauli operators up to global phase, which is all the correction step needs. They do not model amplitudes, noise or fidelity.',
+    claims: [
+      {
+        theorem: 'correction_restores',
+        claim:
+          'For each of the four Bell outcomes, Bob’s correction X^{m₂} then Z^{m₁} restores the original state.',
+      },
+      {
+        theorem: 'corrections_distinct',
+        claim:
+          'The four outcomes need four different corrections, so both classical bits are required.',
+      },
+      {
+        theorem: 'blind_guess_one_in_four',
+        claim:
+          'Without Alice’s bits, any fixed guess is right only 1 time in 4: no faster-than-light signalling.',
+      },
+    ],
+  },
+  'quantum-repeaters': {
+    file: 'QuantumRepeaters.lean',
+    title: 'Fiber loss and entanglement swapping',
+    scope:
+      'These proofs use whole decibels and segment counts. They do not model memory decoherence, purification, swap errors or timing.',
+    claims: [
+      {
+        theorem: 'loss_100km',
+        claim: 'At 0.2 dB/km, 100 km costs 20 dB: two orders of magnitude (1% survives).',
+      },
+      {
+        theorem: 'loss_500km',
+        claim: '500 km costs 100 dB: ten orders of magnitude (10⁻¹⁰ survives).',
+      },
+      {
+        theorem: 'segment_50km',
+        claim: 'Split into ten 50 km segments, each one loses only one order of magnitude.',
+      },
+      {
+        theorem: 'loss_additive',
+        claim: 'Loss in decibels adds up over consecutive spans of fiber.',
+      },
+      {
+        theorem: 'swaps_eq',
+        claim: 'Joining n segments into one end-to-end pair takes n − 1 Bell measurements.',
+      },
+    ],
+  },
+  'double-slit': {
+    file: 'DoubleSlit.lean',
+    title: 'Double slit interference',
+    scope:
+      'These proofs use equal real amplitudes ±1 and whole half-wavelength path differences. Fringe spacing and the full wavefunction are in the post, not formalized.',
+    claims: [
+      {
+        theorem: 'bright_fringe',
+        claim:
+          'With no which-path record, paths that differ by a whole wavelength add up to a bright fringe (intensity 4).',
+      },
+      {
+        theorem: 'dark_fringe',
+        claim: 'Paths that differ by half a wavelength cancel completely (intensity 0).',
+      },
+      {
+        theorem: 'no_fringes_with_which_path',
+        claim:
+          'Once which-path information exists, intensities add instead, giving a flat 2 with no fringes.',
+      },
+      {
+        theorem: 'interference_conserves',
+        claim:
+          'Interference only moves light around: a bright plus a dark fringe add up to exactly the no-fringe total.',
+      },
+    ],
+  },
+  'observer-effect': {
+    file: 'ObserverEffect.lean',
+    title: 'Wave–particle duality relation',
+    scope:
+      'These proofs check Englert’s duality relation for pure two-path states with p in steps of 1/100. They say nothing about consciousness, which is a matter of interpretation.',
+    claims: [
+      {
+        theorem: 'duality',
+        claim:
+          'Fringe visibility and which-path knowledge always satisfy V² + D² = 1: knowing the path costs the fringes.',
+      },
+      {
+        theorem: 'certain_path_no_fringes',
+        claim: 'A certain path (p = 0 or 1) leaves no interference at all.',
+      },
+      {
+        theorem: 'even_split_full_fringes',
+        claim: 'An even split (p = ½) gives full fringes and no path information.',
+      },
+    ],
+  },
+  qed: {
+    file: 'QED.lean',
+    title: 'QED’s famous numbers',
+    scope:
+      'These proofs check arithmetic on rounded physical constants. They do not derive the QED formulas themselves.',
+    claims: [
+      {
+        theorem: 'g2_above',
+        claim: 'Schwinger’s α/2π, with α = 1/137.036, is above 0.00116.',
+      },
+      {
+        theorem: 'g2_below',
+        claim: '…and below 0.00117, matching the measured anomalous moment ≈ 0.0011597.',
+      },
+      {
+        theorem: 'lamb_shift_energy',
+        claim: 'The 1057.8 MHz Lamb shift corresponds to an energy between 4.37 and 4.38 μeV.',
+      },
+    ],
+  },
+  'morphic-resonance': {
+    file: 'MorphicResonance.lean',
+    title: 'Morphic resonance: probability and evidence',
+    scope:
+      'These proofs check the probability bookkeeping and Bayesian updating. They say nothing about whether morphic fields exist.',
+    claims: [
+      {
+        theorem: 'shift_bounds',
+        claim:
+          'For P(E|M) = P(E) + ΔP to stay a probability, ΔP must lie between −P(E) and 1 − P(E).',
+      },
+      {
+        theorem: 'no_evidence_no_update',
+        claim:
+          'If the data are equally likely with or without the field, belief in it should not change.',
+      },
+      {
+        theorem: 'evidence_needed',
+        claim:
+          'Only a likelihood ratio above 1, data more likely with the field than without, can raise belief in it.',
+      },
+    ],
+  },
+  'quantum-gravity': {
+    file: 'QuantumGravity.lean',
+    title: 'Planck length, area gap and string levels',
+    scope:
+      'These proofs check arithmetic on rounded constants and simple spectra. They do not test any theory of quantum gravity.',
+    claims: [
+      {
+        theorem: 'planck_length',
+        claim: '√(ħG/c³) is between 1.61 and 1.62 × 10⁻³⁵ m.',
+      },
+      {
+        theorem: 'casimir_monotone',
+        claim: 'In loop quantum gravity, a link’s area contribution j(j+1) grows with its spin j.',
+      },
+      {
+        theorem: 'area_gap',
+        claim:
+          'So the smallest nonzero area comes from a single spin-½ link: there is an area gap.',
+      },
+      {
+        theorem: 'graviton_massless',
+        claim: 'Closed bosonic strings at level N = 1 are massless, where the graviton appears.',
+      },
+      {
+        theorem: 'ground_state_tachyon',
+        claim:
+          'The bosonic string’s ground state (N = 0) has negative mass squared: a tachyon, which superstrings remove.',
+      },
+    ],
+  },
+  'quantum-relativity': {
+    file: 'QuantumRelativity.lean',
+    title: 'Time dilation and no-signalling',
+    scope:
+      'These proofs check exact values at chosen speeds and measurement angles. They do not formalize relativity or quantum mechanics in general.',
+    claims: [
+      {
+        theorem: 'gamma_at_06c',
+        claim: 'At 0.6c the Lorentz factor is exactly 5/4.',
+      },
+      {
+        theorem: 'twin_ages_8',
+        claim: 'So a traveller at 0.6c for 10 Earth years ages 8 years.',
+      },
+      {
+        theorem: 'gamma_at_08c',
+        claim: 'At 0.8c the Lorentz factor is exactly 5/3.',
+      },
+      {
+        theorem: 'gamma_ge_one',
+        claim: 'Below light speed, 1 − v²/c² never exceeds 1, so moving clocks never run fast.',
+      },
+      {
+        theorem: 'no_signalling',
+        claim:
+          'For an entangled singlet, Bob’s chance of “up” is ½ whatever axis Alice measures: entanglement can’t send messages.',
+      },
+    ],
+  },
 }
 
 export default leanProofs

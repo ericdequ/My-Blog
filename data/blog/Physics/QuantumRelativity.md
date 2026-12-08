@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/QuantumRelativity.w
 
 ## 🌌 The Quantum Dance of Reality
 
+<LeanProof id="quantum-relativity" />
+
+
 Reality, as we perceive it, is a complex tapestry woven from the threads of quantum theory and the fabric of relativity. At the heart of this intricate dance lies the concept of time – a dimension that shapes our existence and defines our perception of the world around us. Let's embark on a journey through the realms of physics to unravel the mysteries of time and its role in creating our reality.
 
 ### 🎭 The Quantum Stage: Entanglement and Reality Creation
@@ -21,19 +24,25 @@ Entanglement suggests that the act of observation plays a crucial role in shapin
 
 ### ⏳ Einstein's Relativity: Time as a Malleable Construct
 
-Einstein's groundbreaking work on relativity revolutionized our understanding of time. According to special relativity, time is not an absolute constant but rather a relative experience that depends on the observer's frame of reference. As objects approach the speed of light, time dilates, slowing down relative to a stationary observer. This mind-bending concept shatters our intuitive notion of time as a fixed, universal entity.
+Einstein's groundbreaking work on relativity revolutionized our understanding of time. According to special relativity, time is not an absolute constant but rather a relative experience that depends on the observer's frame of reference. As objects approach the speed of light, time dilates, slowing down relative to a stationary observer by the Lorentz factor
+
+$$
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+$$
+
+At $v = 0.6c$, $\gamma = 1.25$: a traveller who spends 10 years (Earth time) at that speed ages only 8. At $0.8c$, $\gamma = 5/3$. This mind-bending concept shatters our intuitive notion of time as a fixed, universal entity.
 
 Furthermore, general relativity reveals that the presence of mass and energy can warp the fabric of spacetime, creating gravitational distortions that alter the flow of time. This means that time can be stretched or compressed depending on the proximity to massive objects, such as black holes. The malleability of time challenges our perception of reality and forces us to reconsider the nature of this fundamental dimension.
 
 ### 🧩 The Quantum Theory of Relativity: Bridging the Gap
 
-The quantum theory of relativity seeks to unify the principles of quantum mechanics and relativity, providing a comprehensive framework for understanding the nature of reality. This theory postulates that the fabric of spacetime itself is quantized, composed of discrete units known as "spacetime foam." At the Planck scale, the smallest possible scale in the universe, the distinction between space and time breaks down, giving rise to a dynamic, ever-fluctuating reality.
+Quantum mechanics and *special* relativity are already unified: quantum field theory, the basis of the Standard Model, respects both. The open problem is *general* relativity, gravity. A theory of quantum gravity, still unfinished, may show that the fabric of spacetime itself is quantized, fluctuating at the smallest scales into what Wheeler called "spacetime foam." This is a hypothesis, not an established result. At the Planck scale, the smallest possible scale in the universe, the distinction between space and time breaks down, giving rise to a dynamic, ever-fluctuating reality.
 
 The quantum theory of relativity suggests that our perception of time as a continuous flow is an emergent property arising from the collective behavior of these quantum building blocks. It is our limited perspective, constrained by our macroscopic existence, that creates the illusion of a smooth, uninterrupted timeline. In reality, time may be a granular, discontinuous entity that manifests differently at different scales.
 
 ### 📿 Entanglement and the Illusion of Unified Time
 
-The concept of entanglement further complicates our understanding of time. When particles become entangled, they share a connection that transcends space and time. Measurements performed on one particle instantaneously affect the state of its entangled partner, regardless of the distance between them. This phenomenon challenges our notion of locality and suggests that the concept of a single, unified timeline may be an illusion.
+The concept of entanglement further complicates our understanding of time. When particles become entangled, they share a connection that transcends space and time. Measurements on one particle are correlated with results on its entangled partner, regardless of the distance between them. These correlations can't be explained by local hidden variables, yet they can't carry a signal either: each side's results on their own stay random whatever the other side does, so relativity's speed limit survives. This still challenges our notion of locality and suggests that the concept of a single, unified timeline may be an illusion.
 
 Entanglement implies that the flow of time may not be a universal experience shared by all particles in the universe. Instead, each entangled system may have its own unique temporal rhythm, influenced by the interactions and measurements performed on its constituents. This idea challenges our perception of time as a linear, uniform construct and opens up new possibilities for understanding the nature of reality.
 
