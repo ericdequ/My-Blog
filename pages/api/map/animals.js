@@ -5,7 +5,9 @@ import { buildInatAnimalsUrl, normalizeInatAnimals } from '@/lib/map/inaturalist
 export default async function handler(req, res) {
   const bbox = req.query.bbox
   try {
+    const signal = AbortSignal.timeout(10000)
     const upstream = await fetch(buildInatAnimalsUrl(bbox), {
+      signal,
       headers: {
         'User-Agent': 'rics-notebook-map/1.0 (https://www.rics-notebook.com)',
         Accept: 'application/json',
@@ -13,9 +15,15 @@ export default async function handler(req, res) {
     })
     if (!upstream.ok) throw new Error('inat ' + upstream.status)
     const json = await upstream.json()
-    res.setHeader('Cache-Control', 's-maxage=43200, stale-while-revalidate=604800')
+    if (!json || json.error || !Array.isArray(json.results))
+      throw new Error('inat invalid response')
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=60, s-maxage=43200, stale-while-revalidate=604800'
+    )
     res.status(200).json(normalizeInatAnimals(json))
   } catch (e) {
+    res.setHeader('Cache-Control', 'no-store')
     res.status(200).json({ error: String(e.message || e), points: [] })
   }
 }
