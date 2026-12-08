@@ -1397,6 +1397,19 @@ const leanProofs = {
       },
     ],
   },
+  'digit-sum': {
+    file: 'DecimalDigits.lean',
+    title: 'Digit sums and divisibility by 3 and 9',
+    scope:
+      'This proof covers every finite list of decimal digits, leading zeros included. It does not cover other bases.',
+    claims: [
+      {
+        theorem: 'residues',
+        claim:
+          'A number and the sum of its digits always leave the same remainder when divided by 3 and by 9, which is why the divisibility tests work.',
+      },
+    ],
+  },
 }
 
 export default leanProofs

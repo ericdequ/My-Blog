@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/Math/DigitSum.webp']
 
 ## Exploring Number Theory and Digit Sum: Unveiling New Possibilities in Exploreing Large Numbers 🔢🔍
 
+<LeanProof id="digit-sum" />
+
+
 Number theory, the study of integers and their properties, has captivated mathematicians for centuries. One particularly intriguing concept within number theory is digit sum, which is the sum of the digits of a given number. While digit sum may seem like a simple notion, it has the potential to revolutionize our understanding of number theory and open up new possibilities in Exploreing large numbers. 🚀📊
 
 ## Understanding Digit Sum 🧮
