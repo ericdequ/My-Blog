@@ -24,6 +24,16 @@ must obey.
 5. Headroom. Even so, at about 8 × 10¹¹ operations per token (a 400B-
    parameter model), 1 kg's Margolus–Levitin budget would allow over 6 ×
    10³⁸ tokens per second. Enormous, and finite.
+6. Freezing your own time (the loophole). Hover near a black hole at radius
+   r while the computer runs far away. Your clock runs slow by
+   √(1 − r_s/r), so tokens arrive n times faster per second of your time.
+   Choosing r/r_s = n²/(n² − 1) gives 1 − r_s/r = 1/n², a speed-up of
+   exactly n. Every n is reachable at a radius strictly outside the
+   horizon, so tokens per second of your time are unbounded, but never
+   infinite: that would need r = r_s. Hovering 1.000001 r_s gives n = 1000,
+   turning 2522 tokens/s into 2.5 million per second of your time.
+   Special relativity gives the same effect for a round trip: at 0.99c,
+   γ ≈ 7.09 (7.08² < 1/(1 − 0.99²) < 7.09²).
 
 Scope: exact integer arithmetic on exact SI constants
 (h = 6.62607015 × 10⁻³⁴ J·s, k_B = 1.380649 × 10⁻²³ J/K, c exact). -/
@@ -76,6 +86,28 @@ theorem landauer_one_megawatt :
 /-- 5.4 × 10⁵⁰ ops/s ÷ 8 × 10¹¹ ops/token > 6 × 10³⁸ tokens/s. -/
 theorem tokens_per_kg : 6 * 10 ^ 38 * (8 * 10 ^ 11) < 54 * 10 ^ 49 := by decide
 
+/-! ## 6. Freezing your own time -/
+
+/-- Hovering at r/r_s = n²/(n² − 1): the gap 1 − r_s/r is exactly 1/n²
+(numerators over n²), and the radius is strictly outside the horizon. -/
+theorem hover_speedup (n : Nat) (h : 1 ≤ n) :
+    n * n - (n * n - 1) = 1 ∧ n * n - 1 < n * n := by
+  have : 1 ≤ n * n := Nat.mul_le_mul h h
+  omega
+
+/-- Any target rate per second of your time is reachable with a big enough n. -/
+theorem unbounded (rate target : Nat) (hr : 1 ≤ rate) : ∃ n, target ≤ n * rate :=
+  ⟨target, by
+    have h2 : target * 1 ≤ target * rate := Nat.mul_le_mul (Nat.le_refl target) hr
+    omega⟩
+
+/-- n = 1000 at r = 10⁶/(10⁶ − 1) r_s: 2522 tokens/s becomes 2.522 million. -/
+theorem thousandfold : 1000 * 1000 = 1000000 ∧ 2522 * 1000 = 2522000 := by decide
+
+/-- Round trip at 0.99c: γ² = 10⁴/199, so 7.08 < γ < 7.09. -/
+theorem twin_at_099c : 708 ^ 2 * 199 < 10 ^ 8 ∧ 10 ^ 8 < 709 ^ 2 * 199 := by decide
+
+#print axioms hover_speedup
 #print axioms sequential_bound
 #print axioms margolus_levitin_per_kg
 end InfiniteTokens
