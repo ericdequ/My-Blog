@@ -750,6 +750,257 @@ const leanProofs = {
       },
     ],
   },
+  'temperature-time': {
+    file: 'TemperatureTime.lean',
+    title: 'Temperature, chemistry and time dilation',
+    scope:
+      'These proofs check arithmetic on rounded physical constants and the symmetry of the proposed formula. They do not test the hypothesis experimentally.',
+    claims: [
+      {
+        theorem: 'hypothesis_symmetric',
+        claim:
+          'The proposed formula gives the same result 20° hotter and 20° colder, so it can’t explain why hot water dissolves faster.',
+      },
+      {
+        theorem: 'q10_rule',
+        claim: 'Chemistry’s rule of thumb, ×2 per 10 °C, makes 60 °C water 16× faster than 20 °C.',
+      },
+      {
+        theorem: 'thermal_dilation_tiny',
+        claim:
+          'Real thermal time dilation for water at 300 K is only 2–3 × 10⁻¹², and it slows hot clocks.',
+      },
+    ],
+  },
+  'chronos-kairos': {
+    file: 'ChronosKairos.lean',
+    title: 'Entropy, Planck time and clock time',
+    scope:
+      'These proofs check exact counts and arithmetic on rounded constants. Whether time is fundamentally discrete remains an open question.',
+    claims: [
+      {
+        theorem: 'microstates',
+        claim:
+          'Twenty coins can show 10 heads in 184,756 ways but all heads in just one: why entropy, and time’s arrow, has a direction.',
+      },
+      {
+        theorem: 'planck_time',
+        claim: 'The Planck time √(ħG/c⁵) is about 5.39 × 10⁻⁴⁴ s.',
+      },
+      {
+        theorem: 'seconds_per_day',
+        claim: 'A day of clock time is exactly 86,400 seconds.',
+      },
+    ],
+  },
+  'plant-time': {
+    file: 'PlantTime.lean',
+    title: 'Growth rates versus time dilation',
+    scope:
+      'These proofs check exact arithmetic on published values; they do not model biology or relativity in general.',
+    claims: [
+      {
+        theorem: 'doublings_per_day',
+        claim: 'Bacteria doubling every 20 minutes go through 72 doublings a day…',
+      },
+      {
+        theorem: 'one_cell_one_day',
+        claim: '…which would turn one cell into about 4.7 × 10²¹: fast biology, not faster time.',
+      },
+      {
+        theorem: 'gps_net',
+        claim:
+          'GPS clocks gain 45.9 μs/day from gravity and lose 7.2 μs/day from speed: a net +38.7 μs/day.',
+      },
+    ],
+  },
+  'time-warping': {
+    file: 'TimeWarping.lean',
+    title: 'Proper time and molecular speeds',
+    scope: 'These proofs check exact arithmetic on rounded constants at chosen speeds.',
+    claims: [
+      {
+        theorem: 'proper_time_06c',
+        claim: 'At 0.6c, 10 years for the stationary observer are 8 years on the moving clock.',
+      },
+      {
+        theorem: 'water_vrms',
+        claim: 'A water molecule at 300 K moves at about 645 m/s (root-mean-square).',
+      },
+      {
+        theorem: 'far_below_light',
+        claim: 'That is under 3 millionths of light speed, so thermal time dilation is negligible.',
+      },
+    ],
+  },
+  photosynthesis: {
+    file: 'QPhotosynthesis.lean',
+    title: 'Photosynthesis: atoms, photons and E = mc²',
+    scope:
+      'These proofs check exact arithmetic on rounded constants. They do not model the quantum dynamics of light harvesting.',
+    claims: [
+      {
+        theorem: 'equation_balances',
+        claim: 'The photosynthesis equation balances: 6 C, 12 H and 18 O atoms on each side.',
+      },
+      {
+        theorem: 'stored_energy_mass_fraction',
+        claim:
+          'The energy stored in glucose adds only 1–2 × 10⁻¹⁰ of its mass: light becomes bonds, not mass.',
+      },
+      {
+        theorem: 'energy_per_glucose',
+        claim: 'Each glucose molecule stores about 29.7 eV.',
+      },
+      {
+        theorem: 'efficiency_below_35_percent',
+        claim:
+          'With at least 48 red photons per glucose, at most about 35% of the light energy can be stored.',
+      },
+    ],
+  },
+  'solar-ac': {
+    file: 'SolarAC.lean',
+    title: 'How fast sunlight oscillates',
+    scope: 'These proofs check exact arithmetic with the speed of light and typical efficiencies.',
+    claims: [
+      {
+        theorem: 'green_light_frequency',
+        claim: 'Green light oscillates about 5.45 × 10¹⁴ times per second.',
+      },
+      {
+        theorem: 'far_above_grid',
+        claim: 'That is over a trillion times the 60 Hz grid: sunlight is not usable AC.',
+      },
+      {
+        theorem: 'system_efficiency',
+        claim:
+          'A 20% panel with a 97% inverter delivers 19.4%, so dropping the inverter could gain at most 0.6 points.',
+      },
+    ],
+  },
+  'wireless-tesla': {
+    file: 'WirelessTesla.lean',
+    title: 'How fast wireless power fades',
+    scope:
+      'These proofs check exact arithmetic on the near-field scaling law and global energy figures. The dipole formula itself is taken from standard electromagnetism.',
+    claims: [
+      {
+        theorem: 'double_distance',
+        claim: 'Near-field power falls as 1/R⁶: doubling the distance cuts it 64-fold.',
+      },
+      {
+        theorem: 'metre_to_kilometre',
+        claim: 'Going from 1 m to 1 km cuts it by a factor of 10¹⁸.',
+      },
+      {
+        theorem: 'atmosphere_too_small',
+        claim:
+          'The atmosphere’s entire electrical circuit (~250 MW) is under 0.01% of world electricity demand.',
+      },
+    ],
+  },
+  'grid-resilience': {
+    file: 'GridResilience.lean',
+    title: 'Grid losses and microgrid redundancy',
+    scope:
+      'These proofs check exact arithmetic for idealized cases. Real outages are often correlated, which reduces the redundancy benefit.',
+    claims: [
+      {
+        theorem: 'tenfold_voltage',
+        claim: 'Sending the same power at 10× the voltage cuts line losses 100-fold.',
+      },
+      {
+        theorem: 'three_microgrids',
+        claim:
+          'Three independent microgrids that each fail 1% of the time all fail together only once in a million.',
+      },
+      {
+        theorem: 'more_grids_better',
+        claim: 'Each additional independent microgrid divides the blackout odds by another 100.',
+      },
+    ],
+  },
+  'wireless-resonance': {
+    file: 'WirelessResonance.lean',
+    title: 'Resonant wireless power numbers',
+    scope:
+      'These proofs check exact arithmetic with bounds on π and √101. The efficiency formula is taken from standard coupled-mode theory.',
+    claims: [
+      {
+        theorem: 'qi_band_resonance',
+        claim: '10 μH and 100 nF resonate at about 159 kHz, inside the Qi charging band.',
+      },
+      {
+        theorem: 'link_efficiency',
+        claim: 'With k = 0.1 and Q = 100 on both coils, the best link efficiency is about 82%.',
+      },
+      {
+        theorem: 'near_field_falloff',
+        claim: 'Doubling the gap between coils cuts the delivered power 64-fold.',
+      },
+    ],
+  },
+  'wpt-beaming': {
+    file: 'WPTBeaming.lean',
+    title: 'Beamed power over long distances',
+    scope:
+      'These proofs check exact arithmetic on the Friis and Goubau relations, which are taken from standard antenna theory.',
+    claims: [
+      {
+        theorem: 'inverse_square',
+        claim: 'A focused beam’s received power falls only as 1/D²: doubling distance quarters it.',
+      },
+      {
+        theorem: 'geo_receiver_size',
+        claim:
+          'Beaming 5.8 GHz power from geostationary orbit with a 1 km transmitter needs a receiver about 4.7 km across for ~98% capture.',
+      },
+    ],
+  },
+  'iot-power': {
+    file: 'IoTPower.lean',
+    title: 'The RF power budget for IoT',
+    scope:
+      'These proofs check exact arithmetic on the Friis equation with π bounds. Real links lose more to antenna mismatch, obstacles and rectifier efficiency.',
+    claims: [
+      {
+        theorem: 'friis_10m',
+        claim:
+          'A 1 W, 915 MHz transmitter delivers about 6.8 μW at 10 m: enough for sleepy sensors.',
+      },
+      {
+        theorem: 'node_gap',
+        claim: 'A 1 W device, such as a full blockchain node, would need about 147,000 times more.',
+      },
+      {
+        theorem: 'double_distance',
+        claim:
+          'Received power falls with the square of distance: at twice the range, a quarter of the power.',
+      },
+    ],
+  },
+  'emf-therapy': {
+    file: 'EMFTherapy.lean',
+    title: 'Induced fields in EMF therapy',
+    scope:
+      'These proofs check Faraday-law arithmetic for typical device settings. Whether a therapy works is a question for clinical trials, not formal proof, and nothing here is medical advice.',
+    claims: [
+      {
+        theorem: 'tms_field',
+        claim: 'TMS induces about 250 V/m in the brain, enough to fire neurons (~100 V/m).',
+      },
+      {
+        theorem: 'pemf_field',
+        claim: 'A typical PEMF device induces about 0.5 V/m, 500 times weaker.',
+      },
+      {
+        theorem: 'non_ionizing',
+        claim:
+          'Low-frequency fields are non-ionizing: a 50 Hz photon has 10¹³ times too little energy.',
+      },
+    ],
+  },
 }
 
 export default leanProofs

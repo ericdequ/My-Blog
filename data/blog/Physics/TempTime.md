@@ -12,6 +12,9 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/TempTime.webp']
 
 # The Relativity of Time: Does Temperature Affect the Speed of Time? 🌡️⏰
 
+<LeanProof id="temperature-time" />
+
+
 Have you ever noticed that things seem to dissolve faster in hot water compared to cold water? What if this observation isn't just a matter of increased kinetic energy, but rather a result of time itself moving faster in hotter environments? Let's explore this intriguing idea using the lens of mathematics and physics. 🔬💡
 
 ## The Perception of Dissolution Rates 💧⏰
@@ -24,21 +27,45 @@ Imagine two identical glasses of water, one hot and one cold, with equal amounts
 
 To explore this idea further, we can turn to the principles of time dilation in relativity. According to Einstein's theory of special relativity, time moves slower for objects moving at high velocities relative to a stationary observer. This effect is described by the Lorentz factor (γ):
 
-γ = 1 / √(1 - v² / c²)
+$$
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+$$
 
-where v is the velocity of the object and c is the speed of light.
+where $v$ is the velocity of the object and $c$ is the speed of light.
 
 Now, let's apply this concept to our temperature-dependent time dilation theory. We can hypothesize that the speed of time (t') in water of a given temperature (T) is related to the speed of time (t) in a reference temperature (T₀) by a similar factor:
 
-t' = t / √(1 - k(T - T₀)²)
+$$
+t' = \frac{t}{\sqrt{1 - k(T - T_0)^2}}
+$$
 
-where k is a constant that represents the effect of temperature on time dilation.
+where $k$ is a constant that represents the effect of temperature on time dilation.
+
+There's a catch, though: because the formula depends on $(T - T_0)^2$, it predicts exactly the same effect for water 20 °C *hotter* and 20 °C *colder* than the reference. It can't explain why hot water dissolves sugar faster than cold water, so the hypothesis needs a different form, or a different explanation.
 
 ## Experimental Verification 🔬📊
 
 To test this hypothesis, we can conduct experiments measuring the dissolution rates of substances in water at various temperatures. By comparing the observed dissolution times to the predictions of our temperature-dependent time dilation equation, we can determine the value of the constant k and verify the validity of the theory. 📈✅
 
-For example, if we measure the time taken for sugar to dissolve in water at different temperatures and find that the dissolution times follow the predicted pattern, we can conclude that temperature indeed affects the speed of time, at least from our perspective. 🌡️⏰
+For example, if we measure the time taken for sugar to dissolve in water at different temperatures and find that the dissolution times follow the predicted pattern, that would support the hypothesis. To separate "time runs faster" from "chemistry runs faster," though, the test needs an independent clock in each glass, because the Arrhenius law alone already predicts faster dissolving in hot water. 🌡️⏰
+
+## What the Measurements Actually Show 📏
+
+**Chemistry explains the dissolving.** Dissolution and reaction rates follow the Arrhenius law,
+
+$$
+k_{\text{rate}} = A\, e^{-E_a / (R T)}
+$$
+
+where $E_a$ is an activation energy and $R$ the gas constant. Because temperature sits in the exponent, rates climb steeply. A common rule of thumb is that they double for every 10 °C, so water at 60 °C works about $2^4 = 16$ times faster than water at 20 °C. Clocks placed in the two glasses keep the same time to within parts per trillion, so the sugar really is dissolving faster.
+
+**Thermal time dilation is real, but tiny and backwards.** Faster-moving molecules *do* experience special-relativistic time dilation. Averaged over thermal motion, a molecule's clock runs slow by
+
+$$
+\frac{\Delta t}{t} \approx \frac{\langle v^2 \rangle}{2c^2} = \frac{3 k_B T}{2 m c^2}
+$$
+
+For a water molecule at 300 K that is about $2.3 \times 10^{-12}$. This "second-order Doppler shift" is a real correction in precision atomic clocks. But it makes *hotter* systems run *slower*, the opposite of what faster dissolving would need, and it is a trillion times too small to notice. These numbers are machine-checked in the card at the top of this post.
 
 ## Implications and Applications 🌍💡
 

@@ -11,6 +11,9 @@ images: ['https://www.rics-notebook.com/articleimage/Energy/SolarAC.webp']
 
 ## How Solar Panels Work
 
+<LeanProof id="solar-ac" />
+
+
 convert sunlight into direct current (DC) electricity, which is then converted to alternating current (AC) for household use. However, new methods propose capturing the sun's natural AC energy directly, skipping the conversion and potentially improving efficiency. These advancements, coupled with smart grid technologies and energy storage solutions, are set to transform the solar energy landscape.
 
 Solar panels are composed of photovoltaic (PV) cells, which convert sunlight into electrical energy. When sunlight hits the PV cells, it excites electrons, creating an electric current. This current is initially DC, which must be converted to AC for most household applications.
@@ -25,7 +28,7 @@ The conversion from DC to AC involves an inverter, which can introduce inefficie
 
 ### Inverter Efficiency
 
-Inverters typically operate at 90-95% efficiency, meaning some energy is lost in the conversion process. This inefficiency prompts the exploration of methods to harness AC directly from solar energy.
+Modern grid-tied inverters typically operate at 96–98% efficiency (older and cheaper units at 90–95%), so some energy is lost in the conversion. For a 20%-efficient panel feeding a 97% inverter, the system delivers $0.20 \times 0.97 = 19.4\%$. Removing the inverter entirely could therefore recover at most about 3% of the output, which is worth having but not transformative.
 
 ## Proposed Methods for Capturing Natural AC Energy
 
@@ -57,7 +60,13 @@ Some researchers propose designing PV cells that can oscillate the DC current th
 
 ### Capturing AC from Natural Sunlight
 
-Recent studies suggest that sunlight contains components that can induce oscillatory motion in certain materials. By aligning PV cell materials to these components, it may be possible to generate AC directly.
+Sunlight is itself an oscillating electromagnetic wave, but at a very different frequency from the grid. Green light at 550 nm oscillates at
+
+$$
+f = \frac{c}{\lambda} = \frac{2.998 \times 10^{8}\ \text{m/s}}{550 \times 10^{-9}\ \text{m}} \approx 5.45 \times 10^{14}\ \text{Hz}
+$$
+
+That is about $10^{13}$ times faster than 60 Hz household AC, and the light arrives as an incoherent jumble of frequencies and phases. Even optical *rectennas* (nanoscale antennas that capture light waves directly) rectify the signal to DC. Generating usable AC still means building a 50/60 Hz waveform electronically, as an inverter or a panel-mounted microinverter already does.
 
 #### Photonic Crystal Design  
 
@@ -106,7 +115,7 @@ Direct AC capture from solar panels opens up new possibilities for integration w
 
 While direct AC capture improves efficiency, it's essential to consider energy storage solutions for times when the sun isn't shining:
 
-- **AC-compatible Batteries:** Developing batteries that can store AC energy directly, reducing conversion losses.
+- **Battery Storage:** Batteries are inherently DC devices (chemistry moves charge one way), so storing solar energy always involves DC. DC-coupled systems that charge batteries straight from the panels avoid one conversion step.
 - **Supercapacitors:** Using supercapacitors to store and release AC energy rapidly, complementing battery storage.
 - **Hydrogen Fuel Cells:** Converting excess AC energy into hydrogen for long-term storage and later use in fuel cells.
 

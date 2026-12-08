@@ -11,13 +11,20 @@ images: ['https://www.rics-notebook.com/articleimage/Physics/QPhotosynthesis.web
 
 # 🌿🔬 Photosynthesis: Nature's Quantum Alchemy 🔬🌿
 
-Photosynthesis, the process by which plants convert light into chemical energy, has long been understood as a cornerstone of life on Earth. However, recent insights from quantum biology have revealed a deeper, more magical aspect of this fundamental process. In this article, well explore photosynthesis from both classical and quantum perspectives, uncovering the extraordinary way plants transform energy into mass.
+<LeanProof id="photosynthesis" />
+
+
+Photosynthesis, the process by which plants convert light into chemical energy, has long been understood as a cornerstone of life on Earth. However, recent insights from quantum biology have revealed a deeper, more magical aspect of this fundamental process. In this article, we'll explore photosynthesis from both classical and quantum perspectives, uncovering the extraordinary way plants turn light into the chemical energy that builds their mass.
 
 # 🌱 The Classical View: Photosynthesis 101 🌱
 
 At its core, photosynthesis is a complex series of chemical reactions that can be summarized by the equation:
 
-6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂
+$$
+6\,\mathrm{CO_2} + 6\,\mathrm{H_2O} \xrightarrow{\text{light}} \mathrm{C_6H_{12}O_6} + 6\,\mathrm{O_2}
+$$
+
+The equation balances: 6 carbon, 12 hydrogen and 18 oxygen atoms on each side. Making one mole of glucose this way stores about 2,870 kJ of energy in chemical bonds, about 29.7 eV per molecule.
 
 This equation represents the conversion of carbon dioxide and water into glucose and oxygen using light energy. The process occurs in two main stages:
 
@@ -33,33 +40,45 @@ While the classical view explains the overall process, it doesn't capture the qu
 1. **Wave-Particle Duality of Photons**: 
 Photons, the particles of light, exhibit both wave and particle properties. Their behavior is described by the wave function ψ(x,t), which evolves according to the Schrödinger equation:
 
-iℏ ∂ψ/∂t = Ĥψ
+$$
+i\hbar \frac{\partial \psi}{\partial t} = \hat{H}\psi
+$$
 
 Where ℏ is the reduced Planck constant and Ĥ is the Hamiltonian operator.
 
 2. **Quantum Superposition**: 
 Before interacting with the plant, photons exist in a superposition of states, essentially being in multiple places simultaneously. This superposition is represented by a linear combination of possible states:
 
-|ψ⟩ = c₁|ψ₁⟩ + c₂|ψ₂⟩ + ... + cₙ|ψₙ⟩
+$$
+|\psi\rangle = c_1|\psi_1\rangle + c_2|\psi_2\rangle + \dots + c_n|\psi_n\rangle, \qquad \sum_i |c_i|^2 = 1
+$$
 
 3. **Wavefunction Collapse**: 
 When a photon interacts with a plant's light-harvesting complex, its wavefunction collapses. This process is described by the measurement postulate of quantum mechanics:
 
-P(a) = ⟨ψ|P_a|ψ⟩
+$$
+P(a) = \langle \psi | \hat{P}_a | \psi \rangle
+$$
 
 Where P(a) is the probability of measuring outcome a, and P_a is the projection operator for that outcome.
 
 4. **Quantum Coherence**: 
-Recent studies suggest that plants maintain quantum coherence during energy transfer, allowing for highly efficient energy propagation through the photosynthetic complex. This coherence can be described by the density matrix ρ:
+Experiments since 2007 have seen oscillating signals in light-harvesting complexes, suggesting that excitation energy briefly spreads over several pigments at once. Coherence lives in the off-diagonal entries of the density matrix:
 
-ρ = |ψ⟩⟨ψ|
+$$
+\rho = |\psi\rangle\langle\psi|, \qquad \rho_{ij} = c_i c_j^* \ (i \neq j)
+$$
 
-5. **Energy to Mass Conversion**: 
-The conversion of light energy to plant mass illustrates Einstein's famous equation:
+Later work found that many of the long-lived oscillations are vibrational, and whether electronic coherence actually improves efficiency is still debated. What is not debated is that energy reaches the reaction centre with over 90% quantum efficiency.
 
-E = mc²
+5. **Energy Into Chemical Bonds (not into mass)**: 
+It is tempting to see $E = mc^2$ at work here, but the numbers say otherwise. The 2,870 kJ stored per mole of glucose adds a mass of only
 
-Where the energy (E) from photons is converted into the mass (m) of glucose and plant tissue.
+$$
+\Delta m = \frac{\Delta E}{c^2} = \frac{2.87 \times 10^{6}\ \text{J}}{(3.00 \times 10^{8}\ \text{m/s})^2} \approx 3.2 \times 10^{-11}\ \text{kg}
+$$
+
+That is less than two ten-billionths of the 180 g of glucose. A plant's mass comes from the carbon, oxygen and hydrogen *atoms* it pulls out of air and water. Light supplies the energy to rearrange them into high-energy bonds. Since each glucose needs at least 48 photons of about 1.82 eV (at 680 nm), at most about 35% of the absorbed red-light energy can end up stored.
 
 # 🌟 The Quantum-Classical Bridge 🌟
 
@@ -69,13 +88,13 @@ The quantum perspective reveals that plants are, in essence, quantum machines. T
 When a photon's wavefunction collapses upon interaction with a chlorophyll molecule, its energy is transferred to an electron, exciting it to a higher energy state.
 
 2. **Electron Transport**: 
-The excited electron moves through the electron transport chain, maintaining quantum coherence for optimal energy transfer efficiency.
+The excited electron moves through the electron transport chain by quantum tunnelling between carriers. These are individually quantum hops, but the chain as a whole is not coherent.
 
 3. **ATP Synthesis**: 
 The energy from the electron transport chain drives ATP synthesis, converting light energy into chemical energy.
 
 4. **Carbon Fixation**: 
-In the Calvin cycle, the energy stored in ATP and NADPH is used to fix carbon from CO₂ into glucose, effectively converting energy into mass.
+In the Calvin cycle, the energy stored in ATP and NADPH is used to fix carbon from CO₂ into glucose, building new plant mass out of atoms from the air, powered by light.
 
 # 🔬 Implications and Future Research 🔬
 
