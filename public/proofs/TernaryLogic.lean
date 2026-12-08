@@ -20,7 +20,7 @@ def value (a b c : Int) : Int := 9 * a + 3 * b + c
 def allValues : List Int :=
   trits.flatMap fun a => trits.flatMap fun b => trits.map fun c => value a b c
 
-theorem covers_range : ∀ n ∈ (List.range 27).map (fun k => (k : Int) - 13), n ∈ allValues := by
+theorem covers_range : ∀ n ∈ (List.range 27).map (fun k : Nat => (k : Int) - 13), n ∈ allValues := by
   decide
 
 theorem twenty_seven_values : allValues.length = 27 ∧ allValues.Nodup := by decide

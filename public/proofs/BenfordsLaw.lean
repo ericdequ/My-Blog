@@ -22,8 +22,10 @@ def prod : List Nat → Nat
 theorem probabilities_sum_to_one :
     prod [2, 3, 4, 5, 6, 7, 8, 9, 10] = 10 * prod [1, 2, 3, 4, 5, 6, 7, 8, 9] := by decide
 
+set_option maxRecDepth 100000 in
 theorem leading_one_30_1_percent : 10 ^ 301 < 2 ^ 1000 ∧ 2 ^ 1000 < 10 ^ 302 := by decide
 
+set_option maxRecDepth 100000 in
 theorem leading_nine_4_6_percent :
     10 ^ 45 * 9 ^ 1000 < 10 ^ 1000 ∧ 10 ^ 1000 < 10 ^ 46 * 9 ^ 1000 := by decide
 

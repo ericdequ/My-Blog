@@ -20,6 +20,7 @@ namespace Portfolio
 /-- 100·300²·σ²(k/300). -/
 def scaledVar (k : Nat) : Nat := 4 * k * k + 6 * (300 - k) * (300 - k) + 4 * k * (300 - k)
 
+set_option maxRecDepth 100000 in
 theorem min_variance : ∀ k ≤ 300, 300000 ≤ scaledVar k := by decide
 
 theorem attained_at_two_thirds : scaledVar 200 = 300000 := by decide

@@ -16,6 +16,7 @@ theorem keys : 61 * 53 = 3233 ∧ 60 * 52 = 3120 ∧ 17 * 2753 % 3120 = 1 := by 
 
 theorem encrypt_65 : 65 ^ 17 % 3233 = 2790 := by decide
 
+set_option maxRecDepth 100000 in
 theorem decrypt_2790 : 2790 ^ 2753 % 3233 = 65 := by decide
 
 theorem roundtrip_all : ∀ m < 55, (m ^ 3 % 55) ^ 27 % 55 = m := by decide

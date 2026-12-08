@@ -83,7 +83,8 @@ theorem rejects_more_than_removes (qCold work : Nat) (hw : 0 < work) :
 positive amount of heat at absolute zero. -/
 theorem absolute_zero_unreachable (q work tHot : Nat) (hq : 0 < q) (ht : 0 < tHot)
     (carnot : q * (tHot - 0) ≤ work * 0) : False := by
-  simp at carnot
+  rw [Nat.sub_zero, Nat.mul_zero] at carnot
+  have := Nat.mul_pos hq ht
   omega
 
 #print axioms passive_cooling_bounded

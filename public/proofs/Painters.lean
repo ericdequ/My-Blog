@@ -14,13 +14,18 @@ import Std
 Scope: exact integer arithmetic on rounded constants. -/
 namespace Painters
 
-/-- 16 × interval, before and after the boost. -/
+/-- −t² + x² for a pair of coordinates. -/
+def interval (t x : Int) : Int := x * x - t * t
+
+/-- Event (t, x) for t, x in −9..9, encoded from Fin 19. -/
+def coord (i : Fin 19) : Int := ((i : Nat) : Int) - 9
+
+/-- 16 × interval, before and after the boost (4t′ = 5t − 3x, 4x′ = 5x − 3t). -/
+set_option maxRecDepth 100000 in
 theorem interval_invariant :
     ∀ t : Fin 19, ∀ x : Fin 19,
-      let T : Int := ((t : Nat) : Int) - 9
-      let X : Int := ((x : Nat) : Int) - 9
-      -((5 * T - 3 * X) * (5 * T - 3 * X)) + (5 * X - 3 * T) * (5 * X - 3 * T) =
-        16 * (-(T * T) + X * X) := by
+      interval (5 * coord t - 3 * coord x) (5 * coord x - 3 * coord t) =
+        16 * interval (coord t) (coord x) := by
   decide
 
 theorem hubble_time :

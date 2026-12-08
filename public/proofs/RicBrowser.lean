@@ -99,7 +99,7 @@ theorem rank_map (w : Weights) (g : Page → Page)
 theorem rank_ignores_bids (w : Weights) (pay : Page → Nat) (ds : List Page) :
     rank w (ds.map fun d => { d with bid := pay d }) =
       (rank w ds).map fun d => { d with bid := pay d } :=
-  rank_map w _ (fun _ => rfl) ds
+  rank_map w (fun d => { d with bid := pay d }) (fun _ => rfl) ds
 
 /-- The same statement, read as the list of page ids a user sees. -/
 theorem rank_ids_ignore_bids (w : Weights) (pay : Page → Nat) (ds : List Page) :
