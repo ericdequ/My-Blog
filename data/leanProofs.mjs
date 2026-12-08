@@ -1304,6 +1304,45 @@ const leanProofs = {
       },
     ],
   },
+  'aux-cord': {
+    file: 'AuxCord.lean',
+    title: 'The aux cord and quantum I/O',
+    scope:
+      'These proofs check an orthogonal-channel model and exact arithmetic for the post’s examples. Real multiplexing also faces drift, crosstalk and amplifier distortion, which are not modelled.',
+    claims: [
+      {
+        theorem: 'channels_separate',
+        claim: 'Signals mixed onto one line on orthogonal channels separate back out exactly.',
+      },
+      {
+        theorem: 'thousand_qubits',
+        claim:
+          'For 1,000 qubits: 2,167 cables in a typical design today versus 250 with 8-way multiplexing and fixed-frequency qubits.',
+      },
+      {
+        theorem: 'over_eight_times_fewer',
+        claim: 'That is more than 8× fewer cables into the fridge.',
+      },
+      {
+        theorem: 'channels_per_line',
+        claim: 'A 4 GHz band at 50 MHz spacing fits at most 80 channels per line.',
+      },
+      {
+        theorem: 'loading_time',
+        claim:
+          'But loading 2³⁰ 16-bit numbers at 10 Gbit/s still takes about 1.7 s: input grows linearly with data.',
+      },
+      {
+        theorem: 'holevo_shots',
+        claim:
+          'And reading 2⁵⁰ one-bit values from 50 qubits needs over 2.25 × 10¹³ shots (Holevo).',
+      },
+      {
+        theorem: 'shots_for_precision',
+        claim: 'Three decimal places of precision need about a million shots.',
+      },
+    ],
+  },
 }
 
 export default leanProofs
