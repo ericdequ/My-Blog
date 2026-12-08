@@ -247,3 +247,7 @@ As we refine these methods and develop more advanced quantum systems, AQC holds 
 However, realizing the full potential of AQC will require a concerted effort from the scientific community, including theoretical developments, algorithmic innovations, and hardware advancements. Collaboration between quantum physicists, computer scientists, and domain experts will be crucial in addressing the challenges and unlocking the true capabilities of adiabatic quantum computing.
 
 As we stand at the threshold of the quantum computing era, adiabatic quantum computing offers an exciting pathway to harness the power of quantum mechanics for solving some of the most complex problems facing humanity. With continued research and innovation, AQC has the potential to shape the future of computation and open up new frontiers in science and technology.
+
+### Machine-checked result
+
+For a final diagonal Hamiltonian with integer costs, multiplying every cost by a positive integer and adding the same offset preserves exactly which basis labels minimize the energy. This result concerns the final encoding. Evolution time and preparation fidelity require separate analysis. [Read the Lean 4.19 proof](https://github.com/ericdequ/My-Blog/blob/5efbd29f301122f464d8872eb8dae1014107f259/public/proofs/AdiabaticEncoding.lean).
