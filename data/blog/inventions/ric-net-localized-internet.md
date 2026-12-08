@@ -16,6 +16,8 @@ images: ['https://github.com/user-attachments/assets/df20b1f1-0074-479c-a440-1d2
 
 ![Ric Net cover image](https://github.com/user-attachments/assets/df20b1f1-0074-479c-a440-1d22f132db04)
 
+<LeanProof id="ric-net" />
+
 # Ric Net
 
 ## The Localized Relationship Layer Between Ric OS and Ric Browser

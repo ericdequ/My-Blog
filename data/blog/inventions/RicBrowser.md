@@ -23,6 +23,8 @@ images: ['https://github.com/user-attachments/assets/7c1620ac-0fb6-49e9-9aa5-8c2
 
 ![Ric Browser cover image](https://github.com/user-attachments/assets/7c1620ac-0fb6-49e9-9aa5-8c29f60cf06e)
 
+<LeanProof id="ric-browser" />
+
 ## 🌐 The Two Paths We Already Have
 
 The internet is moving toward two very different browsing models.

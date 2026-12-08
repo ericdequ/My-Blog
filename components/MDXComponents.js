@@ -7,11 +7,13 @@ import CustomLink from './Link'
 import TOCInline from './TOCInline'
 import Pre from './Pre'
 import ResponsiveIframe from './ResponsiveIframe'
+import LeanProof from './LeanProof'
 
 export const MDXComponents = {
   Image,
   img: ArticleImage,
   TOCInline,
+  LeanProof,
   a: CustomLink,
   iframe: ResponsiveIframe,
   pre: Pre,
