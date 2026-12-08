@@ -52,3 +52,7 @@ As we continue to explore the fascinating world of number theory and digit sum, 
 The potential applications of digit sum extend far beyond number theory, impacting fields such as data validation, numerology, and gaming. As we delve deeper into the properties and uses of digit sum, we may discover even more exciting possibilities and insights. 🌍💫
 
 So, let us embrace the power of number theory and digit sum, and embark on a journey of mathematical exploration and discovery. Who knows what groundbreaking ideas and solutions await us as we unravel the mysteries of numbers? 🚀🔭
+
+### Machine-checked result
+
+For every finite decimal digit sequence, its value and its digit sum have equal remainders modulo 3 and modulo 9. Taking remainder zero gives both divisibility tests above. [Read the Lean 4.19 proof](https://github.com/ericdequ/My-Blog/blob/019b148cf5e832d6c03917936223a9a2b8bcbbdc/public/proofs/DecimalDigits.lean).
