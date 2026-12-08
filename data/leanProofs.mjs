@@ -1343,6 +1343,42 @@ const leanProofs = {
       },
     ],
   },
+  'infinite-tokens': {
+    file: 'InfiniteTokens.lean',
+    title: 'The real ceilings on tokens per second',
+    scope:
+      'These proofs check a decoding bound and exact arithmetic on exact SI constants. They bound what physics allows; they do not predict what hardware will achieve.',
+    claims: [
+      {
+        theorem: 'sequential_bound',
+        claim:
+          'A decoder that accepts at most d + 1 tokens per step makes at most (d + 1)·s tokens in s steps: tokens can’t be skipped.',
+      },
+      {
+        theorem: 'holevo_token_ceiling',
+        claim:
+          '1,000 qubits measured a million times a second can emit at most about 59 million 17-bit tokens per second.',
+      },
+      {
+        theorem: 'margolus_levitin_per_kg',
+        claim: 'One kilogram of mass-energy allows at most about 5.4 × 10⁵⁰ operations per second.',
+      },
+      {
+        theorem: 'twice_the_energy',
+        claim: 'The limit is linear in energy: infinite speed would need infinite energy.',
+      },
+      {
+        theorem: 'landauer_one_megawatt',
+        claim:
+          'A 1 MW budget at room temperature allows at most about 3.5 × 10²⁶ bit erasures per second.',
+      },
+      {
+        theorem: 'tokens_per_kg',
+        claim:
+          'Even so, 1 kg could in principle produce over 6 × 10³⁸ tokens per second: finite, but ~35 orders of magnitude above today.',
+      },
+    ],
+  },
 }
 
 export default leanProofs
