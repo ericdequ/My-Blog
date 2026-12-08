@@ -450,6 +450,306 @@ const leanProofs = {
       },
     ],
   },
+  vqe: {
+    file: 'VQE.lean',
+    title: 'The variational principle behind VQE',
+    scope:
+      'These proofs use whole-number weights and integer energies and assume the trial state has been expanded in the energy eigenbasis.',
+    claims: [
+      {
+        theorem: 'variational',
+        claim:
+          'A weighted average of energies, each at least E₀, is never below E₀: every VQE energy is an upper bound on the ground state.',
+      },
+      {
+        theorem: 'ground_state_attains',
+        claim: 'Putting all the weight on the ground state attains the bound exactly.',
+      },
+    ],
+  },
+  aqc: {
+    file: 'AQC.lean',
+    title: 'Adiabatic encodings and TSP penalties',
+    scope:
+      'These proofs cover the endpoint encoding and penalty terms. Runtime, the minimum gap and noise need separate analysis.',
+    claims: [
+      {
+        theorem: 'groundLabels_iff_minimizers',
+        claim:
+          'Rescaling costs by a positive factor and adding an offset leaves the ground states exactly the optimal solutions.',
+      },
+      {
+        theorem: 'interp_start',
+        claim: 'The interpolated Hamiltonian starts exactly at H_initial…',
+      },
+      {
+        theorem: 'interp_end',
+        claim: '…and ends exactly at H_problem.',
+      },
+      {
+        theorem: 'penalty_zero_iff',
+        claim:
+          'A TSP constraint term (1 − Σx)² is zero exactly when each city has one slot and each slot one city.',
+      },
+      {
+        theorem: 'violation_costs_A',
+        claim:
+          'Any constraint violation costs at least A, so with A large enough no invalid tour can win.',
+      },
+    ],
+  },
+  trotterization: {
+    file: 'Trotterization.lean',
+    title: 'Trotter error and commutators',
+    scope:
+      'These proofs check the second-order identity and commutation facts on concrete 2×2 integer matrices. The general error bound is stated in the post, not formalized.',
+    claims: [
+      {
+        theorem: 'x_z_anticommute',
+        claim: 'The Pauli matrices X and Z anticommute: XZ = −ZX.',
+      },
+      {
+        theorem: 'x_z_dont_commute',
+        claim:
+          'So their commutator is nonzero, and a Hamiltonian with both terms always has Trotter error.',
+      },
+      {
+        theorem: 'trotter_error_is_commutator',
+        claim: 'The second-order mismatch between e^A e^B and e^(A+B) is exactly ½[A, B].',
+      },
+      {
+        theorem: 'diagonal_commute',
+        claim: 'Diagonal terms commute, so splitting them introduces no error.',
+      },
+    ],
+  },
+  'phase-estimation': {
+    file: 'PhaseEstimation.lean',
+    title: 'Phase estimation readout',
+    scope:
+      'These proofs check the inverse QFT exactly for 2 qubits and phase kickback for 3 qubits. The general n-qubit analysis is in the post.',
+    claims: [
+      {
+        theorem: 'inverse_qft_reads_m',
+        claim:
+          'For an exact phase, the inverse QFT puts all the amplitude on the right answer (checked exactly for all 2-qubit cases).',
+      },
+      {
+        theorem: 'kickback_shifts_bits',
+        claim:
+          'Qubit j controlling U^{2ʲ} multiplies the phase by 2ʲ, shifting its binary digits for the QFT to decode.',
+      },
+      {
+        theorem: 'success_probability_bound',
+        claim:
+          'Since π² < 10, an inexact phase still yields the nearest estimate with probability above 0.4.',
+      },
+    ],
+  },
+  'ternary-logic': {
+    file: 'TernaryLogic.lean',
+    title: 'Balanced ternary counting',
+    scope:
+      'These proofs check exact counting facts about ternary digits. They do not model qutrit hardware or any speedup.',
+    claims: [
+      {
+        theorem: 'covers_range',
+        claim: 'Three balanced trits (−1, 0, +1) represent every integer from −13 to 13…',
+      },
+      {
+        theorem: 'twenty_seven_values',
+        claim: '…each exactly once, with no separate sign bit.',
+      },
+      {
+        theorem: 'five_trits_between_7_and_8_bits',
+        claim: 'Five trits hold between 7 and 8 bits of information.',
+      },
+      {
+        theorem: 'radix_economy',
+        claim:
+          'Counting past 729 costs 18 for ternary versus 20 for binary: base 3 is more economical.',
+      },
+    ],
+  },
+  'quantum-simulation': {
+    file: 'QuantumSimulation.lean',
+    title: 'The cost of classical simulation',
+    scope: 'These proofs check exact arithmetic on memory and shot counts.',
+    claims: [
+      {
+        theorem: 'fifty_qubits',
+        claim: 'Storing a 50-qubit state takes 2⁵⁰ × 16 bytes ≈ 18 petabytes.',
+      },
+      {
+        theorem: 'one_more_qubit_doubles',
+        claim: 'Every extra qubit exactly doubles the memory needed.',
+      },
+      {
+        theorem: 'shots_for_one_percent',
+        claim:
+          '1% precision needs about 10⁴ measurement shots, and 10× more precision needs 100× more shots.',
+      },
+    ],
+  },
+  'ai-error-correction': {
+    file: 'AIErrorCorrection.lean',
+    title: 'Benchmarking math and wave-encoded embeddings',
+    scope:
+      'These proofs use integer models: Walsh–Hadamard square waves stand in for sinusoidal tones and embeddings have integer entries. The sinusoidal version follows from the same orthogonality argument with a DFT.',
+    claims: [
+      {
+        theorem: 'rb_error_per_clifford',
+        claim: 'For one qubit with RB decay p = 0.998, the error per Clifford is exactly 0.001.',
+      },
+      {
+        theorem: 'average_fidelity',
+        claim: 'A process fidelity of 0.997 is an average gate fidelity of 0.998 for one qubit.',
+      },
+      {
+        theorem: 'fidelity_decay',
+        claim: 'At p = 0.99, only about 36.6% of the signal survives 100 gates.',
+      },
+      {
+        theorem: 'roundtrip',
+        claim: 'Embeddings encoded as orthogonal waves decode back exactly.',
+      },
+      {
+        theorem: 'correlation_is_similarity',
+        claim:
+          'Correlating two waves gives the embeddings’ dot product: a matched filter does similarity search.',
+      },
+      {
+        theorem: 'linear',
+        claim: 'Encoding is linear, so noise added to a wave decodes as its own separate part.',
+      },
+      {
+        theorem: 'guard_band_flags',
+        claim:
+          'Interference in the reserved guard tone shows up only in the guard slot, where it is detected.',
+      },
+      {
+        theorem: 'parity_detects',
+        claim: 'The 4-bit parity tone catches any single coordinate corrupted by 1 to 15 steps.',
+      },
+    ],
+  },
+  'acoustic-quantum': {
+    file: 'AcousticQuantum.lean',
+    title: 'Acoustic qubits: the temperature check',
+    scope:
+      'These proofs check arithmetic on Boltzmann’s and Planck’s constants. They do not model resonator design or coupling.',
+    claims: [
+      {
+        theorem: 'tuning_fork_is_classical',
+        claim:
+          'A 440 Hz tuning fork at room temperature holds about 1.4 × 10¹⁰ thermal phonons: it is classical.',
+      },
+      {
+        theorem: 'gigahertz_resonator_is_cold',
+        claim: 'A 6 GHz resonator at 10 mK has hf > 28 kT, so it sits in its quantum ground state.',
+      },
+    ],
+  },
+  'ai-energy': {
+    file: 'AIEnergy.lean',
+    title: 'AI electricity table, row by row',
+    scope:
+      'These proofs check the table’s arithmetic exactly. The underlying per-query estimates come from published outside analyses and are not verified here.',
+    claims: [
+      {
+        theorem: 'visits_to_queries',
+        claim:
+          '590 million visits at 1, 5 and 10 queries per visit give 0.59, 2.95 and 5.9 billion queries.',
+      },
+      {
+        theorem: 'low_efficiency',
+        claim: 'At 3.96 Wh per query, the totals are 2.34, 11.68 and 23.36 million kWh.',
+      },
+      {
+        theorem: 'medium_efficiency',
+        claim: 'At 2.97 Wh per query, the totals are 1.75, 8.76 and 17.52 million kWh.',
+      },
+      {
+        theorem: 'high_efficiency',
+        claim: 'At 1.98 Wh per query, the totals are 1.17, 5.84 and 11.68 million kWh.',
+      },
+      {
+        theorem: 'rounded_values_disagree',
+        claim: 'The previously shown rounded values (e.g. 3.9 Wh) do not reproduce the totals.',
+      },
+    ],
+  },
+  'quantum-music': {
+    file: 'QuantumMusic.lean',
+    title: 'Pitch arithmetic and qubit counting',
+    scope:
+      'These proofs check exact arithmetic about tuning, MIDI and Grover search counts. They make no claim about quantum hardware for music today.',
+    claims: [
+      {
+        theorem: 'pythagorean_comma',
+        claim: 'Twelve pure fifths (3¹²) overshoot seven octaves (2¹⁹): the Pythagorean comma.',
+      },
+      {
+        theorem: 'et_fifth_narrow',
+        claim: 'So the equal-tempered fifth is slightly narrow of a pure 3:2.',
+      },
+      {
+        theorem: 'midi_qubits',
+        claim: 'Seven qubits index exactly the 128 MIDI notes.',
+      },
+      {
+        theorem: 'grover_calls',
+        claim: 'Grover search over a million melodies takes about 804 checks…',
+      },
+      {
+        theorem: 'classical_average',
+        claim: '…versus 524,288 on average classically.',
+      },
+    ],
+  },
+  'quantum-plants': {
+    file: 'QuantumPlants.lean',
+    title: 'Quantum sensing numbers for plant biology',
+    scope:
+      'These proofs check arithmetic on rounded physical constants. They do not test any claim about plant communication.',
+    claims: [
+      {
+        theorem: 'nv_splitting_1uT',
+        claim: 'A 1 μT field splits an NV centre’s resonance lines by 56 kHz.',
+      },
+      {
+        theorem: 'p680_photon_energy',
+        claim: 'A 680 nm photon, the one photosystem II uses, carries about 1.82 eV.',
+      },
+      {
+        theorem: 'heisenberg_gain',
+        claim:
+          'With a million spins, entanglement can improve sensing by at most another factor of 1000.',
+      },
+    ],
+  },
+  'quantum-economics': {
+    file: 'QuantumEconomics.lean',
+    title: 'Quantum market growth arithmetic',
+    scope:
+      'These proofs check arithmetic on McKinsey’s published forecasts. They do not validate the forecasts themselves.',
+    claims: [
+      {
+        theorem: 'implied_cagr',
+        claim: 'Growing from $1B (2025) to $4.4B (2028) means about 64% growth per year.',
+      },
+      {
+        theorem: 'value_vs_revenue',
+        claim:
+          'Even the low $1.3T value estimate is over 18× the high $72B revenue estimate: most of the payoff goes to users.',
+      },
+      {
+        theorem: 'revenue_range_wide',
+        claim:
+          'The 2035 revenue forecasts span more than a 2.5× range, so treat them as scenarios.',
+      },
+    ],
+  },
 }
 
 export default leanProofs

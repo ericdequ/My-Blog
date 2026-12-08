@@ -19,6 +19,9 @@ images: ['https://www.rics-notebook.com/articleimage/Quantum/VQE.webp']
 
 ## 🌌 Introduction to Variational Quantum Eigensolver (VQE)
 
+<LeanProof id="vqe" />
+
+
 The Variational Quantum Eigensolver (VQE) is a pivotal algorithm in the realm of quantum computing, offering a practical solution for calculating the ground-state energy of complex quantum systems. Unlike phase estimation algorithms, which require long coherence times and high gate depths, VQE is designed to work efficiently with shorter quantum circuits and less stringent requirements on quantum processors. This makes VQE particularly well-suited for current noisy intermediate-scale quantum (NISQ) devices.
 
 ### 🎓 Understanding the Basics
@@ -39,63 +42,41 @@ VQE employs a hybrid approach, combining quantum and classical computations in a
 
 ### Initialization and Trial Wave Function
 
-The VQE protocol begins with the initialization of a trial wave function 
-
-$|\psi(\theta)\rangle$
-
- on a quantum computer. Here, 
-
-$\theta$
-
- represents a set of tunable parameters that will be optimized throughout the process. The trial wave function is typically constructed using a parameterized quantum circuit, also known as an ansatz.
+The VQE protocol begins with the initialization of a trial wave function $|\psi(\theta)\rangle$ on a quantum computer. Here, $\theta$ represents a set of tunable parameters that will be optimized throughout the process. The trial wave function is typically constructed using a parameterized quantum circuit, also known as an ansatz.
 
 ### Measurement and Expectation Value
 
-The quantum processor evaluates the expectation value of the Hamiltonian 
+The quantum processor evaluates the expectation value of the Hamiltonian $H$ for the trial wave function:
 
-$H$
+$$
+E(\theta) = \langle \psi(\theta) | H | \psi(\theta) \rangle
+$$
 
- for the trial wave function:
+In practice the Hamiltonian is written as a weighted sum of Pauli strings, each of which can be measured directly on qubits:
 
-$
-
-$E(\theta) = \langle \psi(\theta) | H | \psi(\theta) \rangle$
-
-$
+$$
+H = \sum_k c_k P_k, \qquad P_k \in \{I, X, Y, Z\}^{\otimes n}, \qquad E(\theta) = \sum_k c_k \langle P_k \rangle_\theta
+$$
 
 This involves repeated measurements to gather sufficient statistics and to measure in all required bases specified by the Hamiltonian, a process known as Hamiltonian averaging. The expectation value represents the average energy of the system for the given trial wave function.
 
+### Why the Minimum Is the Ground State
+
+VQE rests on the **variational principle**: no trial state can have lower energy than the ground state. Expanding the trial state in the Hamiltonian's eigenstates, $|\psi(\theta)\rangle = \sum_i c_i |E_i\rangle$, gives
+
+$$
+E(\theta) = \sum_i |c_i|^2 E_i \;\ge\; \Big(\sum_i |c_i|^2\Big) E_0 = E_0
+$$
+
+because the energy is an average of eigenvalues, and an average never drops below its smallest term. Equality holds exactly when all the weight is on the ground state. So every value the optimizer finds is an upper bound on $E_0$, and lowering $E(\theta)$ can only bring it closer. This inequality is proved in Lean in the card at the top of this post.
+
 ### Classical Optimization
 
-A classical optimizer then adjusts the parameters 
-
-$\theta$
-
- to minimize the expectation value 
-
-$E(\theta)$
-
-. Common optimization algorithms used in VQE include the Nelder-Mead simplex algorithm and stochastic gradient descent. The goal is to find the set of parameters that yield the lowest energy, thereby approximating the ground state.
+A classical optimizer then adjusts the parameters $\theta$ to minimize the expectation value $E(\theta)$. Common optimization algorithms used in VQE include the Nelder-Mead simplex algorithm and stochastic gradient descent. The goal is to find the set of parameters that yield the lowest energy, thereby approximating the ground state.
 
 ### Iterative Process
 
-This quantum-classical loop continues iteratively until the expectation value 
-
-$E(\theta)$
-
- converges to a steady state, ideally close to the ground-state energy 
-
-$E_0$
-
- of the Hamiltonian. The final set of optimized parameters 
-
-$\theta^*$
-
- defines the approximate ground state 
-
-$|\psi(\theta^*)\rangle$
-
-.
+This quantum-classical loop continues iteratively until the expectation value $E(\theta)$ converges to a steady state, ideally close to the ground-state energy $E_0$ of the Hamiltonian. The final set of optimized parameters $\theta^*$ defines the approximate ground state $|\psi(\theta^*)\rangle$.
 
 ## 🧪 Ansatz Selection
 
@@ -135,15 +116,11 @@ VQE can also be used to study the behavior of strongly correlated systems, where
 
 ### Challenges
 
-1. **Convergence**: Ensuring that the classical optimization algorithm converges to the global minimum can be challenging. The optimization landscape may have many local minima, and the algorithm may get stuck in suboptimal solutions. Advanced optimization techniques, such as reinforcement learning or Bayesian optimization, are being explored to mitigate this issue.
+1. **Convergence**: Ensuring that the classical optimization algorithm converges to the global minimum can be challenging. The optimization landscape may have many local minima, and for deep, randomly initialized circuits the gradients can vanish exponentially with the number of qubits ("barren plateaus"), so the algorithm may get stuck in suboptimal solutions. Advanced optimization techniques, such as reinforcement learning or Bayesian optimization, are being explored to mitigate this issue.
 
-2. **State Preparation**: Efficiently preparing the trial wave function 
+2. **State Preparation**: Efficiently preparing the trial wave function $|\psi(\theta)\rangle$ on a quantum computer is a complex task. The ansatz needs to be carefully designed to balance expressivity and implementability. Techniques like adiabatic state preparation or quantum circuit learning are being investigated to improve the efficiency of state preparation.
 
-$|\psi(\theta)\rangle$
-
- on a quantum computer is a complex task. The ansatz needs to be carefully designed to balance expressivity and implementability. Techniques like adiabatic state preparation or quantum circuit learning are being investigated to improve the efficiency of state preparation.
-
-3. **Measurement Overhead**: The need for repeated measurements in different bases can lead to significant overhead. Hamiltonian averaging requires measuring the expectation values of individual terms in the Hamiltonian, which scales with the system size. Techniques like grouping commuting terms or using low-rank approximations are being developed to reduce the measurement overhead.
+3. **Measurement Overhead**: The need for repeated measurements in different bases can lead to significant overhead. Each estimate has statistical error shrinking like $1/\sqrt{N_{\text{shots}}}$, so halving the error costs four times the shots, and reaching chemical accuracy ($\approx 1.6$ mHa) on real molecules can require millions of shots. Hamiltonian averaging requires measuring the expectation values of individual terms in the Hamiltonian, which scales with the system size. Techniques like grouping commuting terms or using low-rank approximations are being developed to reduce the measurement overhead.
 
 ## 🌌 Conclusion
 
