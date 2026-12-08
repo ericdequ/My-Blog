@@ -18,8 +18,9 @@ test('every listed theorem exists in its Lean file, with no sorry', () => {
   }
 })
 
-test('every Ric post embeds its proof popout', () => {
+test('every proof post embeds its popout', () => {
   const embeds = {
+    reversemicrowave: 'reverse-microwave',
     RicBrowser: 'ric-browser',
     'ric-net-localized-internet': 'ric-net',
     'ric-os-browser-monetization': 'ric-monetization',

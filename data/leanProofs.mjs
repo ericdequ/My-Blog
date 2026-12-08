@@ -3,6 +3,43 @@
 // lifts that declaration's source out of the file on demand.
 
 const leanProofs = {
+  'reverse-microwave': {
+    file: 'ReverseMicrowave.lean',
+    title: 'Reverse microwave cooling physics',
+    scope:
+      'These proofs check the algebra of the cooling laws used in the post, with whole-kelvin temperatures. They do not model a real appliance or its materials.',
+    claims: [
+      {
+        theorem: 'hot_object_loses_heat',
+        claim:
+          'Under Newton’s law of cooling, an object hotter than its surroundings always loses heat.',
+      },
+      {
+        theorem: 'passive_cooling_bounded',
+        claim:
+          'Passive cooling never overshoots: the object ends between room temperature and where it started.',
+      },
+      {
+        theorem: 'radiates_iff_hotter',
+        claim:
+          'An object radiates net heat away exactly when it is hotter than its surroundings (Stefan–Boltzmann).',
+      },
+      {
+        theorem: 'radiation_stops_at_ambient',
+        claim:
+          'So radiation alone can never chill a drink below room temperature; going colder takes a heat pump.',
+      },
+      {
+        theorem: 'rejects_more_than_removes',
+        claim: 'Any active cooler dumps more heat into the room than it pulls out of the drink.',
+      },
+      {
+        theorem: 'absolute_zero_unreachable',
+        claim:
+          'Under the Carnot limit, no finite amount of work removes heat at absolute zero, which is why quantum computers run at millikelvin.',
+      },
+    ],
+  },
   'ric-browser': {
     file: 'RicBrowser.lean',
     title: 'Ric Browser ranking and privacy',
