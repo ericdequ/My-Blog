@@ -3,7 +3,7 @@
 title: 'The Aux Cord: The Answer to the Quantum I/O Issue'
 date: '2026-12-07'
 tags: ['Quantum Computing', 'Quantum I/O', 'Multiplexing', 'Superconducting Qubits', 'Information Theory', 'Lean Proofs']
-draft: false
+draft: true
 summary: 'One cable, many signals: frequency-multiplexing qubit control and readout the way an aux cord carries a whole mix. A Lean proof checks what holds up: it can cut fridge wiring more than 8×, but no cable can beat the Shannon and Holevo limits on getting data in and out.'
 ---
 
