@@ -1,19 +1,19 @@
 ---
 
-title: 'Infinite Tokens per Second! The Future of Quantum Compute'
+title: 'Infinite Tokens per Second! (Kinda Sorta) The Future of Quantum Compute'
 date: '2026-12-07'
 tags: ['Quantum Computing', 'AI', 'LLM Inference', 'Physics of Computation', 'Information Theory', 'Lean Proofs']
-draft: true
-summary: 'Could quantum computers make AI generate infinite tokens per second? A Lean-checked look at the real ceilings, from sequential decoding and Holevo readout to the Margolus–Levitin and Landauer limits, and why the true limit is about 35 orders of magnitude above today.'
+draft: false
+summary: 'Could quantum computers make AI generate infinite tokens per second? Physics caps every computer about 35 orders of magnitude above today, but freeze your own time near a black hole and the tokens per second you experience become unbounded. A Lean-checked look at the limits and the loophole.'
 ---
 
-# ⚡ Infinite Tokens per Second! The Future of Quantum Compute
+# ⚡ Infinite Tokens per Second! (Kinda Sorta) The Future of Quantum Compute
 
 <LeanProof id="infinite-tokens" />
 
 Every AI answer is built one **token** (a word or word-piece) at a time, and speed is everything: faster tokens mean instant answers, real-time agents and voice that never lags. Quantum computers are famous for doing "impossible" things fast, so here's the big question: **could quantum compute give us infinite tokens per second?**
 
-The short answer, machine-checked in Lean: **no, not infinite.** Physics puts a hard ceiling on every computer. But the ceiling sits about **35 orders of magnitude** above today's fastest systems, so in practical terms the future is close to unlimited. Here's the math.
+The short answer, machine-checked in Lean, comes in two parts. **For the computer: no.** Physics puts a hard ceiling on every computer, though it sits about **35 orders of magnitude** above today's fastest systems. **For you: kinda sorta yes.** Freeze your own time, and the tokens you experience per second can be made as large as you like. Here's the math for both.
 
 ## 🏁 Where We Are Today
 
@@ -83,17 +83,45 @@ $$
 
 Today's record is about $2.5 \times 10^{3}$ tokens per second per user. The gap between them is about **35 orders of magnitude**, more than the ratio between a grain of sand and the Earth. "Infinite" is the wrong word, but "practically unlimited" is not far off.
 
+## ⏸️ The Loophole: Freeze Your Own Time
+
+Every limit above is about how fast the *computer* can run. But "per second" depends on whose second you count. Relativity lets you slow your own clock while the computer keeps running at full speed, and then the tokens you experience per second really can grow without limit.
+
+The cleanest way is to hover near a black hole while the AI runs far away. Your clock runs slow compared with the distant computer by the factor
+
+$$
+\frac{d\tau_{\text{you}}}{dt_{\text{far}}} = \sqrt{1 - \frac{r_s}{r}}
+$$
+
+where $r_s$ is the black hole's Schwarzschild radius and $r$ is your distance from its centre. The tokens stream down to you as waves that pile up on the way: blueshifted, arriving faster and at higher frequency. Pick any speed-up $n$ you like and hover at
+
+$$
+r = r_s \cdot \frac{n^2}{n^2 - 1} \quad\Longrightarrow\quad 1 - \frac{r_s}{r} = \frac{1}{n^2}
+$$
+
+and every token stream reaches you exactly $n$ times faster. At $r = 1.000001\, r_s$, $n = 1000$, and today's record of 2,522 tokens/s becomes **2.5 million tokens per second of your time**. Go closer and the number keeps climbing, with no upper limit.
+
+But it never reaches infinity. Every finite $n$ needs a radius *strictly outside* the horizon, and the infinite limit would mean sitting exactly on it, where nothing can hover and no signal gets back out. The loophole is also expensive:
+- Hovering that close takes a rocket thrust that grows without limit as $n$ grows.
+- Your receivers must handle signals blueshifted by the same factor $n$.
+- The computer itself is no faster. *You* simply live through less time while it works.
+
+You don't need a black hole for a taste of it. Fly a round trip at 0.99c and the time dilation factor is $\gamma \approx 7.09$: you come home to seven times as many tokens per second of your own life. That's the twin paradox, put to work.
+
+So the honest headline is **unbounded, but never infinite**: kinda sorta true, as promised. The Lean card at the top of this post proves every step: the $1/n^2$ gap, that each radius stays outside the horizon, that any target rate is reachable, and the 0.99c factor.
+
 ## 🧭 The Verdict
 
 | Claim | Holds? | Why |
 |---|---|---|
 | Quantum compute → infinite tokens/s | ❌ No | Energy (Margolus–Levitin) and heat (Landauer) cap every computer |
+| Infinite tokens per second *of your time* | ⚠️ Kinda sorta | Freeze your time near a black hole: unbounded for any $n$, infinite only at the horizon |
 | Tokens can be skipped ahead | ❌ No | Each token depends on the last; at most $d+1$ per step |
 | A qubit chip can output unlimited text | ❌ No | Holevo: at most $n$ bits per measurement of $n$ qubits |
 | There's enormous room to grow | ✅ Yes | ~$10^{38}$ tokens/s per kg vs ~$10^{3}$ today |
 | Quantum helps AI somewhere | ⚠️ Maybe | Specific subroutines (search, sampling, simulation), not raw text generation |
 
-The future of fast AI will come from better hardware, smarter decoding and, maybe, quantum co-processors for the specific jobs they're good at. It won't be infinite. Physics is generous, but it always sends a bill. For more on the speed limits of quantum I/O, see [phase estimation](/blog/Quantum/PhaseEstimation) and [AI-assisted error correction](/blog/Quantum/AIErrorCorrection). Every number in this post is machine-checked in the Lean card at the top.
+The future of fast AI will come from better hardware, smarter decoding and, maybe, quantum co-processors for the specific jobs they're good at. If you really want infinite tokens per second, physics offers exactly one deal: slow down *yourself*. It's unbounded, never infinite, and the rocket fuel bill is astronomical. Physics is generous, but it always sends a bill. For more on the speed limits of quantum I/O, see [phase estimation](/blog/Quantum/PhaseEstimation) and [AI-assisted error correction](/blog/Quantum/AIErrorCorrection). Every number in this post is machine-checked in the Lean card at the top.
 
 ### 📜 References
 

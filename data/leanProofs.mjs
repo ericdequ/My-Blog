@@ -1347,7 +1347,7 @@ const leanProofs = {
     file: 'InfiniteTokens.lean',
     title: 'The real ceilings on tokens per second',
     scope:
-      'These proofs check a decoding bound and exact arithmetic on exact SI constants. They bound what physics allows; they do not predict what hardware will achieve.',
+      'These proofs check a decoding bound and exact arithmetic on exact SI constants. They bound what physics allows and check the time-dilation loophole’s algebra; they do not predict what hardware will achieve, and the loophole slows your clock rather than speeding up the computer.',
     claims: [
       {
         theorem: 'sequential_bound',
@@ -1376,6 +1376,24 @@ const leanProofs = {
         theorem: 'tokens_per_kg',
         claim:
           'Even so, 1 kg could in principle produce over 6 × 10³⁸ tokens per second: finite, but ~35 orders of magnitude above today.',
+      },
+      {
+        theorem: 'hover_speedup',
+        claim:
+          'Hovering at r = rₛ·n²/(n² − 1) near a black hole slows your clock exactly n-fold, always strictly outside the horizon.',
+      },
+      {
+        theorem: 'unbounded',
+        claim:
+          'So any target of tokens per second of your time is reachable: unbounded, though never infinite.',
+      },
+      {
+        theorem: 'thousandfold',
+        claim: 'At 1.000001 rₛ, 2,522 tokens/s becomes 2.5 million per second of your time.',
+      },
+      {
+        theorem: 'twin_at_099c',
+        claim: 'A round trip at 0.99c gives a time dilation factor of about 7.09.',
       },
     ],
   },
