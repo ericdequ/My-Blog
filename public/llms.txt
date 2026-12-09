@@ -1,0 +1,18 @@
+# Rics NoteBook
+
+> Studying the Art of Science & the Science of Art.
+
+Developing a quantum mind: articles by Eric deQuevedo.
+
+## Start here
+
+- [Home](https://www.rics-notebook.com/): the newest articles
+- [All articles](https://www.rics-notebook.com/blog): every post, newest first
+- [Tags](https://www.rics-notebook.com/tags): articles grouped by topic
+- [Map](https://www.rics-notebook.com/map): a visual map of the topics covered and how they connect
+- [About](https://www.rics-notebook.com/about): who writes this and why
+- [Projects](https://www.rics-notebook.com/projects): related projects and sites
+
+## Optional
+
+- [Sitemap](https://www.rics-notebook.com/sitemap.xml): every article URL
