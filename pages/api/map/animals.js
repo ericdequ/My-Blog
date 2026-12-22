@@ -4,6 +4,12 @@ import { buildInatAnimalsUrl, normalizeInatAnimals } from '@/lib/map/inaturalist
 
 export default async function handler(req, res) {
   const bbox = req.query.bbox
+  // Four numbers and nothing else. Text from the address bar must never become part of the
+  // request this route sends on.
+  if (bbox !== undefined && !/^-?\d{1,3}(\.\d{1,8})?(,-?\d{1,3}(\.\d{1,8})?){3}$/.test(String(bbox))) {
+    res.setHeader('Cache-Control', 'no-store')
+    return res.status(400).json({ error: 'bbox must be four numbers', points: [] })
+  }
   try {
     const signal = AbortSignal.timeout(10000)
     const upstream = await fetch(buildInatAnimalsUrl(bbox), {
