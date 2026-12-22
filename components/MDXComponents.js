@@ -15,6 +15,7 @@ export const MDXComponents = {
   TOCInline,
   LeanProof,
   a: CustomLink,
+  ResponsiveIframe,
   iframe: ResponsiveIframe,
   pre: Pre,
   wrapper: ({ components, layout, ...rest }) => {
