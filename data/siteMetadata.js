@@ -10,7 +10,7 @@
   siteLogo: 'logoo.webp',
   image: '/logooo.webp',
   socialBanner: '/logooo.webp',
-  email: 'ericdequevedo@gmailcom',
+  email: 'robotttriccc@pm.me',
   github: 'https://github.com/ericdequ',
   twitter: 'https://twitter.com/ricdequantum',
   facebook: 'https://www.ericdequevedo.com/',
