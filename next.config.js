@@ -1,4 +1,5 @@
-﻿const withBundleAnalyzer = require('@next/bundle-analyzer')({
+﻿const { FOLDER, WIDTHS } = require('./lib/web-images')
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
 
@@ -51,87 +52,24 @@ module.exports = withBundleAnalyzer({
     '/**': ['./public/**/*.{png,jpg,jpeg,gif,webp,avif,bmp,tif,tiff,ico}'],
   },
 
+  // Pictures are resized once, at build time, by scripts/web-images.js.
+  // The custom loader keeps every page off the host's paid per-view optimizer.
   images: {
-    // Stable article artwork: version the source filename when replacing an image.
-    minimumCacheTTL: 2678400, // 31 days
-    formats: ['image/webp'],
-    // Modern configuration - replaces deprecated "domains"
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'github.com',
-        pathname: '/user-attachments/assets/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.quantumcybersolutions.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.ericdequevedo.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.rics-notebook.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.vercel.app',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.robotric.org',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.bev.cool',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.leopiolet.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.cdqcs.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'quantumcybersolutions.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ericdequevedo.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'rics-notebook.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'robotric.org',
-      },
-      {
-        protocol: 'https',
-        hostname: 'bev.cool',
-      },
-      {
-        protocol: 'https',
-        hostname: 'leopiolet.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdqcs.com',
-      },
-    ],
-
-    // Disable static image optimization for faster builds
-    unoptimized: process.env.NODE_ENV === 'development',
+    loader: 'custom',
+    loaderFile: './lib/web-image-loader.js',
+    imageSizes: WIDTHS.slice(0, 1),
+    deviceSizes: WIDTHS.slice(1),
   },
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        // Give a replaced picture a new filename: browsers keep these copies for 31 days.
+        source: `/${FOLDER}/:path*`,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2678400' }],
       },
       // These exact upstream bytes are pinned and verified; change the version
       // path when upgrading so browsers can safely reuse them for a year.

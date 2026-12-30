@@ -1,20 +1,21 @@
 # Image cost and presentation review
 
-## Decision and follow-up: 2027-01-07
+## Decision: ready-made copies (30 December 2026)
 
-Keep Next Image for now, with a 31-day minimum optimization cache lifetime and
-container-aware hero/card/article sizes. Preserve readable full-resolution artwork,
-transparent pixels, and animation. Markdown images that were already native stay native;
-load them lazily with asynchronous decoding rather than adding optimizer work.
+The 31-day optimizer cache from early December was not enough: the optimizer was still the
+largest usage charge on the Vercel account at the end of the month. This replaces it, as the
+January 7 follow-up in the first version of this note planned.
 
-**On January 7, 2027 (or after 30 full days live, if merged later), switch to native
-`<img>` with pre-generated responsive WebP `srcSet` variants if image prices have not
-dropped.** This is a tracked review note, not an automatically scheduled change or reminder.
-Compare equivalent post-deployment windows and image cost per 1,000 requests as well as
-total spend, so growing traffic does not hide an efficiency improvement. Include image
-transformations, cache writes/reads, and data transfer. Preserve dimensions/aspect ratios,
-lazy loading below the fold, and eager loading for the main hero when evaluating `<img>`.
-Measure mobile LCP, transferred bytes, image sharpness, and layout shift before switching.
+- `scripts/web-images.js` runs before every build and makes WebP copies of each picture in
+  `public`, 256, 640 and 960 pixels wide, in `public/img` (not committed). Copies are kept in
+  `.next/cache`, so later builds only spend time on new or changed pictures.
+- `lib/web-image-loader.js` is the Next Image loader. It points heroes, cards, logos and
+  avatars at those files, so `/_next/image` is never requested and responsive sizes still work.
+- Markdown images keep using the original full-resolution files, as before.
+- Browsers keep a copy for 31 days. When replacing a picture, use a new filename.
+
+To check the effect, compare equal traffic windows of image transformations, cache writes and
+cache reads for this project. Do not claim a saving before that.
 
 Baseline: December 1–7, 2026, $0.7746 accrued image transformations + cache writes +
 cache reads for this project, before team credits. This is not an invoice or a projected
@@ -34,12 +35,12 @@ existing project-grouped billing usage, traffic totals, and browser checks.
 - Third-party remote images are not downloaded, renamed speculatively, or converted; only
   locally owned source assets are in this migration. Existing external links remain valid.
 - Prefer WebP for new raster artwork. Keep SVG for vector logos/icons and ICO browser fallbacks.
-- The minimum TTL applies to optimized images; when replacing any image, use a new filename
-  to avoid serving stale artwork for up to 31 days. Static imports already have content hashes.
+- When replacing any image, use a new filename to avoid serving stale artwork for up to 31
+  days. Static imports already have content hashes.
 - Native Markdown images use original WebP bytes, not a new runtime optimization pipeline.
 
 ## Before merge
 
-Run `node --test scripts/image-policy.test.cjs`, content validation, lint and a full build.
+Run `node --test scripts/image-policy.test.cjs scripts/web-images.test.cjs`, content validation, lint and a full build.
 Review preview home/article/project pages on desktop and mobile. Record any unavailable
 preview or pre-existing check failures in the PR rather than claiming verified performance.

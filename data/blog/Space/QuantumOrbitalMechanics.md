@@ -14,7 +14,7 @@ tags:
 draft: false
 summary: 'Discover how quantum computing revolutionizes orbital mechanics, enabling highly efficient trajectory planning and optimization for orbital package delivery. By harnessing the power of quantum algorithms, space logistics can achieve unprecedented levels of efficiency, reducing fuel consumption and delivery times.'
 
-images: ['https://www.quantumcybersolutions.com/OPD/hybrid-quantum-classical.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-future.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-launch-prediction.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-optimization.webp', 'https://www.rics-notebook.com/articleimage/Space/QuantumOrbitalMechanics.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/OPD/hybrid-quantum-classical.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-future.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-launch-prediction.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-optimization.webp', 'https://www.rics-notebook.com/articleimage/Space/QuantumOrbitalMechanics.webp']
 ---
 
 ## 🌌 Quantum Computing Meets Orbital Mechanics
@@ -35,7 +35,7 @@ In the context of orbital package delivery, quantum optimization algorithms can 
 
 By considering these factors and exploring a vast number of potential trajectories, quantum algorithms can identify the optimal paths that minimize fuel consumption, reduce delivery times, and ensure the highest level of efficiency.
 
-![Quantum Optimization of Orbital Trajectories](https://www.quantumcybersolutions.com/OPD/quantum-optimization.webp)
+![Quantum Optimization of Orbital Trajectories](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-optimization.webp)
 
 ## 🎯 Quantum-Assisted Launch Window Prediction
 
@@ -43,7 +43,7 @@ In addition to optimizing orbital trajectories, quantum computing can also revol
 
 Quantum machine learning techniques can be employed to train models that predict the most favorable launch windows. By processing vast amounts of historical data and considering multiple variables, these quantum-enhanced models can provide highly accurate predictions, ensuring that orbital package delivery missions are launched at the most opportune times.
 
-![Quantum-Assisted Launch Window Prediction](https://www.quantumcybersolutions.com/OPD/quantum-launch-prediction.webp)
+![Quantum-Assisted Launch Window Prediction](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-launch-prediction.webp)
 
 ## 🌐 Real-Time Trajectory Optimization with Hybrid Quantum-Classical Approaches
 
@@ -53,7 +53,7 @@ In a hybrid approach, the computationally intensive tasks of trajectory optimiza
 
 By leveraging the strengths of both quantum and classical computing, hybrid approaches enable highly responsive and adaptive orbital mechanics, ensuring that packages are delivered with the utmost efficiency and precision.
 
-![Hybrid Quantum-Classical Approach](https://www.quantumcybersolutions.com/OPD/hybrid-quantum-classical.webp)
+![Hybrid Quantum-Classical Approach](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/hybrid-quantum-classical.webp)
 
 ## 🔮 Paving the Way for the Future of Space Logistics
 
@@ -61,7 +61,7 @@ The integration of quantum computing into orbital mechanics is a game-changer fo
 
 In the near future, we can expect even more sophisticated quantum algorithms and hybrid approaches that push the boundaries of efficiency in space logistics. These advancements will not only benefit package delivery but also pave the way for more efficient space exploration missions, satellite deployments, and even interplanetary cargo transportation.
 
-![Future of Quantum-Enhanced Space Logistics](https://www.quantumcybersolutions.com/OPD/quantum-future.webp)
+![Future of Quantum-Enhanced Space Logistics](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-future.webp)
 
 ## 🚀 Embracing the Quantum Revolution in Orbital Mechanics
 

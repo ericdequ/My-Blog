@@ -36,10 +36,11 @@ test('every migrated asset is an intact WebP and every source is still available
   }
 })
 
-test('31-day cache and WebP-only output are explicit', () => {
-  const { images } = require('../next.config')
-  assert.equal(images.minimumCacheTTL, 2678400)
-  assert.deepEqual(images.formats, ['image/webp'])
+test('ready-made WebP copies are cached for 31 days', async () => {
+  const { FOLDER } = require('../lib/web-images')
+  const rules = await require('../next.config').headers()
+  const copies = rules.find((rule) => rule.source === `/${FOLDER}/:path*`)
+  assert.deepEqual(copies.headers, [{ key: 'Cache-Control', value: 'public, max-age=2678400' }])
 })
 
 test('Markdown transformation preserves text, links and multiple images', () => {
@@ -76,12 +77,13 @@ test('Markdown transformation preserves text, links and multiple images', () => 
 
 test('every owned raster source has a WebP counterpart', () => {
   const sources = new Set(records.map((record) => record.source))
+  const root = path.join(__dirname, '../public')
   const walk = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const file = path.join(dir, entry.name)
+      if (file === path.join(root, 'img')) return []
       return entry.isDirectory() ? walk(file) : [file]
     })
-  const root = path.join(__dirname, '../public')
   for (const file of walk(root)) {
     if (/\.(png|jpe?g|gif|bmp|tiff?)$/i.test(file)) {
       assert.ok(sources.has('/' + path.relative(root, file).split(path.sep).join('/')), file)

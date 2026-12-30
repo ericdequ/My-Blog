@@ -14,7 +14,7 @@ tags:
 draft: false
 summary: 'Explore the cutting-edge world of quantum simulation and modeling, and discover how these technologies revolutionize the design and optimization of orbital package delivery systems. From atmospheric re-entry to materials science, learn how quantum algorithms and hybrid approaches are pushing the boundaries of what is possible in space logistics.'
 
-images: ['https://www.quantumcybersolutions.com/OPD/quantum-simulation-algorithms.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-simulation-future.webp', 'https://www.rics-notebook.com/articleimage/Space/Qsimulation.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-linear-systems.webp', 'https://www.quantumcybersolutions.com/OPD/hybrid-quantum-classical-simulation.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-simulation-algorithms.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-simulation-future.webp', 'https://www.rics-notebook.com/articleimage/Space/Qsimulation.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-linear-systems.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/hybrid-quantum-classical-simulation.webp']
 ---
 
 ## 🌌 The Complexity of Orbital Package Delivery Simulation
@@ -51,7 +51,7 @@ In orbital package delivery, PEA can be applied to:
 
 By leveraging PEA, designers can gain deeper insights into the complex physics of orbital flight, enabling the development of more efficient and reliable delivery systems.
 
-![Quantum Simulation Algorithms](https://www.quantumcybersolutions.com/OPD/quantum-simulation-algorithms.webp)
+![Quantum Simulation Algorithms](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-simulation-algorithms.webp)
 
 ## 🌐 Hybrid Quantum-Classical Approaches
 
@@ -61,7 +61,7 @@ In a hybrid approach, the most computationally intensive tasks, such as solving 
 
 This hybrid approach allows for the seamless integration of quantum simulations into existing computational pipelines, enabling the simulation of larger and more complex systems than what is possible with quantum computers alone.
 
-![Hybrid Quantum-Classical Simulation](https://www.quantumcybersolutions.com/OPD/hybrid-quantum-classical-simulation.webp)
+![Hybrid Quantum-Classical Simulation](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/hybrid-quantum-classical-simulation.webp)
 
 ## 🔢 Quantum Linear System Algorithms
 
@@ -77,7 +77,7 @@ In the context of orbital package delivery, HHL can be applied to:
 
 By leveraging quantum linear system algorithms, simulations that would take days or weeks on classical computers can potentially be completed in a matter of hours, greatly accelerating the design and optimization process.
 
-![Quantum Linear System Algorithms](https://www.quantumcybersolutions.com/OPD/quantum-linear-systems.webp)
+![Quantum Linear System Algorithms](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-linear-systems.webp)
 
 ## 🔮 The Future of Quantum Simulation in Orbital Package Delivery
 
@@ -91,7 +91,7 @@ Some potential future applications include:
 
 By embracing the power of quantum simulation and modeling, the orbital package delivery industry can unlock new frontiers in vehicle design, materials science, and flight optimization, paving the way for a more efficient, sustainable, and cost-effective future of space logistics.
 
-![Quantum Simulation Future](https://www.quantumcybersolutions.com/OPD/quantum-simulation-future.webp)
+![Quantum Simulation Future](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-simulation-future.webp)
 
 ## 🚀 Conclusion
 

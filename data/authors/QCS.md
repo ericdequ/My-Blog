@@ -1,6 +1,6 @@
 ---
 name: Quantum Cyber Solutions
-avatar: https://www.quantumcybersolutions.com/QCS-logo.webp
+avatar: https://www.rics-notebook.com/articleimage/shared/qcs/QCS-logo.webp
 occupation: Cybersecurity Pioneers
 company: Quantum Cyber Solutions
 email: contact@quantumcybersolutions.com

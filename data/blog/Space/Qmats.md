@@ -14,7 +14,7 @@ tags:
 draft: false
 summary: 'Explore the cutting-edge world of quantum-enabled material science and advanced propulsion, and discover how these technologies are revolutionizing the performance and efficiency of orbital package delivery systems. From lightweight, high-strength materials to optimized propulsion systems, learn how quantum computing is enabling a new era of space logistics.'
 
-images: ['https://www.quantumcybersolutions.com/OPD/quantum-materials-ml.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-propulsion-optimization.webp', 'https://www.rics-notebook.com/articleimage/Space/Qmats.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-materials-simulation.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-propulsion-simulation.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-materials-ml.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-propulsion-optimization.webp', 'https://www.rics-notebook.com/articleimage/Space/Qmats.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-materials-simulation.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-propulsion-simulation.webp']
 ---
 
 ## 🚀 The Importance of Materials and Propulsion in Orbital Package Delivery
@@ -41,7 +41,7 @@ By using quantum algorithms such as the Variational Quantum Eigensolver (VQE) or
 
 Quantum simulation can also aid in understanding the degradation and failure mechanisms of materials under the extreme conditions of space, such as high temperatures, radiation exposure, and micrometeoroids impacts. This knowledge can inform the development of more durable and resilient materials for long-term space missions.
 
-![Quantum Simulation of Materials](https://www.quantumcybersolutions.com/OPD/quantum-materials-simulation.webp)
+![Quantum Simulation of Materials](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-materials-simulation.webp)
 
 ### Quantum Machine Learning for Materials Discovery
 
@@ -49,7 +49,7 @@ In addition to quantum simulation, quantum machine learning algorithms can accel
 
 Quantum machine learning can also be used to develop predictive models for material degradation and failure. By analyzing data from sensors and monitoring systems on spacecraft, these models can identify early warning signs of material deterioration, allowing for proactive maintenance and the prevention of catastrophic failures.
 
-![Quantum Machine Learning for Materials](https://www.quantumcybersolutions.com/OPD/quantum-materials-ml.webp)
+![Quantum Machine Learning for Materials](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-materials-ml.webp)
 
 ## 🔥 Quantum-Optimized Advanced Propulsion
 
@@ -69,7 +69,7 @@ Some potential applications of quantum optimization in advanced propulsion inclu
 
 By leveraging quantum optimization, researchers can design advanced propulsion systems that are more efficient, durable, and capable of meeting the demands of orbital package delivery.
 
-![Quantum Optimization of Propulsion](https://www.quantumcybersolutions.com/OPD/quantum-propulsion-optimization.webp)
+![Quantum Optimization of Propulsion](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-propulsion-optimization.webp)
 
 ### Quantum Simulation of Propulsion Physics
 
@@ -85,7 +85,7 @@ Some potential applications of quantum simulation in advanced propulsion include
 
 By leveraging quantum simulation, researchers can develop a deeper understanding of the physics of advanced propulsion systems, enabling the design of more efficient, reliable, and long-lasting thrusters for orbital package delivery.
 
-![Quantum Simulation of Propulsion Physics](https://www.quantumcybersolutions.com/OPD/quantum-propulsion-simulation.webp)
+![Quantum Simulation of Propulsion Physics](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-propulsion-simulation.webp)
 
 ## 🔮 The Future of Quantum-Enabled Materials and Propulsion
 
