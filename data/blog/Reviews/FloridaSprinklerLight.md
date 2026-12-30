@@ -6,14 +6,14 @@ tags: ['Irrigation', 'Lighting', 'Florida Sprinkler & Light', 'Review', 'Luxury 
 draft: false
 summary: 'A comprehensive review of Florida Sprinkler & Light, highlighting their premium irrigation and outdoor lighting services in Central Florida.'
 
-images: ['https://www.floridasprinklerlight.com/FSL_logo.jpg', 'https://www.rics-notebook.com/articleimage/Reviews/FloridaSprinklerLight.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/florida-sprinkler/FSL_logo.webp', 'https://www.rics-notebook.com/articleimage/Reviews/FloridaSprinklerLight.webp']
 ---
 
 ## 🌟 Florida Sprinkler & Light: Luxury in Every Detail
 
 Recently, I had the pleasure of working with [Florida Sprinkler & Light](https://www.floridasprinklerlight.com/), and I am thrilled to share my experience with their top-tier sprinkler repair and outdoor lighting services that brought a touch of luxury to my estate.
 
-![Luxury Landscape Lighting](https://www.floridasprinklerlight.com/FSL_logo.jpg)
+![Luxury Landscape Lighting](https://www.rics-notebook.com/articleimage/shared/florida-sprinkler/FSL_logo.webp)
 
 ### The Essence of Florida Sprinkler & Light
 

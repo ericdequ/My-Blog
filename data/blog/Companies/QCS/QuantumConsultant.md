@@ -13,12 +13,12 @@ tags:
 draft: false
 summary: 'As businesses navigate the complexities of adopting quantum technologies, Quantum Cyber Solutions emerges as the premier consultant, offering unparalleled expertise and future-proof strategies.'
 
-images: ['https://www.quantumcybersolutions.com/_next/image?url=%2FQCS-logo.webp&w=384&q=75', 'https://www.rics-notebook.com/articleimage/QuantumConsultant.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/QCS-logo.webp', 'https://www.rics-notebook.com/articleimage/QuantumConsultant.webp']
 ---
 
 # 🌟 Embracing the Future with Quantum Cyber Solutions 🌟
 
-![Quantum Cyber Solutions Logo](https://www.quantumcybersolutions.com/_next/image?url=%2FQCS-logo.webp&w=384&q=75)
+![Quantum Cyber Solutions Logo](https://www.rics-notebook.com/articleimage/shared/qcs/QCS-logo.webp)
 
 In the rapidly evolving landscape of technology, businesses face the challenge of staying ahead while adopting new innovations. Quantum Cyber Solutions (QCS) stands out as a beacon of expertise, guiding organizations through the complexities of integrating quantum technologies and ensuring robust cybersecurity.
 

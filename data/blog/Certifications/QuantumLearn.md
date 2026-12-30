@@ -18,7 +18,7 @@ tags:
 draft: false
 summary: 'Join the open-source learning revolution with QuantumLearn. Contribute, learn, and grow together as we build the ultimate learning resource. Let us create a brighter future through collaborative education! 🚀'
 
-images: ['https://www.robotric.org/Classroom/_next/image?url=https%3A%2F%2Fwww.quantumcybersolutions.com%2Fentanglement.webp&w=640&q=75', 'https://quantumlearn.org/_next/image?url=https%3A%2F%2Fwww.quantumcybersolutions.com%2Fentanglement.webp&w=640&q=75', 'https://www.rics-notebook.com/articleimage/Certifications/QuantumLearn.webp', 'https://www.rics-notebook.com/articleimage/QuantumLearn.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/entanglement.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/entanglement.webp', 'https://www.rics-notebook.com/articleimage/Certifications/QuantumLearn.webp', 'https://www.rics-notebook.com/articleimage/QuantumLearn.webp']
 ---
 
 ## 🎓 QuantumLearn: Empowering Learners Through Open Source
@@ -61,4 +61,4 @@ QuantumLearn is more than just a platform; it's a global community united by a p
 
 [Start your QuantumLearn journey now](https://quantumlearn.org/) and be a part of the open-source learning revolution! Together, let's unlock the boundless potential of collaborative education. 🌍🔓
 
-![QuantumLearn Logo](https://quantumlearn.org/_next/image?url=https%3A%2F%2Fwww.quantumcybersolutions.com%2Fentanglement.webp&w=640&q=75)
+![QuantumLearn Logo](https://www.rics-notebook.com/articleimage/shared/qcs/entanglement.webp)

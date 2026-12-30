@@ -14,7 +14,7 @@ tags:
 draft: false
 summary: 'Discover the cutting-edge world of quantum sensing and navigation, and learn how these technologies are revolutionizing the precision and accuracy of orbital package delivery. From atom interferometry to quantum clocks, explore the quantum devices that are enabling a new era of space logistics.'
 
-images: ['https://www.quantumcybersolutions.com/OPD/integrated-quantum-navigation.webp', 'https://www.rics-notebook.com/articleimage/Space/QNavigation.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-accelerometer-gyroscope.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-gravimeter.webp', 'https://www.quantumcybersolutions.com/OPD/quantum-clock.webp']
+images: ['https://www.rics-notebook.com/articleimage/shared/qcs/OPD/integrated-quantum-navigation.webp', 'https://www.rics-notebook.com/articleimage/Space/QNavigation.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-accelerometer-gyroscope.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-gravimeter.webp', 'https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-clock.webp']
 ---
 
 ## 🌌 The Need for Precise Navigation in Orbital Package Delivery
@@ -54,7 +54,7 @@ In the context of orbital package delivery, quantum accelerometers and gyroscope
 - Detect and compensate for external disturbances, such as atmospheric drag or gravitational anomalies
 - Provide real-time feedback for autonomous navigation and control systems, enabling adaptive and responsive flight
 
-![Quantum Accelerometer and Gyroscope](https://www.quantumcybersolutions.com/OPD/quantum-accelerometer-gyroscope.webp)
+![Quantum Accelerometer and Gyroscope](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-accelerometer-gyroscope.webp)
 
 ## 🌍 Quantum Gravimeters
 
@@ -68,7 +68,7 @@ By mapping the gravitational field along the delivery route, quantum gravimeters
 
 - Precision Landing: By providing real-time measurements of the local gravitational field, quantum gravimeters can enable precision landing, even in challenging terrain or low-visibility conditions.
 
-![Quantum Gravimeter](https://www.quantumcybersolutions.com/OPD/quantum-gravimeter.webp)
+![Quantum Gravimeter](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-gravimeter.webp)
 
 ## ⏰ Quantum Clocks
 
@@ -84,7 +84,7 @@ In the context of orbital package delivery, quantum clocks can be used to:
 
 By integrating quantum clocks into the navigation system, orbital package delivery vehicles can achieve an unprecedented level of timing precision, enabling more accurate and efficient operations.
 
-![Quantum Clock](https://www.quantumcybersolutions.com/OPD/quantum-clock.webp)
+![Quantum Clock](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/quantum-clock.webp)
 
 ## 🚀 Integrated Quantum Navigation Systems
 
@@ -96,7 +96,7 @@ For example, quantum accelerometers and gyroscopes can provide highly precise sh
 
 By fusing the data from these diverse sensors using advanced algorithms and machine learning techniques, an integrated quantum navigation system can provide a highly accurate, robust, and reliable navigation solution for orbital package delivery vehicles.
 
-![Integrated Quantum Navigation System](https://www.quantumcybersolutions.com/OPD/integrated-quantum-navigation.webp)
+![Integrated Quantum Navigation System](https://www.rics-notebook.com/articleimage/shared/qcs/OPD/integrated-quantum-navigation.webp)
 
 ## 🔮 The Future of Quantum Sensing and Navigation
 
