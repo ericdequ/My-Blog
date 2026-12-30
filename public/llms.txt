@@ -1,18 +1,38 @@
-# Rics NoteBook
+# Rics Notebook
 
-> Studying the Art of Science & the Science of Art.
+> Eric deQuevedo's notebook on quantum computing, cybersecurity, AI, software and invention ideas.
 
-Developing a quantum mind: articles by Eric deQuevedo.
+Rics Notebook is a free library of about 400 articles by Eric deQuevedo, a software developer. Use it for explanations of quantum computing and quantum mechanics, cybersecurity and DevOps how-tos, AI topics, and original invention and product ideas such as Ric OS and Ric Browser.
+
+Written for: Developers, students, founders and anyone learning quantum computing or security. Everything is free to read and may be quoted with a link back.
 
 ## Start here
 
 - [Home](https://www.rics-notebook.com/): the newest articles
 - [All articles](https://www.rics-notebook.com/blog): every post, newest first
-- [Tags](https://www.rics-notebook.com/tags): articles grouped by topic
-- [Map](https://www.rics-notebook.com/map): a visual map of the topics covered and how they connect
+- [Topics](https://www.rics-notebook.com/tags): articles grouped by topic
+- [Map](https://www.rics-notebook.com/map): an interactive map that goes with the articles
 - [About](https://www.rics-notebook.com/about): who writes this and why
 - [Projects](https://www.rics-notebook.com/projects): related projects and sites
 
+## Main topics
+
+- [Quantum computing](https://www.rics-notebook.com/tags/quantum-computing)
+- [Quantum mechanics](https://www.rics-notebook.com/tags/quantum-mechanics)
+- [Cybersecurity](https://www.rics-notebook.com/tags/cybersecurity)
+- [AI](https://www.rics-notebook.com/tags/ai)
+- [Devops](https://www.rics-notebook.com/tags/devops)
+- [Physics](https://www.rics-notebook.com/tags/physics)
+- [Technology](https://www.rics-notebook.com/tags/technology)
+- [Education](https://www.rics-notebook.com/tags/education)
+
+## Work with the people behind this site
+
+- [Robot Ric](https://www.robotric.org/): the story world this site belongs to, with free lessons on AI and code and open-source projects you can join
+- [Quantum Cyber Solutions](https://www.quantumcybersolutions.com/): business software, cybersecurity and quantum computing work for mid-size and large organisations and government. Contact them to discuss a project
+- [LSWD](https://www.lswd.dev/): the studio behind this site builds websites, content systems and AI automations for small and mid-size businesses. Contact them to start a project
+
 ## Optional
 
+- [RSS feed](https://www.rics-notebook.com/feed.xml): the latest articles
 - [Sitemap](https://www.rics-notebook.com/sitemap.xml): every article URL

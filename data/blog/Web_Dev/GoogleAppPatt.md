@@ -3,7 +3,7 @@
 title: 'Efficient Deployment with Serverless Google Cloud'
 date: '2024-02-21'
 tags: ['Serverless', 'Google Cloud', 'Cloud Computing', 'education', 'devops']
-draft: false
+draft: true
 summary: 'Insightful exploration of deploying a serverless application on Google Cloud, emphasizing cost efficiency and technical scalability.'
 
 images: ['https://www.rics-notebook.com/articleimage/Web_Dev/GoogleAppPatt.webp']

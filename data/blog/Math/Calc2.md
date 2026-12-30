@@ -3,7 +3,7 @@
 title: 'Calculus 2: Advanced Concepts and Applications 💻'
 date: '2020-03-21'
 tags: ['Calculus 2', 'Mathematics', 'Engineering']
-draft: false
+draft: true
 summary: Calculus 2 covers advanced topics in differentiation and integration,
   including Taylor series, sequences and series, and multivariable calculus.
 

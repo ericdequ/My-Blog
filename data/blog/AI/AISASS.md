@@ -6,7 +6,7 @@ tags: ['AI', 'Cloud', 'Architecture', 'Design']
 draft: false
 summary: 'The fusion of AI and cloud computing promises limitless potential. Dive deep into the intricate architecture behind building a complex cloud-based AI software system.'
 
-images: [https://www.rics-notebook.com/articleimage/AISASS.webp]
+images: ['https://www.rics-notebook.com/articleimage/AISASS.webp']
 ---
 
 ## Introduction: The Synergy of AI and Cloud 🌐🔧
