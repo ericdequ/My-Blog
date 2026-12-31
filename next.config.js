@@ -12,6 +12,7 @@ const ContentSecurityPolicy = `
   connect-src *;
   font-src 'self';
   frame-src giscus.app utteranc.es quantumcybersolutions.com *;
+  frame-ancestors 'self' https://www.robotric.org https://robotric.org;
 `
 
 const securityHeaders = [
@@ -23,6 +24,13 @@ const securityHeaders = [
     key: 'Referrer-Policy',
     value: 'strict-origin-when-cross-origin',
   },
+  // frame-ancestors in the CSP is what modern browsers enforce; it lets robotric.org
+  // embed articles (Reading Hub) and refuses every other site. This header is the
+  // fallback for old browsers that do not support frame-ancestors.
+  {
+    key: 'X-Frame-Options',
+    value: 'SAMEORIGIN',
+  },
   {
     key: 'X-Content-Type-Options',
     value: 'nosniff',
@@ -33,11 +41,11 @@ const securityHeaders = [
   },
   {
     key: 'Strict-Transport-Security',
-    value: 'max-age=31536000; includeSubDomains',
+    value: 'max-age=63072000; includeSubDomains; preload',
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=()',
+    value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
   },
 ]
 
